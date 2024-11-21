@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">TennisApp</string>
+    <string name="Match">Match</string>
+    <string name="setOne">Set 1</string>
+    <string name="setTwo">Set 2</string>
+    <string name="setThree">Set 3</string>
+    <string name="AnalyticalBreakdown">Analytical Breakdown</string>
+    <string name="FirstServePercent">First Serve %</string>
+    <string name="TotalPointsWon">Total Points Won</string>
+    <string name="MaxPtsRow">Max Pts/Row</string>
+    <string name="MaxGamesRow">Max Games/Row</string>
+    <string name="PointsWonFirst">Points Won 1st</string>
+    <string name="PointsWonRecieving">Points Won Recieving</string>
+    <string name="BreakspointSaved" />
+    <string name="BreakpointsSaved" />
+    <string name="BreakpointsSavedd">Breakpoints Saved</string>
+    <string name="BreakpointsConverted">Breakpoints Converted</string>
+    <string name="NoValue" />
+    <string name="Zero">0</string>
+    <string name="StockPercentOutput">000% (0/0)</string>
+    <string name="PlayerSearch">Player Search</string>
+    <string name="PlayerSearchText">Player Search</string>
+    <string name="EnterName">Enter Name Here...</string>
+    <string name="TakePicture">Take Profile Picture</string>
+    <string name="SeePlayerStats">See Player Statistics</string>
+    <string name="Name">Name:</string>
+    <string name="Team">Team:</string>
+    <string name="HandednessText">Handedness:</string>
+    <string name="YearText">Year:</string>
+    <string name="RankText">Rank:</string>
+    <string name="TakePlayerPicture">Take Player Picture</string>
+    <string name="TakePicProfile" />
+    <string name="TakeProfilePicBtn">Take Picture</string>
+    <string name="SavePicture">Save Picture</string>
 </resources>
