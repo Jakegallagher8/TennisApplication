@@ -24,7 +24,12 @@ public class Point
   private int mBallLocationY;
 
   /**
-   * constructor for the Player class
+   * constructor for the Point class
+   *
+   * @param POneGameScore - player one score
+   * @param PTwoGameScore - player Two score
+   * @param PointNumber - point number in game
+   * @param PointIndex - point number in match
    */
   public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex) {
     this.mPOneGameScore = POneGameScore;

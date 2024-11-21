@@ -18,6 +18,11 @@ public class Game
 
   /**
    * constructor for the Game class
+   *
+   * @param GameInSetNum - game num in set
+   * @param Server - server for the game
+   * @param POneSetScore - player one score in current set
+   * @param PTwoSetScore - player two score in current set
    */
   public Game(int GameInSetNum, Player Server, int POneSetScore, int PTwoSetScore)
   {
