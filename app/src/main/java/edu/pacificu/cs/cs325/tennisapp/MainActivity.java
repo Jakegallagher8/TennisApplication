@@ -1,6 +1,8 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
 import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +10,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class MainActivity extends AppCompatActivity {
+    private TennisDBDAO dataDAO;
+    private TextView tvFirst;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +26,18 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+        tvFirst = findViewById (R.id.tvFirst);
+
+        ExecutorService cExec = Executors.newSingleThreadExecutor ();
+        cExec.execute (() -> {
+            dataDAO = new TennisDBDAO ();
+            dataDAO.openDB ();
+            String name = dataDAO.getPlayerName (1);
+            dataDAO.closeDB ();
+            runOnUiThread (() -> {
+                tvFirst.setText (name);
+            });
         });
 
     }

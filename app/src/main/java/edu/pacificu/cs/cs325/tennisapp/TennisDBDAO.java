@@ -18,10 +18,10 @@ public class TennisDBDAO
   public void openDB () {
     try
     {
-      dbConn = DriverManager.getConnection("jdbc:mariadb://10.0.2.2:3306/TennisDB","root","mariadb");
-      Class.forName("org.mariadb.jdbc.Driver");
+      dbConn = DriverManager.getConnection("jdbc:mysql://10.0.2.2:3306/TennisDB","root","mariadb");
+      //Class.forName("org.mysql.jdbc.Driver");
     }
-    catch (SQLException | ClassNotFoundException e)
+    catch (SQLException e)
     {
       throw new RuntimeException (e);
     }
