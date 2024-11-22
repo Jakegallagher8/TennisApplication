@@ -2,6 +2,7 @@ package edu.pacificu.cs.cs325.tennisapp;
 
 import android.content.pm.PackageManager;
 import android.graphics.BitmapFactory;
+import android.media.Image;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -26,6 +27,10 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.common.util.concurrent.ListenableFuture;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.segmentation.Segmentation;
+import com.google.mlkit.vision.segmentation.Segmenter;
+import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions;
 
 import java.io.ByteArrayOutputStream;
 import java.util.concurrent.ExecutionException;
@@ -96,6 +101,15 @@ public class TakePicture extends AppCompatActivity {
                         public void onImageSaved(ImageCapture.OutputFileResults outputFileResults) {
                             // the image is in byteArrayStream!
                             Log.d("Camera:", "Took a picture!");
+
+                            SelfieSegmenterOptions options =
+                                    new SelfieSegmenterOptions.Builder()
+                                            .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
+                                            .enableRawSizeMask()
+                                            .build();
+                            Segmenter segmenter = Segmentation.getClient(options);
+
+
                             runOnUiThread( () -> {
                                 mcImgView.setImageBitmap (
                                         BitmapFactory.decodeByteArray (byteArrayStream.toByteArray (),
@@ -108,7 +122,6 @@ public class TakePicture extends AppCompatActivity {
                         }
                     }
             );
-
 
         }));
 
