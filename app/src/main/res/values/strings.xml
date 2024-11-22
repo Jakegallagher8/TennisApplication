@@ -3,4 +3,8 @@
     <string name="P1Name">Player 1</string>
     <string name="btnSave">Save</string>
     <string name="rally">Rally</string>
+    <string name="btnP1Penalty">Penalty</string>
+    <string name="btnP2Penalty">Penalty</string>
+    <string name="btnP2ForcedE">Forced\nError</string>
+    <string name="btnP2UnforcedE">Unforced\nError</string>
 </resources>

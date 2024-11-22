@@ -31,7 +31,7 @@
             app:layout_constraintHorizontal_bias="0.063" />
 
     <Button
-            android:text="Button"
+            android:text="@string/btnP1Penalty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP1Penalty"
@@ -67,7 +67,7 @@
             app:layout_constraintVertical_bias="0.95" />
 
     <Button
-            android:text="Button"
+            android:text="@string/btnP2Penalty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP2Penalty"
@@ -163,7 +163,7 @@
             app:layout_constraintVertical_bias="0.84" />
 
     <Button
-            android:text="Button"
+            android:text="@string/btnP2UnforcedE"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP2UnforcedE"
@@ -175,7 +175,7 @@
             app:layout_constraintVertical_bias="0.901" />
 
     <Button
-            android:text="Button"
+            android:text="@string/btnP2ForcedE"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP2ForcedE"
