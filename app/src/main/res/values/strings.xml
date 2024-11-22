@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">TennisApp</string>
+    <string name="P1Name">Player 1</string>
+    <string name="btnSave">Save</string>
+    <string name="rally">Rally</string>
 </resources>
