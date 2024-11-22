@@ -7,4 +7,6 @@
     <string name="btnP2Penalty">Penalty</string>
     <string name="btnP2ForcedE">Forced\nError</string>
     <string name="btnP2UnforcedE">Unforced\nError</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
