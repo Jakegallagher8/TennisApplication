@@ -1,16 +1,21 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
-import java.sql.Timestamp;
+import java.sql.Date;
 import java.util.ArrayList;
+import java.util.Random;
 
 /*
  * implement the set class
+ * when a match is saved, the following must be run
+ * theMatch.setmMatchWinner (__);
+   theMatch.setmPOneFinalScore (__);
+   theMatch.setmPTwoFinalScore (__);
  *
  * @author Andrew Zinn
  */
 public class Match
 {
-  private Timestamp mDate;
+  private Date mDate;
   private int mPOneFinalScore;
   private int mPTwoFinalScore;
   private int[] mScoreboard;
@@ -19,6 +24,7 @@ public class Match
   private Player mMatchWinner;
   private float mTemperature;
   private MatchFormat mMatchFormat;
+  private int mMUID;
 
   /**
    * constructor for the Match class
@@ -27,7 +33,10 @@ public class Match
    * @param playerTwo - player two in match
    */
   public Match(Player playerOne, Player playerTwo, MatchFormat theFormat) {
-    this.mDate = new Timestamp (System.currentTimeMillis());
+    Random random = new Random();
+    int randomInt = random.nextInt();
+
+    this.mDate = new Date(System.currentTimeMillis());
     this.mPOneFinalScore = 0;
     this.mPTwoFinalScore = 0;
     this.mScoreboard = new int[2];
@@ -38,6 +47,7 @@ public class Match
     this.mMatchWinner = null;
     this.mTemperature = 0.0f;
     this.mMatchFormat = theFormat;
+    this.mMUID = randomInt;
   }
 
   /**
@@ -45,7 +55,7 @@ public class Match
    *
    * @return mDate
    */
-  public Timestamp getmDate ()
+  public Date getmDate ()
   {
     return mDate;
   }
@@ -168,5 +178,25 @@ public class Match
   public void setmTemperature (float mTemperature)
   {
     this.mTemperature = mTemperature;
+  }
+
+  /**
+   * getter for mMatchFormat
+   *
+   * @return mMatchFormat
+   */
+  public MatchFormat getmMatchFormat ()
+  {
+    return mMatchFormat;
+  }
+
+  /**
+   * getter for mMUID
+   *
+   * @return mMUID
+   */
+  public int getmMUID ()
+  {
+    return mMUID;
   }
 }

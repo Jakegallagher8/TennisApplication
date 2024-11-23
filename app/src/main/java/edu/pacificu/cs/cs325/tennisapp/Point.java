@@ -37,6 +37,7 @@ public class Point
    * @param breakPoint - is the point a breakpoint
    */
   public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex, Boolean breakPoint, Boolean deuce) {
+    this.mUts = new Date(System.currentTimeMillis());
     this.mPOneGameScore = POneGameScore;
     this.mPTwoGameScore = PTwoGameScore;
     this.mPointNumber = PointNumber;
@@ -44,10 +45,11 @@ public class Point
     mBreakPoint = breakPoint;
     mDeuce = deuce;
     mFirstServe = null;
-    mTennisCode = null;
-    mResult = null;
+    mTennisCode = "t";
+    mResult = "m";
     mStroke = null;
     mHand = null;
+    mServeError = null;
   }
 
   /**

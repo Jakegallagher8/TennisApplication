@@ -8,6 +8,8 @@ package edu.pacificu.cs.cs325.tennisapp;
 public class MatchFormat
 {
   private String mFormatName;
+  private String mDescription;
+  private String mCode;
   private int mNumSets;
   private Boolean mbAdvantage;
   private int mGamesInSet;
@@ -32,6 +34,8 @@ public class MatchFormat
     mGamesInSet = gamesPerSet;
     mTibreakTo = tieBreakTo;
     mbSuperTiebreak = bSuperTiebreak;
+    mDescription = null;
+    mCode = null;
   }
 
   /**
@@ -92,5 +96,45 @@ public class MatchFormat
   public Boolean getMbSuperTiebreak ()
   {
     return mbSuperTiebreak;
+  }
+
+  /**
+   * getter for mDescription
+   *
+   * @return mDescription
+   */
+  public String getmDescription ()
+  {
+    return mDescription;
+  }
+
+  /**
+   * setter for mDescription
+   *
+   * @param mDescription - the description to set
+   */
+  public void setmDescription (String mDescription)
+  {
+    this.mDescription = mDescription;
+  }
+
+  /**
+   * getter for mCode
+   *
+   * @return mCode
+   */
+  public String getmCode ()
+  {
+    return mCode;
+  }
+
+  /**
+   * setter for mCode
+   *
+   * @param mCode - the code to set
+   */
+  public void setmCode (String mCode)
+  {
+    this.mCode = mCode;
   }
 }
