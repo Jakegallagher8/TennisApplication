@@ -25,4 +25,6 @@
     <string name="tvPlayerName">Player Name</string>
     <string name="tvLatestMatch">Latest Match</string>
     <string name="tvFilteredMatches">Filtered Matches</string>
+    <string name="btnSkip">Skip</string>
+    <string name="tvOrientation">Sector 1, 2, and 3 are always the sectors closest to the net</string>
 </resources>
