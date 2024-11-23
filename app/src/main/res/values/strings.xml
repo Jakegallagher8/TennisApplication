@@ -21,4 +21,8 @@
     <string name="btnForcedError">Forced\nError</string>
     <string name="Save">Save</string>
     <string name="btnPenalty">Penalty</string>
+    <string name="tvFilters">Filters</string>
+    <string name="tvPlayerName">Player Name</string>
+    <string name="tvLatestMatch">Latest Match</string>
+    <string name="tvFilteredMatches">Filtered Matches</string>
 </resources>
