@@ -9,15 +9,16 @@
         android:background="#100F0F">
 
     <TextView
-            android:text="@string/P1Name"
-            android:layout_width="219dp"
-            android:layout_height="41dp"
-            android:id="@+id/tvPlayerOneName"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.172"
-            app:layout_constraintBottom_toTopOf="@+id/tvPlayerTwoName" />
+        android:id="@+id/tvPlayerOneName"
+        android:layout_width="219dp"
+        android:layout_height="41dp"
+        android:text="@string/P1Name"
+        app:layout_constraintBottom_toTopOf="@+id/tvPlayerTwoName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.19"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.323" />
 
     <Button
             android:text="@string/btnSave"
