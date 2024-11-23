@@ -27,4 +27,9 @@
     <string name="tvFilteredMatches">Filtered Matches</string>
     <string name="btnSkip">Skip</string>
     <string name="tvOrientation">Sector 1, 2, and 3 are always the sectors closest to the net</string>
+    <string name="tvDataTransfer">Data Transfer</string>
+    <string name="empty" />
+    <string name="urlEntry">Enter URL...</string>
+    <string name="btnImportURL">Import from URL</string>
+    <string name="btnShareData">Share Match Data</string>
 </resources>
