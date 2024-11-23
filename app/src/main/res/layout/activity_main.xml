@@ -7,16 +7,16 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
-            android:text="TextView"
-            android:layout_width="232dp"
-            android:layout_height="149dp"
-            android:id="@+id/tvFirst"
-            app:layout_constraintStart_toStartOf="parent"
+    <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/fragment_container_view"
+            android:layout_width="1254dp"
+            android:layout_height="675dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.556"
-            app:layout_constraintVertical_bias="0.483" />
+            app:layout_constraintHorizontal_bias="0.526"
+            app:layout_constraintVertical_bias="0.085" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
