@@ -18,6 +18,7 @@ public class Match
   private ArrayList<Set> mSets;
   private Player mMatchWinner;
   private float mTemperature;
+  private MatchFormat mMatchFormat;
 
   /**
    * constructor for the Match class
@@ -25,7 +26,7 @@ public class Match
    * @param playerOne - player one in match
    * @param playerTwo - player two in match
    */
-  public Match(Player playerOne, Player playerTwo) {
+  public Match(Player playerOne, Player playerTwo, MatchFormat theFormat) {
     this.mDate = new Timestamp (System.currentTimeMillis());
     this.mPOneFinalScore = 0;
     this.mPTwoFinalScore = 0;
@@ -36,6 +37,7 @@ public class Match
     this.mSets = new ArrayList<>();
     this.mMatchWinner = null;
     this.mTemperature = 0.0f;
+    this.mMatchFormat = theFormat;
   }
 
   /**

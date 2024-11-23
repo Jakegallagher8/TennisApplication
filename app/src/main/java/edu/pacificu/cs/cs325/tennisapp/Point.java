@@ -1,5 +1,6 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import java.sql.Date;
 import java.sql.Timestamp;
 /*
  * implement the Player class
@@ -12,12 +13,15 @@ public class Point
   private int mPTwoGameScore;
   private int mPointNumber;
   private int mPointIndex;
-  private Timestamp mUts;
-  private char mResult;
-  private char mHand;
+  private Date mUts;
+  private String mResult;
+  private String mHand;
   private String mStroke;
-  private char mTennisCode;
-  private boolean mFirstServe;
+  private String mTennisCode;
+  private String mFirstServe;
+  private String mServeError;
+  private Boolean mBreakPoint;
+  private Boolean mDeuce;
   private int[] mRally;
   private Player mPointWinner;
   private int mBallLocationX;
@@ -30,12 +34,20 @@ public class Point
    * @param PTwoGameScore - player Two score
    * @param PointNumber - point number in game
    * @param PointIndex - point number in match
+   * @param breakPoint - is the point a breakpoint
    */
-  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex) {
+  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex, Boolean breakPoint, Boolean deuce) {
     this.mPOneGameScore = POneGameScore;
     this.mPTwoGameScore = PTwoGameScore;
     this.mPointNumber = PointNumber;
     this.mPointIndex = PointIndex;
+    mBreakPoint = breakPoint;
+    mDeuce = deuce;
+    mFirstServe = null;
+    mTennisCode = null;
+    mResult = null;
+    mStroke = null;
+    mHand = null;
   }
 
   /**
@@ -123,7 +135,7 @@ public class Point
    *
    * @return mUts
    */
-  public Timestamp getmUts ()
+  public Date getmUts ()
   {
     return mUts;
   }
@@ -133,7 +145,7 @@ public class Point
    *
    * @param mUts - the timestamp to set
    */
-  public void setmUts (Timestamp mUts)
+  public void setmUts (Date mUts)
   {
     this.mUts = mUts;
   }
@@ -143,7 +155,7 @@ public class Point
    *
    * @return mResult
    */
-  public char getmResult ()
+  public String getmResult ()
   {
     return mResult;
   }
@@ -153,7 +165,7 @@ public class Point
    *
    * @param mResult - the result to set
    */
-  public void setmResult (char mResult)
+  public void setmResult (String mResult)
   {
     this.mResult = mResult;
   }
@@ -163,7 +175,7 @@ public class Point
    *
    * @return mHand
    */
-  public char getmHand ()
+  public String getmHand ()
   {
     return mHand;
   }
@@ -173,7 +185,7 @@ public class Point
    *
    * @param mHand - the hand to set
    */
-  public void setmHand (char mHand)
+  public void setmHand (String mHand)
   {
     this.mHand = mHand;
   }
@@ -203,7 +215,7 @@ public class Point
    *
    * @return mTennisCode
    */
-  public char getmTennisCode ()
+  public String getmTennisCode ()
   {
     return mTennisCode;
   }
@@ -213,7 +225,7 @@ public class Point
    *
    * @param mTennisCode - the tennisCode to set
    */
-  public void setmTennisCode (char mTennisCode)
+  public void setmTennisCode (String mTennisCode)
   {
     this.mTennisCode = mTennisCode;
   }
@@ -223,7 +235,7 @@ public class Point
    *
    * @return mFirstServe
    */
-  public boolean getmFirstServe ()
+  public String getmFirstServe ()
   {
     return mFirstServe;
   }
@@ -233,7 +245,7 @@ public class Point
    *
    * @param mFirstServe - did they win the point on first serve
    */
-  public void setmFirstServe (boolean mFirstServe)
+  public void setmFirstServe (String mFirstServe)
   {
     this.mFirstServe = mFirstServe;
   }
@@ -316,5 +328,35 @@ public class Point
   public void setmBallLocationY (int mBallLocationY)
   {
     this.mBallLocationY = mBallLocationY;
+  }
+
+  /**
+   * getter for mServeError
+   *
+   * @return mServeError
+   */
+  public String getmServeError ()
+  {
+    return mServeError;
+  }
+
+  /**
+   * getter for mBreakPoint
+   *
+   * @return mBreakPoint
+   */
+  public Boolean getmBreakPoint ()
+  {
+    return mBreakPoint;
+  }
+
+  /**
+   * getter for mDeuce
+   *
+   * @return mDeuce
+   */
+  public Boolean getmDeuce ()
+  {
+    return mDeuce;
   }
 }

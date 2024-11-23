@@ -31,9 +31,12 @@ public class MainActivity extends AppCompatActivity {
 
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {
+            Player playerGuy = new Player ("theGuy");
+            Game theGame = new Game (1, playerGuy, 1, 1);
             dataDAO = new TennisDBDAO ();
             dataDAO.openDB ();
             String name = dataDAO.getPlayerName (1);
+            dataDAO.insertGame (theGame, 1);
             dataDAO.closeDB ();
             runOnUiThread (() -> {
                 tvFirst.setText (name);
