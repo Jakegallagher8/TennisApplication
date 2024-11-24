@@ -5,7 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".ShotTrackingFragment"
-        android:id="@+id/frameLayout3" >
+        android:id="@+id/frameLayout3"
+        android:background="#100F0F">
 
     <Button
             android:text="@string/btnSkip"
@@ -16,7 +17,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.914" />
+            app:layout_constraintVertical_bias="0.914"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <TextView
             android:text="@string/tvOrientation"
@@ -27,5 +30,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintVertical_bias="0.134" />
+            app:layout_constraintVertical_bias="0.134"
+            android:textColor="#FF0000" />
 </androidx.constraintlayout.widget.ConstraintLayout>

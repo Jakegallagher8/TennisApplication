@@ -5,7 +5,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".ScoringSystemFragment"
-        android:id="@+id/frameLayout" >
+        android:id="@+id/frameLayout"
+        android:background="#100F0F">
 
     <TextView
             android:text="@string/tvP1Name"
@@ -17,7 +18,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.044"
-            app:layout_constraintVertical_bias="0.04" />
+            app:layout_constraintVertical_bias="0.04"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP2Name"
@@ -29,7 +31,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.049"
-            app:layout_constraintVertical_bias="0.035" />
+            app:layout_constraintVertical_bias="0.035"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -41,7 +44,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.171"
-            app:layout_constraintVertical_bias="0.039" />
+            app:layout_constraintVertical_bias="0.039"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -54,7 +58,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintVertical_bias="0.039" />
+            app:layout_constraintVertical_bias="0.039"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -66,7 +71,8 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.119"
-            app:layout_constraintVertical_bias="0.039" />
+            app:layout_constraintVertical_bias="0.039"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -78,7 +84,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintHorizontal_bias="0.186"
-            app:layout_constraintVertical_bias="0.039" />
+            app:layout_constraintVertical_bias="0.039"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -90,7 +97,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintHorizontal_bias="0.277"
-            app:layout_constraintVertical_bias="0.039" />
+            app:layout_constraintVertical_bias="0.039"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -102,19 +110,21 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.173"
-            app:layout_constraintVertical_bias="0.049" />
+            app:layout_constraintVertical_bias="0.049"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="4dp"
+            android:layout_height="23dp"
             android:id="@+id/tvP2S2Score"
             app:layout_constraintStart_toEndOf="@+id/tvP2S1Score"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvP1S2Score"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.076"
-            app:layout_constraintVertical_bias="0.049" />
+            app:layout_constraintVertical_bias="0.049"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -126,7 +136,8 @@
             app:layout_constraintTop_toBottomOf="@+id/tvP1S3Score"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.119"
-            app:layout_constraintVertical_bias="0.049" />
+            app:layout_constraintVertical_bias="0.049"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -138,7 +149,8 @@
             app:layout_constraintTop_toBottomOf="@+id/tvP1S4Score"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.187"
-            app:layout_constraintVertical_bias="0.049" />
+            app:layout_constraintVertical_bias="0.049"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/defaultDashScore"
@@ -150,7 +162,8 @@
             app:layout_constraintTop_toBottomOf="@+id/tvP1S5Score"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.276"
-            app:layout_constraintVertical_bias="0.049" />
+            app:layout_constraintVertical_bias="0.049"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP1Name"
@@ -162,7 +175,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.022"
-            app:layout_constraintVertical_bias="0.1" />
+            app:layout_constraintVertical_bias="0.1"
+            android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP2Name"
@@ -174,7 +188,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.924"
-            app:layout_constraintVertical_bias="0.119" />
+            app:layout_constraintVertical_bias="0.119"
+            android:textColor="#FF0000" />
 
     <Button
             android:text="@string/btnAce"
@@ -186,7 +201,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.41"
-            app:layout_constraintVertical_bias="0.096" />
+            app:layout_constraintVertical_bias="0.096"
+            android:backgroundTint="#FF0000"
+            android:textColor="#090909" />
 
     <Button
             android:text="@string/Fault"
@@ -198,7 +215,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.534"
-            app:layout_constraintVertical_bias="0.091" />
+            app:layout_constraintVertical_bias="0.091"
+            android:backgroundTint="#FF0000"
+            android:textColor="#090909" />
 
     <Button
             android:text="@string/btnWinner"
@@ -210,7 +229,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.04"
-            app:layout_constraintVertical_bias="0.344" />
+            app:layout_constraintVertical_bias="0.344"
+            android:backgroundTint="#FF0000"
+            android:textColor="#090909" />
 
     <Button
             android:text="@string/btnUnforcedError"
@@ -222,7 +243,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.041"
-            app:layout_constraintVertical_bias="0.14" />
+            app:layout_constraintVertical_bias="0.14"
+            android:backgroundTint="#FF0000"
+            android:textColor="#090909" />
 
     <Button
             android:text="@string/btnForcedError"
@@ -234,7 +257,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.041"
-            app:layout_constraintVertical_bias="0.235" />
+            app:layout_constraintVertical_bias="0.235"
+            android:backgroundTint="#FF0000"
+            android:textColor="#090909" />
 
     <Button
             android:text="@string/Save"
@@ -246,7 +271,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0.477"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.039" />
+            app:layout_constraintHorizontal_bias="0.039"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/btnWinner"
@@ -258,7 +285,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.956"
-            app:layout_constraintVertical_bias="0.34" />
+            app:layout_constraintVertical_bias="0.34"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/btnP2UnforcedE"
@@ -270,7 +299,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.956"
-            app:layout_constraintVertical_bias="0.143" />
+            app:layout_constraintVertical_bias="0.143"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/btnForcedError"
@@ -282,7 +313,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.956"
-            app:layout_constraintVertical_bias="0.235" />
+            app:layout_constraintVertical_bias="0.235"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/rally"
@@ -294,7 +327,9 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.956"
-            app:layout_constraintVertical_bias="0.477" />
+            app:layout_constraintVertical_bias="0.477"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/btnPenalty"
@@ -306,10 +341,12 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.206"
-            app:layout_constraintVertical_bias="0.721" />
+            app:layout_constraintVertical_bias="0.721"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
-            android:text="Button"
+            android:text="@string/defaultScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP1ManScore"
@@ -318,10 +355,12 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.301"
-            app:layout_constraintVertical_bias="0.403" />
+            app:layout_constraintVertical_bias="0.403"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
-            android:text="Button"
+            android:text="@string/defaultScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/btnP2ManScore"
@@ -330,7 +369,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.636"
-            app:layout_constraintVertical_bias="0.403" />
+            app:layout_constraintVertical_bias="0.403"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="@string/btnPenalty"
@@ -342,7 +383,9 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.744"
-            app:layout_constraintVertical_bias="0.721" />
+            app:layout_constraintVertical_bias="0.721"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="Button"
@@ -354,7 +397,9 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.377"
-            app:layout_constraintVertical_bias="0.721" />
+            app:layout_constraintVertical_bias="0.721"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
     <Button
             android:text="Button"
@@ -366,6 +411,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.56"
-            app:layout_constraintVertical_bias="0.721" />
+            app:layout_constraintVertical_bias="0.721"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
