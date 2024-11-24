@@ -1,6 +1,7 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -12,9 +13,12 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import edu.pacificu.cs.cs325.tennisapp.databinding.ActivityMainBinding;
+
 public class MainActivity extends AppCompatActivity {
     private TennisDBDAO dataDAO;
     private TextView tvFirst;
+    private ActivityMainBinding mcBinding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +40,26 @@ public class MainActivity extends AppCompatActivity {
             runOnUiThread (() -> {
                 tvFirst.setText (name);
             });
+        });
+
+        mcBinding = ActivityMainBinding.inflate(getLayoutInflater());
+        View view = mcBinding.getRoot();
+        setContentView(view);
+
+        mcBinding.btnAnalyticalBreakdown.setOnClickListener((v)->{
+            getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .replace (R.id.fragment_container_view, AnalyiticalBreakdownFragment.class,
+                            null)
+                    .commit ();
+        });
+
+        mcBinding.btnPlayerSearch.setOnClickListener((v)->{
+            getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .replace (R.id.fragment_container_view, PlayerSearchFragment.class,
+                            null)
+                    .commit ();
         });
 
     }
