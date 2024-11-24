@@ -7,7 +7,32 @@
     <string name="btnP2Penalty">Penalty</string>
     <string name="btnP2ForcedE">Forced\nError</string>
     <string name="btnP2UnforcedE">Unforced\nError</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="setThree">Set 3</string>
+    <string name="AnalyticalBreakdownText">Analytical Breakdown</string>
+    <string name="MatchText">Match</string>
+    <string name="SetOneText">Set 1</string>
+    <string name="SetTwoText">Set 2</string>
+    <string name="SetThreeText">Set 3</string>
+    <string name="FirstServePercentText">First Serve %</string>
+    <string name="TotalPointsWonText">Total Points Won</string>
+    <string name="MaxPtsRowText">Max Pts/Row</string>
+    <string name="MaxGamesRowText">Max Games/Row</string>
+    <string name="PointsWonFirstText">Points Won 1st</string>
+    <string name="tvPointsWonReceiving">Points Won Receiving</string>
+    <string name="BreakpointsSavedText">Breakpoints Saved</string>
+    <string name="BreakpointsConvertedText">Breakpoints Converted</string>
+    <string name="StockPercentText">000% (0/0)</string>
+    <string name="StockIntText">0</string>
+    <string name="TakePlayerPictureText">Take Player Picture</string>
+    <string name="SavePictureText">Save Picture</string>
+    <string name="PlayerSearchText">Player Search</string>
+    <string name="EnterName">Enter Name Here...</string>
+    <string name="NameText">Name:</string>
+    <string name="TeamText">Team:</string>
+    <string name="HandednessText">Handedness:</string>
+    <string name="YearText">"Year: "</string>
+    <string name="RankText">Rank:</string>
+    <string name="SeePlayerStatsText">See Player Statistics</string>
+    <string name="takePic">Take Picture</string>
 </resources>
