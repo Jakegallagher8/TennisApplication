@@ -35,4 +35,7 @@
     <string name="RankText">Rank:</string>
     <string name="SeePlayerStatsText">See Player Statistics</string>
     <string name="takePic">Take Picture</string>
+    <string name="MatchSetupText">Match Setup</string>
+    <string name="ScoringSystemText">Scoring System</string>
+    <string name="DataTransferText">Data Transfer</string>
 </resources>
