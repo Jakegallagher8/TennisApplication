@@ -7,9 +7,10 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 public class PlayerSearchFragment extends Fragment {
-
+    private Button btnTakePicture;
 
 
     public PlayerSearchFragment() {
@@ -26,5 +27,8 @@ public class PlayerSearchFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_player_search, container, false);
+
+
+
     }
 }

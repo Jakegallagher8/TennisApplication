@@ -194,4 +194,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView7"
         app:layout_constraintVertical_bias="0.073" />
+
+    <Button
+        android:id="@+id/btnTakePlayerProfilePicture"
+        android:layout_width="194dp"
+        android:layout_height="72dp"
+        android:text="@string/TakePlayerPictureText"
+        app:layout_constraintBottom_toTopOf="@+id/ivPlayerSearchPicture"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/editTextText"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
