@@ -10,28 +10,28 @@
 
     <TextView
             android:text="@string/tvP1Name"
-            android:layout_width="153dp"
-            android:layout_height="30dp"
+            android:layout_width="570dp"
+            android:layout_height="40dp"
             android:id="@+id/tvP1Name"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.044"
+            app:layout_constraintHorizontal_bias="0.014"
             app:layout_constraintVertical_bias="0.04"
             android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP2Name"
-            android:layout_width="145dp"
-            android:layout_height="27dp"
+            android:layout_width="568dp"
+            android:layout_height="43dp"
             android:id="@+id/tvP2Name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvP1Name"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.049"
-            app:layout_constraintVertical_bias="0.035"
+            app:layout_constraintHorizontal_bias="0.014"
+            app:layout_constraintVertical_bias="0.021"
             android:textColor="#FF0000" />
 
     <TextView
@@ -83,7 +83,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintHorizontal_bias="0.186"
+            app:layout_constraintHorizontal_bias="0.15"
             app:layout_constraintVertical_bias="0.039"
             android:textColor="#FF0000" />
 
@@ -96,7 +96,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintHorizontal_bias="0.277"
+            app:layout_constraintHorizontal_bias="0.219"
             app:layout_constraintVertical_bias="0.039"
             android:textColor="#FF0000" />
 
@@ -122,7 +122,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvP1S2Score"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.076"
+            app:layout_constraintHorizontal_bias="0.115"
             app:layout_constraintVertical_bias="0.049"
             android:textColor="#FF0000" />
 
@@ -148,8 +148,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvP1S4Score"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.187"
-            app:layout_constraintVertical_bias="0.049"
+            app:layout_constraintHorizontal_bias="0.15"
+            app:layout_constraintVertical_bias="0.047"
             android:textColor="#FF0000" />
 
     <TextView
@@ -161,34 +161,34 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvP1S5Score"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.276"
-            app:layout_constraintVertical_bias="0.049"
+            app:layout_constraintHorizontal_bias="0.216"
+            app:layout_constraintVertical_bias="0.053"
             android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP1Name"
-            android:layout_width="566dp"
+            android:layout_width="573dp"
             android:layout_height="41dp"
             android:id="@+id/tvP1TitleName"
             app:layout_constraintTop_toBottomOf="@+id/tvP2Name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.022"
-            app:layout_constraintVertical_bias="0.1"
+            app:layout_constraintHorizontal_bias="0.014"
+            app:layout_constraintVertical_bias="0.09"
             android:textColor="#FF0000" />
 
     <TextView
             android:text="@string/tvP2Name"
-            android:layout_width="593dp"
+            android:layout_width="623dp"
             android:layout_height="44dp"
             android:id="@+id/tvP2TitleName"
             app:layout_constraintTop_toBottomOf="@+id/tvP2S5Score"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.924"
-            app:layout_constraintVertical_bias="0.119"
+            app:layout_constraintHorizontal_bias="0.969"
+            app:layout_constraintVertical_bias="0.118"
             android:textColor="#FF0000" />
 
     <Button
@@ -340,8 +340,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.206"
-            app:layout_constraintVertical_bias="0.721"
+            app:layout_constraintHorizontal_bias="0.205"
+            app:layout_constraintVertical_bias="0.748"
             android:textColor="#090909"
             android:backgroundTint="#FF0000" />
 
@@ -383,7 +383,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.744"
-            app:layout_constraintVertical_bias="0.721"
+            app:layout_constraintVertical_bias="0.748"
             android:textColor="#090909"
             android:backgroundTint="#FF0000" />
 
@@ -396,8 +396,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.377"
-            app:layout_constraintVertical_bias="0.721"
+            app:layout_constraintHorizontal_bias="0.375"
+            app:layout_constraintVertical_bias="0.748"
             android:textColor="#090909"
             android:backgroundTint="#FF0000" />
 
@@ -411,7 +411,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintHorizontal_bias="0.56"
-            app:layout_constraintVertical_bias="0.721"
+            app:layout_constraintVertical_bias="0.748"
             android:textColor="#090909"
             android:backgroundTint="#FF0000" />
 
