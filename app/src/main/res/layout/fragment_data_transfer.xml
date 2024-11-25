@@ -27,13 +27,12 @@
             android:text="@string/empty"
             android:ems="10"
             android:id="@+id/urlEntry"
-            android:hint="@string/urlEntry"
+            android:hint="@string/playerName"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.126"
-            app:layout_constraintVertical_bias="0.446"
+            app:layout_constraintVertical_bias="0.396"
             android:textColor="#FF0000" />
 
     <Button
@@ -45,23 +44,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.245"
-            app:layout_constraintVertical_bias="0.178"
+            app:layout_constraintVertical_bias="0.203"
             android:textColor="#090909"
             android:backgroundTint="#FF0000" />
-
-    <Button
-            android:text="@string/btnShareData"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/btnShareData"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintHorizontal_bias="0.718"
-            app:layout_constraintVertical_bias="0.602"
-            android:backgroundTint="#FF0000"
-            android:textColor="#090909" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

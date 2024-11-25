@@ -38,4 +38,25 @@
     <string name="MatchSetupText">Match Setup</string>
     <string name="ScoringSystemText">Scoring System</string>
     <string name="DataTransferText">Data Transfer</string>
+    <string name="btnWinner">Winner</string>
+    <string name="defaultDashScore">-</string>
+    <string name="tvP1Name">Player One</string>
+    <string name="tvP2Name">Player Two</string>
+    <string name="btnAce">Ace</string>
+    <string name="Fault">Fault</string>
+    <string name="btnUnforcedError">Unforced\nError</string>
+    <string name="btnForcedError">Forced\nError</string>
+    <string name="Save">Save</string>
+    <string name="btnPenalty">Penalty</string>
+    <string name="defaultScore">0</string>
+    <string name="tvOrientation">Sector 1, 2, and 3 are always the sectors closest to the net</string>
+    <string name="btnSkip">Skip</string>
+    <string name="tvDataTransfer">Data Transfer</string>
+    <string name="empty"></string>
+    <string name="btnImportURL">Look Up Player On Web</string>
+    <string name="playerName">Player Name</string>
+    <string name="tvPlayerName">Player Name</string>
+    <string name="tvLatestMatch">Latest Match</string>
+    <string name="tvFilteredMatches">Filtered Matches</string>
+    <string name="tvFilters">Filters</string>
 </resources>
