@@ -10,6 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -42,11 +43,13 @@ public class MainActivity extends AppCompatActivity {
             dataDAO = new TennisDBDAO ();
             dataDAO.openDB ();
             String name = dataDAO.getPlayerName (1);
-            int playerGuyID = dataDAO.insertPlayer(playerGuy);
-            int playerGalID = dataDAO.insertPlayer(playerGal);
-            int formatID = dataDAO.insertFormat (theFormat);
-            int matchID = dataDAO.insertMatch (theMatch);
-            dataDAO.insertPoint (thePoint, playerGuy, 1);
+            //int playerGuyID = dataDAO.insertPlayer(playerGuy);
+            //int playerGalID = dataDAO.insertPlayer(playerGal);
+            //int formatID = dataDAO.insertFormat (theFormat);
+            //int matchID = dataDAO.insertMatch (theMatch);
+            //dataDAO.insertPoint (thePoint, playerGuy, 1);
+            ArrayList<Integer> playermatch = new ArrayList<> ();
+            playermatch = dataDAO.getPlayerMatches ("Player Two", 10);
             dataDAO.closeDB ();
             runOnUiThread (() -> {
             });

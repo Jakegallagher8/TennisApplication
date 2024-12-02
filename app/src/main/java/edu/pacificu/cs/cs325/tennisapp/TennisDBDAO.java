@@ -497,4 +497,76 @@ public class TennisDBDAO
     return info;
   }
 
+  /**
+   * gets a players most recent matches from the database
+   *
+   * @param PlayerName - the player's Name
+   * @param numMatches - the number of matches to grab
+   * @return an arraylist of match ids
+   */
+  public ArrayList<Integer> getPlayerMatches (String PlayerName, int numMatches) {
+    ArrayList<Integer> matchList = new ArrayList<> ();
+    int startIndex = 0;
+    try {
+      String sql = "CALL searchPlayerOne (?, ?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setString(1, PlayerName);
+      statement.setInt(2,startIndex);
+      statement.setInt (3, numMatches);
+      ResultSet resultSet = statement.executeQuery();
+      while (resultSet.next()) {
+        matchList.add (resultSet.getInt("TennisMatch.MatchID"));
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL relSearchPlayerTwo (?, ?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setString(1, PlayerName);
+      statement.setInt(2,startIndex);
+      statement.setInt (3, numMatches);
+      ResultSet resultSet = statement.executeQuery();
+      while (resultSet.next()) {
+        matchList.add (resultSet.getInt("TennisMatch.MatchID"));
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return matchList;
+  }
+  /**
+   * gets a players stats in a specific match
+   *
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return an arraylist of float stats
+   */
+  public ArrayList<Integer> getMatchStats (int matchID, int playerID) {
+    ArrayList<Integer> matchStats = new ArrayList<> ();
+    try {
+      String sql = "CALL pointsServeFailMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        matchStats.add (resultSet.getInt (1));
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return matchStats;
+  }
+
+
 }
