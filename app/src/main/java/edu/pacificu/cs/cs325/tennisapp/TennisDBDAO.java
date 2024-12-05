@@ -542,14 +542,17 @@ public class TennisDBDAO
     return matchList;
   }
   /**
-   * gets a players stats in a specific match
+   * gets a players first serve percentage
    *
    * @param matchID - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
-   * @return an arraylist of float stats
+   * @return the first serve percent for a player in one match
    */
-  public ArrayList<Integer> getMatchStats (int matchID, int playerID) {
+  public double getServePercentMatch (int matchID, int playerID) {
     ArrayList<Integer> matchStats = new ArrayList<> ();
+    double servePercent = -1.0;
+    double failedServe;
+    double totalServe;
     try {
       String sql = "CALL pointsServeFailMatch (?, ?)";
       PreparedStatement statement = dbConn.prepareStatement(sql);
@@ -565,8 +568,239 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    return matchStats;
+    try {
+      String sql = "CALL pointsServedMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        matchStats.add (resultSet.getInt (1));
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    failedServe = matchStats.get (0);
+    totalServe = matchStats.get(1);
+
+    //handle division by 0
+    try {
+      servePercent = 1 - (failedServe / totalServe);
+    }
+    catch (ArithmeticException e) {
+      servePercent = 0;
+    }
+
+    return servePercent;
   }
 
+  /**
+   * gets a players with lead percentage
+   *
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return the percent of points won while in the lead
+   */
+  public double getLeadPercentMatch (int matchID, int playerID) {
+    double leadPercent = -1.0;
+    double leadWon = 0;
+    double leadTotal = 0;
+    try {
+      String sql = "CALL withLeadWonMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        leadWon = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL withLeadTotalMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        leadTotal = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    //handle division by 0
+    try {
+      leadPercent = 1 - (leadWon / leadTotal);
+    }
+    catch (ArithmeticException e) {
+      leadPercent = 0;
+    }
+
+    return leadPercent;
+  }
+
+  /**
+   * gets a players with Behind percentage
+   *
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return the percent of points won while behind
+   */
+  public double getBehindPercentMatch (int matchID, int playerID) {
+    double behindPercent = -1.0;
+    double behindWon = 0;
+    double behindTotal = 0;
+    try {
+      String sql = "CALL withBehindWonMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        behindWon = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL withBehindTotalMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        behindTotal = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    //handle division by 0
+    try {
+      behindPercent = 1 - (behindWon / behindTotal);
+    }
+    catch (ArithmeticException e) {
+      behindPercent = 0;
+    }
+
+    return behindPercent;
+  }
+
+  /**
+   * gets a players with breakpoint percentage
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return the percent of breakpoint points won
+   */
+  public double getBreakpointPercentMatch (int matchID, int playerID) {
+    double breakpointPercent = -1.0;
+    double breakpointWon = 0;
+    double breakpointTotal = 0;
+    try {
+      String sql = "CALL breakPointsServedWonMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        breakpointWon = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL breakPointsServedMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        breakpointTotal = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    //handle division by 0
+    try {
+      breakpointPercent = 1 - (breakpointWon / breakpointTotal);
+    }
+    catch (ArithmeticException e) {
+      breakpointPercent = 0;
+    }
+
+    return breakpointPercent;
+  }
+
+  /**
+   * gets a players with deucepoint percentage
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return the percent of deuce points won
+   */
+  public double getDeucePercentMatch (int matchID, int playerID) {
+    double deucePercent = -1.0;
+    double deuceWon = 0;
+    double deuceTotal = 0;
+    try {
+      String sql = "CALL deucePointsMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        deuceWon = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL deucePointsWonMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        deuceTotal = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    //handle division by 0
+    try {
+      deucePercent = 1 - (deuceWon / deuceTotal);
+    }
+    catch (ArithmeticException e) {
+      deucePercent = 0;
+    }
+
+    return deucePercent;
+  }
 
 }
