@@ -1,5 +1,7 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import androidx.lifecycle.ViewModel;
+
 import java.sql.Date;
 import java.util.ArrayList;
 import java.util.Random;
@@ -13,7 +15,7 @@ import java.util.Random;
  *
  * @author Andrew Zinn
  */
-public class Match
+public class Match extends ViewModel
 {
   private Date mDate;
   private int mPOneFinalScore;
@@ -29,10 +31,8 @@ public class Match
   /**
    * constructor for the Match class
    *
-   * @param playerOne - player one in match
-   * @param playerTwo - player two in match
    */
-  public Match(Player playerOne, Player playerTwo, MatchFormat theFormat) {
+  public Match () {
     Random random = new Random();
     int randomInt = random.nextInt();
 
@@ -41,13 +41,29 @@ public class Match
     this.mPTwoFinalScore = 0;
     this.mScoreboard = new int[2];
     this.mParticipants = new ArrayList<> ();
-    this.mParticipants.add(playerOne);
-    this.mParticipants.add(playerTwo);
     this.mSets = new ArrayList<>();
     this.mMatchWinner = null;
     this.mTemperature = 0.0f;
-    this.mMatchFormat = theFormat;
     this.mMUID = randomInt;
+  }
+  /**
+   * add the players to the match
+   *
+   * @param playerOne - player one in match
+   * @param playerTwo - player two in match
+   */
+  public void addPlayers (Player playerOne, Player playerTwo) {
+    this.mParticipants.add(playerOne);
+    this.mParticipants.add(playerTwo);
+  }
+
+  /**
+   * add the players to the match
+   *
+   * @param theFormat - the format for the match
+   */
+  public void setFormat (MatchFormat theFormat) {
+    this.mMatchFormat = theFormat;
   }
 
   /**

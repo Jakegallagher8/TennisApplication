@@ -21,6 +21,8 @@ public class MainActivity extends AppCompatActivity {
     private TennisDBDAO dataDAO;
     private TextView tvFirst;
     private ActivityMainBinding mcBinding;
+    private Match theMatch;
+    private MatchFormat theFormat;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,30 +35,12 @@ public class MainActivity extends AppCompatActivity {
          //   return insets;
         //});
 
+        theMatch = new Match ();
+        theFormat = new MatchFormat ();
+
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {
-            MatchFormat theFormat = new MatchFormat ("Casual", 3,false, 5, 5, false);
-            Player playerGuy = new Player ("theGuy");
-            Player playerGal = new Player ("theGal");
-            Match theMatch = new Match (playerGuy, playerGal, theFormat);
-            Point thePoint = new Point (1, 4, 4, 1000, false,false);
-            theMatch.setmMatchWinner (playerGuy);
-            theMatch.setmPOneFinalScore (2);
-            theMatch.setmPTwoFinalScore (1);
-            Game theGame = new Game (1, playerGuy, 1, 1);
-            dataDAO = new TennisDBDAO ();
-            dataDAO.openDB ();
-            String name = dataDAO.getPlayerName (1);
-            //int playerGuyID = dataDAO.insertPlayer(playerGuy);
-            //int playerGalID = dataDAO.insertPlayer(playerGal);
-            //int formatID = dataDAO.insertFormat (theFormat);
-            //int matchID = dataDAO.insertMatch (theMatch);
-            //dataDAO.insertPoint (thePoint, playerGuy, 1);
-            ArrayList<Integer> playermatch = new ArrayList<> ();
-            playermatch = dataDAO.getPlayerMatches ("Player Two", 10);
-            dataDAO.closeDB ();
-            runOnUiThread (() -> {
-            });
+            //database stuff
         });
 
         mcBinding = ActivityMainBinding.inflate(getLayoutInflater());
