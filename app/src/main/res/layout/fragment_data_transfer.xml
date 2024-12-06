@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".DataTransferFragment"
+        android:id="@+id/frameLayout4"
+        android:background="#100F0F">
+
+    <TextView
+            android:text="@string/tvDataTransfer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/tvDataTransfer"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.145"
+            android:textColor="#FF0000" />
+
+    <EditText
+            android:layout_width="513dp"
+            android:layout_height="39dp"
+            android:inputType="text"
+            android:text="@string/empty"
+            android:ems="10"
+            android:id="@+id/urlEntry"
+            android:hint="@string/playerName"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.396"
+            android:textColor="#FF0000" />
+
+    <Button
+            android:text="@string/btnImportURL"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnImportURL"
+            app:layout_constraintTop_toBottomOf="@+id/urlEntry"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.203"
+            android:textColor="#090909"
+            android:backgroundTint="#FF0000" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
