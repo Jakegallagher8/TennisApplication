@@ -59,4 +59,11 @@
     <string name="tvLatestMatch">Latest Match</string>
     <string name="tvFilteredMatches">Filtered Matches</string>
     <string name="tvFilters">Filters</string>
+    <string name="P2Name">Player 2</string>
+    <string name="MatchFormatText">Match Format</string>
+    <string name="BestOfSetsText">Best out of Sets #:</string>
+    <string name="AdvantageText">Advantage:</string>
+    <string name="BestOfGamesText">Best out of Games #:</string>
+    <string name="SuperTieBreakerText">Super Tie Breaker:</string>
+    <string name="EnterText">Enter Here</string>
 </resources>

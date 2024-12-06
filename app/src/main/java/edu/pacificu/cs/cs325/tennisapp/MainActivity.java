@@ -46,6 +46,21 @@ public class MainActivity extends AppCompatActivity {
         View view = mcBinding.getRoot();
         setContentView(view);
 
+        getSupportFragmentManager ().beginTransaction ()
+                .setReorderingAllowed (true)
+                .add (R.id.fragment_container_view,
+                        MatchSetupFragment.class, null)
+                .commit ();
+
+        mcBinding.btnMatchSetup.setOnClickListener((v) -> {
+            getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .add (R.id.fragment_container_view,
+                            MatchSetupFragment.class, null)
+                    .commit ();
+        });
+
+
         mcBinding.btnAnalyticalBreakdown.setOnClickListener((v)->{
             getSupportFragmentManager ().beginTransaction ()
                     .setReorderingAllowed (true)
@@ -58,6 +73,22 @@ public class MainActivity extends AppCompatActivity {
             getSupportFragmentManager ().beginTransaction ()
                     .setReorderingAllowed (true)
                     .replace (R.id.fragment_container_view, PlayerSearchFragment.class,
+                            null)
+                    .commit ();
+        });
+
+        mcBinding.btnScoringSystem.setOnClickListener((v)->{
+            getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .replace (R.id.fragment_container_view, ScoringSystemFragment.class,
+                            null)
+                    .commit ();
+        });
+
+        mcBinding.btnDataTransfer.setOnClickListener((v) ->{
+            getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .replace (R.id.fragment_container_view, DataTransferFragment.class,
                             null)
                     .commit ();
         });

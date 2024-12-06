@@ -1,7 +1,10 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 
+import androidx.annotation.OptIn;
+import androidx.camera.core.ExperimentalGetImage;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -9,9 +12,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
-public class PlayerSearchFragment extends Fragment {
-    private Button btnTakePicture;
+import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
+import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBinding;
 
+public class PlayerSearchFragment extends Fragment {
+    private FragmentPlayerSearchBinding mcBinding;
 
     public PlayerSearchFragment() {
         // Required empty public constructor
@@ -20,13 +25,29 @@ public class PlayerSearchFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+
     }
 
-    @Override
+    @OptIn(markerClass = ExperimentalGetImage.class) @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_player_search, container, false);
+
+        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding.inflate(
+                getLayoutInflater());
+        View view = mcBinding.getRoot();
+
+        mcBinding.btnTakePlayerProfilePicture.setOnClickListener((v) -> {
+
+            getActivity().getSupportFragmentManager().beginTransaction ()
+                    .setReorderingAllowed (true)
+                    .add (R.id.fragment_container_view,
+                            TakePlayerPictureFragment.class, null)
+                    .commit ();
+        });
+
+        return view;
 
 
 
