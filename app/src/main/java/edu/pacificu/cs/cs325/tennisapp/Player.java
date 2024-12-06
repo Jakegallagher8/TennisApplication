@@ -11,7 +11,7 @@ public class Player
   private Byte[] mPicture;
   private int mYear;
   private String mTeam;
-  private int mRank;
+  private String mRank;
   private String mIOC;
   private String mHandedness;
 
@@ -21,6 +21,10 @@ public class Player
   public Player (String msName)
   {
     this.mName = msName;
+    mTeam = null;
+    mRank = null;
+    mIOC = null;
+    mHandedness = null;
   }
 
   /**
@@ -104,7 +108,7 @@ public class Player
    *
    * @return mRank
    */
-  public int getmRank ()
+  public String getmRank ()
   {
     return mRank;
   }
@@ -114,7 +118,7 @@ public class Player
    *
    * @param mRank - the team to set
    */
-  public void setmRank (int mRank)
+  public void setmRank (String mRank)
   {
     this.mRank = mRank;
   }

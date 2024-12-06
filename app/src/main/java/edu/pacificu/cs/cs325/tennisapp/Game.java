@@ -24,7 +24,7 @@ public class Game
    * @param POneSetScore - player one score in current set
    * @param PTwoSetScore - player two score in current set
    */
-  public Game(int GameInSetNum, Player Server, int POneSetScore, int PTwoSetScore)
+  public Game (int GameInSetNum, Player Server, int POneSetScore, int PTwoSetScore)
   {
     this.mGameInSetNum = GameInSetNum;
     this.mServer = Server;
