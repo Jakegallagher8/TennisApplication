@@ -1,5 +1,6 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 /*
@@ -12,10 +13,10 @@ public class MatchFormat extends ViewModel
   private String mFormatName;
   private String mDescription;
   private String mCode;
-  private int mNumSets;
+  private Integer mNumSets;
   private Boolean mbAdvantage;
-  private int mGamesInSet;
-  private int mTibreakTo;
+  private Integer mGamesInSet;
+  private Integer mTibreakTo;
   private Boolean mbSuperTiebreak;
 
   /**

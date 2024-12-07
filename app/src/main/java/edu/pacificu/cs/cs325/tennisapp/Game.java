@@ -28,9 +28,20 @@ public class Game
   {
     this.mGameInSetNum = GameInSetNum;
     this.mServer = Server;
+    this.mPoints = new ArrayList<> ();
     this.mPOneSetScore = POneSetScore;
     this.mPTwoSetScore = PTwoSetScore;
-    this.mPoints = new ArrayList<> ();
+  }
+
+  /**
+   * conclusion for a game
+   *
+   * @param POneSetScore - player one score in current set
+   * @param PTwoSetScore - player two score in current set
+   */
+  public void gameConclusion (int POneSetScore, int PTwoSetScore) {
+    this.mPOneSetScore = POneSetScore;
+    this.mPTwoSetScore = PTwoSetScore;
   }
 
   /**

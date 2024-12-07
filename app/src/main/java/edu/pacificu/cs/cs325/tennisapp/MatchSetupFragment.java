@@ -16,8 +16,6 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentMatchSetupBinding;
 
 public class MatchSetupFragment extends Fragment {
     private FragmentMatchSetupBinding mcBinding;
-    private Match theMatch;
-    private MatchFormat theFormat;
 
     public MatchSetupFragment() {
         // Required empty public constructor
@@ -45,32 +43,75 @@ public class MatchSetupFragment extends Fragment {
     public void onViewCreated (@NonNull View view,
         @Nullable Bundle savedInstanceState)
     {
+        MainActivity main = (MainActivity)getActivity ();
         super.onViewCreated (view, savedInstanceState);
-        theMatch = new ViewModelProvider (getActivity ()).get(Match.class);
-        theFormat = new ViewModelProvider (getActivity ()).get(MatchFormat.class);
+        main.theMatch = new ViewModelProvider (getActivity ()).get (Match.class);
+        main.theFormat = new ViewModelProvider (getActivity ()).get (MatchFormat.class);
         // owner: getActivity() is MainActivity
 
 
         mcBinding.btnSetupMatch.setOnClickListener ((v) -> {
-            theFormat.setmFormatName (mcBinding.editFormatName.getText ().toString ());
+            main.theFormat.setmFormatName
+                (mcBinding.editFormatName.getText ().toString ());
 
             try
             {
-                theFormat.setmTibreakTo (Integer.parseInt (
+                main.theFormat.setmTibreakTo (Integer.parseInt (
                     mcBinding.editTiebreakTo.getText ().toString ()));
             }
             catch (NumberFormatException e) {
-                theFormat.setmTibreakTo (7);
+                main.theFormat.setmTibreakTo (7);
             }
             try
             {
-                theFormat.setmNumSets (Integer.parseInt
+                main.theFormat.setmNumSets (Integer.parseInt
                     (mcBinding.editBestOfSetsNumber.getText ().toString ()));
             }
             catch (NumberFormatException e) {
-                theFormat.setmNumSets (3);
+                main.theFormat.setmNumSets (3);
             }
+            try
+            {
+                main.theFormat.setmGamesInSet (Integer.parseInt
+                    (mcBinding.editBestOfGames.getText ().toString ()));
+            }
+            catch (NumberFormatException e) {
+                main.theFormat.setmGamesInSet (6);
+            }
+            main.theFormat.setMbAdvantage
+                (mcBinding.checkAdvantage.isChecked ());
+            main.theFormat.setMbSuperTiebreak
+                (mcBinding.checkSuperTieBreak.isChecked ());
 
+            main.playerOne = new Player ();
+            main.playerOne.setmName (mcBinding.editP1Name.getText ().toString ());
+            main.playerOne.setmTeam (mcBinding.editP1Team.getText ().toString ());
+            try
+            {
+                main.playerOne.setmYear (Integer.parseInt
+                    (mcBinding.editP1Year.getText ().toString ()));
+            }
+            catch (NumberFormatException e) {
+                main.playerOne.setmYear (2000);
+            }
+            main.playerOne.setmHandedness
+                (mcBinding.editP1Hand.getText ().toString ());
+
+            main.playerTwo = new Player ();
+            main.playerTwo.setmName (mcBinding.editP1Name.getText ().toString ());
+            main.playerTwo.setmTeam (mcBinding.editP1Team.getText ().toString ());
+            try
+            {
+                main.playerTwo.setmYear (Integer.parseInt
+                    (mcBinding.editP1Year.getText ().toString ()));
+            }
+            catch (NumberFormatException e) {
+                main.playerTwo.setmYear (2000);
+            }
+            main.playerTwo.setmHandedness
+                (mcBinding.editP1Hand.getText ().toString ());
+            main.theMatch.addPlayers (main.playerOne, main.playerTwo);
+            main.theMatch.setFormat (main.theFormat);
         });
 
     }

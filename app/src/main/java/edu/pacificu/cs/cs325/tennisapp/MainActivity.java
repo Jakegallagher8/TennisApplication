@@ -21,8 +21,10 @@ public class MainActivity extends AppCompatActivity {
     private TennisDBDAO dataDAO;
     private TextView tvFirst;
     private ActivityMainBinding mcBinding;
-    private Match theMatch;
-    private MatchFormat theFormat;
+    public Match theMatch;
+    public MatchFormat theFormat;
+    public Player playerOne;
+    public Player playerTwo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
 
         theMatch = new Match ();
         theFormat = new MatchFormat ();
+        playerOne = new Player ();
+        playerTwo = new Player ();
 
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {

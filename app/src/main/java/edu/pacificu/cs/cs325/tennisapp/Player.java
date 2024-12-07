@@ -18,9 +18,8 @@ public class Player
   /**
    * constructor for the Player class
    */
-  public Player (String msName)
+  public Player ()
   {
-    this.mName = msName;
     mTeam = null;
     mRank = null;
     mIOC = null;
