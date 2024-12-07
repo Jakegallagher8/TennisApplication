@@ -67,4 +67,17 @@
     <string name="cbtnOPS">Opponent\nPlayer Search</string>
     <string name="OPSName">Enter Opponent Name...</string>
     <string name="blank" />
+    <string name="P2Name">Player 2</string>
+    <string name="MatchFormatText">Match Format</string>
+    <string name="BestOfSetsText">Best out of Sets #:</string>
+    <string name="AdvantageText">Advantage:</string>
+    <string name="BestOfGamesText">Best out of Games #:</string>
+    <string name="SuperTieBreakerText">Super Tie Breaker:</string>
+    <string name="EnterText">Enter Here</string>
+    <string name="SetupButton">Setup Match</string>
+    <string name="FormatName">Format Name</string>
+    <string name="TiebreakTo">Tibreak To Value</string>
+    <string name="DefaultTibreak">7</string>
+    <string name="BirthYear">Birth Year</string>
+    <string name="SaveMatch">Save Match</string>
 </resources>

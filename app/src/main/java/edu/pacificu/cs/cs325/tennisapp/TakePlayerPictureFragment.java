@@ -1,45 +1,75 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+
+import android.Manifest;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.media.Image;
 import android.os.Bundle;
+
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ExperimentalGetImage;
+import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.camera.view.PreviewView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
+
 
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 
+import android.graphics.PorterDuffXfermode;
+import android.graphics.PorterDuff;
+
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.common.util.concurrent.ListenableFuture;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.segmentation.Segmentation;
+import com.google.mlkit.vision.segmentation.SegmentationMask;
+import com.google.mlkit.vision.segmentation.Segmenter;
+import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions;
 
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
+import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBinding;
 
-public class TakePlayerPictureFragment extends Fragment {
+
+@ExperimentalGetImage public class TakePlayerPictureFragment extends Fragment implements ImageAnalysis.Analyzer {
     private ActivityResultLauncher<String> mCameraPermissionRequest;
-    public boolean mbCameraPermissions;
+    private boolean mbCameraPermissions;
     private ListenableFuture<ProcessCameraProvider> mcCameraProviderFuture;
     private ImageCapture mcImageCapture;
-    private PreviewView mcPreviewView;
     private ScheduledExecutorService mcCameraBackgroundExecutor;
-    private ImageView mcImgView;
+    private FragmentTakePlayerPictureBinding mcBinding;
+    private InputImage imageInput;
+    private Image mediaImage;
+    private ByteArrayOutputStream byteArrayStream = new ByteArrayOutputStream();
+    private ByteBuffer maskBuff;
+    private int maskWidth;
+    private int maskHeight;
 
     public TakePlayerPictureFragment() {
         // Required empty public constructor
@@ -49,7 +79,18 @@ public class TakePlayerPictureFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-/*
+    }
+
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        // Inflate the layout for this fragment
+
+        mcBinding = FragmentTakePlayerPictureBinding.inflate(
+                getLayoutInflater());
+        View view = mcBinding.getRoot();
+
         mbCameraPermissions = false;
         mCameraPermissionRequest =
                 registerForActivityResult(new ActivityResultContracts
@@ -63,7 +104,8 @@ public class TakePlayerPictureFragment extends Fragment {
                             }
                         }
                 );
-        mcCameraProviderFuture = ProcessCameraProvider.getInstance(this);
+
+        mcCameraProviderFuture = ProcessCameraProvider.getInstance(this.requireActivity());
         mcCameraProviderFuture.addListener(() -> {
             try {
                 ProcessCameraProvider cameraProvider = mcCameraProviderFuture.get();
@@ -72,47 +114,83 @@ public class TakePlayerPictureFragment extends Fragment {
                 // No errors need to be handled for this Future.
                 // This should never be reached.
             }
-        }, ContextCompat.getMainExecutor(this));
+        }, ContextCompat.getMainExecutor(this.requireActivity()));
 
-        ByteArrayOutputStream byteArrayStream = new ByteArrayOutputStream();
-        ImageCapture.OutputFileOptions outputFileOptions =
-                new ImageCapture.OutputFileOptions.Builder(byteArrayStream).build();
-        mcCameraBackgroundExecutor =
-                Executors.newSingleThreadScheduledExecutor();
+        mcBinding.btnTakePic.setOnClickListener((v)->{
 
-        mcImageCapture.takePicture(
-                mcCameraBackgroundExecutor,
-                new ImageCapture.OnImageCapturedCallback() {
-                    @Override
-                    public void onCaptureSuccess(ImageProxy image) {
-                        // the image is in image!
-                        Log.d("Camera:", "Took a picture!");
-                    }
-                    @Override
-                    public void onError(ImageCaptureException error) {
-                        Log.d("Camera: ", "error!" + error.toString());
-                    }
-                }
-        );
+            try {
+                mcCameraBackgroundExecutor =
+                        Executors.newSingleThreadScheduledExecutor();
 
-*/
-    }
+                mcCameraBackgroundExecutor = Executors.newSingleThreadScheduledExecutor();
+                mcImageCapture.takePicture(
+                        mcCameraBackgroundExecutor,
+                        new ImageCapture.OnImageCapturedCallback() {
+                            @Override
+                            public void onCaptureSuccess(ImageProxy image) {
+                                // the image is in image!
+                                Log.d("Camera:", "Took a picture!");
+                                Bitmap bitmap = image.toBitmap();
+                                bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayStream);
 
+                                SelfieSegmenterOptions options =
+                                        new SelfieSegmenterOptions.Builder()
+                                                .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
+                                                .enableRawSizeMask()
+                                                .build();
 
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_take_player_picture, container, false);
+                                Segmenter segmenter = Segmentation.getClient(options);
 
-    }
-/*
-    protected void onPause() {
-        super.onPause();
-        if ( null != mcCameraBackgroundExecutor ) {
-            mcCameraBackgroundExecutor.shutdown();
-            mcCameraBackgroundExecutor = null;
-        }
+                                analyze(image);
+
+                                Task<SegmentationMask> result =
+                                        segmenter.process(imageInput)
+                                                .addOnSuccessListener(
+                                                        new OnSuccessListener<SegmentationMask>() {
+                                                            @Override
+                                                            public void onSuccess(SegmentationMask mask) {
+                                                                Log.d("Camera:", "In onSuccess");
+                                                                // Task completed successfully
+                                                                // ...
+                                                                maskBuff = mask.getBuffer();
+                                                                maskWidth = mask.getWidth();
+                                                                maskHeight = mask.getHeight();
+
+                                                                Bitmap maskBitmap = Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
+
+                                                                //Bitmap finalBitmap = applyMask(bitmap, maskBitmap);
+
+                                                                getActivity().runOnUiThread(() -> {
+                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bitmap);
+                                                                    mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
+                                                                    mcBinding.ivPlayerProfilePicture.setRotation(90);
+                                                                });
+                                                            }
+
+                                                        })
+                                                .addOnFailureListener(
+                                                        new OnFailureListener() {
+                                                            @Override
+                                                            public void onFailure(@NonNull Exception e) {
+                                                                // Task failed with an exception
+                                                                // ...
+                                                            }
+                                                        });
+
+                            }
+                            @Override
+                            public void onError(ImageCaptureException error) {
+                                Log.d("Camera: ", "error!" + error.toString());
+                            }
+                        }
+                );
+
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        return view;
     }
 
     private void checkPermissions() {
@@ -120,25 +198,67 @@ public class TakePlayerPictureFragment extends Fragment {
         // launch the activity, call this in onCreate()
         //
         // In other situations you might wait until a button click to ask.
-        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) !=
-                PackageManager.PERMISSION_GRANTED) {
-            mCameraPermissionRequest.launch(android.Manifest.permission.CAMERA);
+        if (ActivityCompat.checkSelfPermission(this.requireActivity(), Manifest.permission.CAMERA) !=
+                PackageManager.PERMISSION_GRANTED)
+        {
+            mCameraPermissionRequest.launch(Manifest.permission.CAMERA);
         }
     }
+
     void bindPreview(@NonNull ProcessCameraProvider cameraProvider) {
         checkPermissions ();
         mcImageCapture =
                 new ImageCapture.Builder()
-                        .setTargetRotation(getDisplay().getRotation())
+                        .setTargetRotation(this.requireActivity().getDisplay().getRotation())
                         .build();
         Preview preview = new Preview.Builder()
                 .build();
         CameraSelector cameraSelector = new CameraSelector.Builder()
                 .requireLensFacing(CameraSelector.LENS_FACING_BACK)
                 .build();
-        preview.setSurfaceProvider(mcPreviewView.getSurfaceProvider());
+        preview.setSurfaceProvider(mcBinding.viewFinder.getSurfaceProvider());
         Camera camera = cameraProvider.bindToLifecycle(this,
                 cameraSelector, preview, mcImageCapture);
     }
-*/
+
+
+    public void onPause() {
+        super.onPause();
+        if ( null != mcCameraBackgroundExecutor ) {
+            mcCameraBackgroundExecutor.shutdown();
+            mcCameraBackgroundExecutor = null;
+        }
+    }
+
+
+    @Override
+    public void analyze(@NonNull ImageProxy imageProxy) {
+        Log.d("Camera:", "In analyze");
+        mediaImage = imageProxy.getImage();
+        if (mediaImage != null) {
+            imageInput =
+                    InputImage.fromMediaImage(mediaImage, imageProxy.getImageInfo().getRotationDegrees());
+            // Pass image to an ML Kit Vision API
+            // ...
+
+        }
+    }
+
+    @ColorInt
+    private int[] maskColorsFromByteBuffer(ByteBuffer byteBuffer) {
+        @ColorInt int[] colors = new int[maskWidth * maskHeight];
+        for (int i = 0; i < maskWidth * maskHeight; i++) {
+            float backgroundLikelihood = 1 - byteBuffer.getFloat();
+            if (backgroundLikelihood > 0.9) {
+                colors[i] = Color.argb(255, 0, 0, 0);
+            } else if (backgroundLikelihood > 0.2) {
+                // Linear interpolation to make sure when backgroundLikelihood is 0.2, the alpha is 0 and
+                // when backgroundLikelihood is 0.9, the alpha is 128.
+                // +0.5 to round the float value to the nearest int.
+                int alpha = (int) (182.9 * backgroundLikelihood - 36.6 + 0.5);
+                colors[i] = Color.argb(255, 0, 0, 0);
+            }
+        }
+        return colors;
+    }
 }

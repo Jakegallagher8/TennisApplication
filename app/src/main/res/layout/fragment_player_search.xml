@@ -125,6 +125,8 @@
         android:layout_height="62dp"
         android:backgroundTint="#FF0000"
         android:text="@string/SeePlayerStatsText"
+        android:textColor=" #090909"
+        android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -197,11 +199,16 @@
 
     <Button
         android:id="@+id/btnTakePlayerProfilePicture"
-        android:layout_width="194dp"
-        android:layout_height="72dp"
+        android:layout_width="209dp"
+        android:layout_height="88dp"
+        android:backgroundTint="#FF0000"
         android:text="@string/TakePlayerPictureText"
+        android:textColor=" #090909"
+        android:textSize="24sp"
         app:layout_constraintBottom_toTopOf="@+id/ivPlayerSearchPicture"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.48"
         app:layout_constraintStart_toEndOf="@+id/editTextText"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.659" />
 </androidx.constraintlayout.widget.ConstraintLayout>

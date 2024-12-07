@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/frameLayout5"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#100F0F"
+    tools:context=".MatchSetupFragment">
+
+    <EditText
+            android:id="@+id/editTiebreakTo"
+            android:layout_width="230dp"
+            android:layout_height="47dp"
+            android:ems="10"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.3"
+            app:layout_constraintStart_toEndOf="@+id/tvBestOfGames"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.751"
+            android:text="@string/DefaultTibreak" />
+
+    <TextView
+            android:id="@+id/tvSetupTiebreakTo"
+            android:layout_width="206dp"
+            android:layout_height="40dp"
+            android:text="@string/TiebreakTo"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.702"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.744" />
+
+    <EditText
+            android:id="@+id/editFormatName"
+            android:layout_width="232dp"
+            android:layout_height="44dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.032"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupBestSets"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.748" />
+
+    <TextView
+            android:id="@+id/tvSetupFormatName"
+            android:layout_width="206dp"
+            android:layout_height="40dp"
+            android:text="@string/FormatName"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.095"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.744" />
+
+    <TextView
+            android:id="@+id/tvMatchSetup"
+            android:layout_width="243dp"
+            android:layout_height="39dp"
+            android:text="@string/MatchSetupText"
+            android:textAlignment="center"
+            android:textSize="34sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.499"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.109"
+            android:textColor="#FFFFFF" />
+
+    <TextView
+            android:id="@+id/tvMatchFormat"
+            android:layout_width="249dp"
+            android:layout_height="43dp"
+            android:text="@string/MatchFormatText"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.627"
+            app:layout_constraintHorizontal_bias="0.502" />
+
+    <TextView
+            android:id="@+id/tvSetupPlayerOne"
+            android:layout_width="233dp"
+            android:layout_height="39dp"
+            android:text="@string/P1Name"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.206"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.224" />
+
+    <TextView
+            android:id="@+id/tvSetupP1Name"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/NameText"
+            android:textAlignment="textStart"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.116"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.311" />
+
+    <TextView
+            android:id="@+id/tvSetupBestSets"
+            android:layout_width="206dp"
+            android:layout_height="40dp"
+            android:text="@string/BestOfSetsText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.096"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupFormatName"
+            app:layout_constraintVertical_bias="0.084" />
+
+    <TextView
+            android:id="@+id/tvSetupAdvantage"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/AdvantageText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.113"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupBestSets"
+            app:layout_constraintVertical_bias="0.089" />
+
+    <TextView
+            android:id="@+id/tvSetupP2Name"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/NameText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.699"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.311" />
+
+    <TextView
+            android:id="@+id/tvSetupP1Team"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/TeamText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.115"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP1Name"
+            app:layout_constraintVertical_bias="0.022" />
+
+    <TextView
+            android:id="@+id/tvSetupP2Team"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/TeamText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.698"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP2Name"
+            app:layout_constraintVertical_bias="0.022" />
+
+    <TextView
+            android:id="@+id/tvSetupP1Year"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/BirthYear"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.114"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP1Team"
+            app:layout_constraintVertical_bias="0.027" />
+
+    <TextView
+            android:id="@+id/tvSetupP2Year"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/BirthYear"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.698"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP2Team"
+            app:layout_constraintVertical_bias="0.027" />
+
+    <TextView
+            android:id="@+id/tvSetupP1Hand"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/HandednessText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.113"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP1Year"
+            app:layout_constraintVertical_bias="0.036" />
+
+    <TextView
+            android:id="@+id/tvSetupP2Hand"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/HandednessText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.698"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP2Year"
+            app:layout_constraintVertical_bias="0.036" />
+
+    <TextView
+            android:id="@+id/tvBestOfGames"
+            android:layout_width="230dp"
+            android:layout_height="43dp"
+            android:text="@string/BestOfGamesText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.695"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupTiebreakTo"
+            app:layout_constraintVertical_bias="0.066" />
+
+    <TextView
+            android:id="@+id/tvSuperTieBreaker"
+            android:layout_width="219dp"
+            android:layout_height="46dp"
+            android:text="@string/SuperTieBreakerText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.698"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvBestOfGames"
+            app:layout_constraintVertical_bias="0.089" />
+
+    <TextView
+            android:id="@+id/tvSetupPlayerTwo"
+            android:layout_width="233dp"
+            android:layout_height="39dp"
+            android:text="@string/P2Name"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.819"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.224" />
+
+    <EditText
+            android:id="@+id/editP1Name"
+            android:layout_width="233dp"
+            android:layout_height="43dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.036"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP1Name"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.313" />
+
+    <EditText
+            android:id="@+id/editBestOfSetsNumber"
+            android:layout_width="232dp"
+            android:layout_height="44dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.032"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupBestSets"
+            app:layout_constraintTop_toBottomOf="@+id/editFormatName"
+            app:layout_constraintVertical_bias="0.061" />
+
+    <EditText
+            android:id="@+id/editP2Name"
+            android:layout_width="227dp"
+            android:layout_height="43dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.122"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP2Name"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.307" />
+
+    <EditText
+            android:id="@+id/editP2Team"
+            android:layout_width="234dp"
+            android:layout_height="44dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.14"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP2Team"
+            app:layout_constraintTop_toBottomOf="@+id/editP2Name"
+            app:layout_constraintVertical_bias="0.022" />
+
+    <EditText
+            android:id="@+id/editP2Year"
+            android:layout_width="229dp"
+            android:layout_height="48dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.133"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP2Year"
+            app:layout_constraintTop_toBottomOf="@+id/editP2Team"
+            app:layout_constraintVertical_bias="0.018" />
+
+    <EditText
+            android:id="@+id/editP2Hand"
+            android:layout_width="232dp"
+            android:layout_height="42dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.137"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP2Hand"
+            app:layout_constraintTop_toBottomOf="@+id/editP2Year"
+            app:layout_constraintVertical_bias="0.016" />
+
+    <EditText
+            android:id="@+id/editBestOfGames"
+            android:layout_width="230dp"
+            android:layout_height="47dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.3"
+            app:layout_constraintStart_toEndOf="@+id/tvBestOfGames"
+            app:layout_constraintTop_toBottomOf="@+id/editTiebreakTo"
+            app:layout_constraintVertical_bias="0.042" />
+
+    <EditText
+            android:id="@+id/editP1Team"
+            android:layout_width="240dp"
+            android:layout_height="43dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.037"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP1Team"
+            app:layout_constraintTop_toBottomOf="@+id/editP1Name"
+            app:layout_constraintVertical_bias="0.014" />
+
+    <EditText
+            android:id="@+id/editP1Year"
+            android:layout_width="234dp"
+            android:layout_height="43dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.038"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP1Year"
+            app:layout_constraintTop_toBottomOf="@+id/editP1Team"
+            app:layout_constraintVertical_bias="0.023" />
+
+    <EditText
+            android:id="@+id/editP1Hand"
+            android:layout_width="222dp"
+            android:layout_height="50dp"
+            android:ems="10"
+            android:hint="@string/EnterText"
+            android:inputType="text"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#FFFFFF"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.039"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupP1Hand"
+            app:layout_constraintTop_toBottomOf="@+id/editP1Year"
+            app:layout_constraintVertical_bias="0.021" />
+
+    <Button
+            android:text="@string/SetupButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/btnSetupMatch"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000" />
+
+    <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/checkAdvantage"
+            app:layout_constraintStart_toEndOf="@+id/tvSetupAdvantage"
+            app:layout_constraintTop_toBottomOf="@+id/editBestOfSetsNumber"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.11"
+            app:layout_constraintVertical_bias="0.056" />
+
+    <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/checkSuperTieBreak"
+            app:layout_constraintStart_toEndOf="@+id/tvSuperTieBreaker"
+            app:layout_constraintTop_toBottomOf="@+id/editBestOfGames"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.441"
+            app:layout_constraintVertical_bias="0.023" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
