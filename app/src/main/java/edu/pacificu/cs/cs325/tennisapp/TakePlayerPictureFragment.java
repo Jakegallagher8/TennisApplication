@@ -5,7 +5,10 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.media.Image;
 import android.os.Bundle;
 
@@ -133,6 +136,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                 Bitmap bitmap = image.toBitmap();
                                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayStream);
 
+
                                 SelfieSegmenterOptions options =
                                         new SelfieSegmenterOptions.Builder()
                                                 .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
@@ -156,13 +160,29 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                                                 maskWidth = mask.getWidth();
                                                                 maskHeight = mask.getHeight();
 
-                                                                Bitmap maskBitmap = Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
+                                                                Bitmap maskBitmap= Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
 
-                                                                //Bitmap finalBitmap = applyMask(bitmap, maskBitmap);
+                                                                Bitmap resizedBitmap = Bitmap.createScaledBitmap(maskBitmap, bitmap.getWidth() - 250, bitmap.getHeight() + 425, false);
+
+                                                                Matrix matrix = new Matrix();
+                                                                matrix.postRotate(270);
+                                                                Bitmap rotateBitmap = Bitmap.createBitmap(resizedBitmap, 0, 0, resizedBitmap.getWidth(), resizedBitmap.getHeight(), matrix, true);
+
+
+                                                                Bitmap bmOverlay = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig());
+                                                                Canvas canvas = new Canvas(bmOverlay);
+                                                                canvas.drawBitmap(bitmap, new Matrix(), null);
+                                                                canvas.drawBitmap(rotateBitmap, 0, -25
+                                                                        , null);
+
+                                                                bitmap.recycle();
+                                                                maskBitmap.recycle();
+                                                                resizedBitmap.recycle();
+
 
                                                                 getActivity().runOnUiThread(() -> {
-                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bitmap);
-                                                                    mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
+                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bmOverlay);
+                                                                    //mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
                                                                     mcBinding.ivPlayerProfilePicture.setRotation(90);
                                                                 });
                                                             }
