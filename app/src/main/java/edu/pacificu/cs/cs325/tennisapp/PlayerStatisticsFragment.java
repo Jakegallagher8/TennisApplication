@@ -81,6 +81,30 @@ public class PlayerStatisticsFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated (view, savedInstanceState);
+
+    mcBinding.cbtnLast5.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.cbtnLast10.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.cbtnLH.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.cbtnSpecificYear.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.cbtnRH.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.cbtnOPS.setOnClickListener ((v) -> {
+
+    });
   }
 
   private void buildStatTypeList (ArrayList<String> cList) {

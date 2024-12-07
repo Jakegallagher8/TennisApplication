@@ -14,6 +14,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ExperimentalGetImage;
@@ -260,5 +261,18 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
             }
         }
         return colors;
+    }
+
+    @Override
+    public void onDestroyView ()
+    {
+        super.onDestroyView ();
+    }
+
+    @Override
+    public void onViewCreated (@NonNull View view,
+        @Nullable Bundle savedInstanceState)
+    {
+        super.onViewCreated (view, savedInstanceState);
     }
 }

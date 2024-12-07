@@ -50,6 +50,56 @@ public class ScoringSystemFragment extends Fragment
     MainActivity main = (MainActivity)getActivity ();
     super.onViewCreated (view, savedInstanceState);
 
+    mcBinding.btnFault.setOnClickListener ((v) -> {
 
+    });
+
+    mcBinding.btnAce.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2Win.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1Win.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1ForcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnSave.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1UnforcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1ManScore.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2ManScore.setOnClickListener ((v) -> {
+
+    });
   }
 }
