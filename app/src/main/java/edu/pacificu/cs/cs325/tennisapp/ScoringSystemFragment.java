@@ -10,6 +10,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.util.ArrayList;
+
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding;
 
 public class ScoringSystemFragment extends Fragment
@@ -49,7 +51,133 @@ public class ScoringSystemFragment extends Fragment
   {
     MainActivity main = (MainActivity)getActivity ();
     super.onViewCreated (view, savedInstanceState);
+    Set currentSet = main.theMatch.getmSets ().get
+        (main.theMatch.getmSets ().size () - 1);
+    Game currentGame = currentSet.getmGames ().get
+        (currentSet.getmGames ().size () - 1);
+    Point previousPoint;
+    Point currentPoint;
+    ArrayList<Integer> p1SetScores = new ArrayList<> ();
+    ArrayList<Integer> p2SetScores = new ArrayList<> ();
 
+    if (!currentGame.getmPoints ().isEmpty ()) {
+      previousPoint = currentGame.getmPoints ().get
+          (currentGame.getmPoints ().size () - 1);
+    }
+    else {
+      // no previous points means it is the first point of a match
+      previousPoint = new Point (0,0,
+          -1,-1);
+    }
+
+    //setup set score display
+    if (main.theFormat.getmNumSets () != null) {
+      for (Set set : main.theMatch.getmSets ()) {
+        Game finalGame = set.getmGames ().get (set.getmGames ().size () - 1);
+        p1SetScores.add (finalGame.getmPOneSetScore ());
+        p2SetScores.add (finalGame.getmPTwoSetScore ());
+      }
+
+      for (int i = p1SetScores.size (); i < main.theFormat.getmNumSets (); i++) {
+        p1SetScores.add (0);
+        p2SetScores.add (0);
+      }
+
+      StringBuilder p1ScoreDisplayBuilder = new StringBuilder ();
+      StringBuilder p2ScoreDisplayBuilder = new StringBuilder ();
+
+      p1ScoreDisplayBuilder.append (main.playerOne.getmName ());
+      p1ScoreDisplayBuilder.append (" : ");
+      p2ScoreDisplayBuilder.append (main.playerTwo.getmName ());
+      p2ScoreDisplayBuilder.append (" : ");
+
+      for (int i = 0; i < main.theFormat.getmNumSets () - 1;
+           i++) {
+        p1ScoreDisplayBuilder.append (p1SetScores.get (i)).append (" - ");
+        p2ScoreDisplayBuilder.append (p2SetScores.get (i)).append (" - ");
+      }
+      p1ScoreDisplayBuilder.append (p1SetScores.get (p1SetScores.size () - 1));
+      p2ScoreDisplayBuilder.append (p2SetScores.get (p1SetScores.size () - 1));
+      String p1ScoreDisplay = p1ScoreDisplayBuilder.toString ();
+      String p2ScoreDisplay = p2ScoreDisplayBuilder.toString ();
+
+      mcBinding.tvP1SetScores.setText (p1ScoreDisplay);
+      mcBinding.tvP2SetScores.setText (p2ScoreDisplay);
+      mcBinding.tvP1TitleName.setText (main.playerOne.getmName ());
+      mcBinding.tvP2TitleName.setText (main.playerTwo.getmName ());
+    }
+
+    mcBinding.btnSave.setOnClickListener ((v) -> {
+      // insert to db
+    });
+
+    mcBinding.btnAce.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnFault.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1Win.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1ForcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1UnforcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1ManScore.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
+      //player 2 point
+    });
+
+    mcBinding.btnP2Win.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
+
+    });
+
+    mcBinding.btnP2ManScore.setOnClickListener ((v) -> {
+      //player 2 point
+    });
+
+    mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
+      //player 1 point
+    });
 
   }
+
+  /**
+   * decides if a point is a deuce
+   *
+   * @param thePoint - the point to decide for
+   * @return true if is a duece
+   */
+  private Boolean isDeuce (Point thePoint) {
+    Boolean isDeuce = false;
+    int p1GameScore = thePoint.getmPOneGameScore ();
+    int p2GameScore = thePoint.getmPTwoGameScore ();
+    int gameScoreDiff = p1GameScore - p2GameScore;
+
+    if ((p1GameScore >= 3 || p2GameScore >= 3) && gameScoreDiff == 0) {
+      isDeuce = true;
+    }
+
+    return isDeuce;
+  }
+
 }

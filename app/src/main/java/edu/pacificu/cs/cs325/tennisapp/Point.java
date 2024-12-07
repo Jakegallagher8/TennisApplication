@@ -34,16 +34,15 @@ public class Point
    * @param PTwoGameScore - player Two score
    * @param PointNumber - point number in game
    * @param PointIndex - point number in match
-   * @param breakPoint - is the point a breakpoint
    */
-  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex, Boolean breakPoint, Boolean deuce) {
+  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex) {
     this.mUts = new Date(System.currentTimeMillis());
     this.mPOneGameScore = POneGameScore;
     this.mPTwoGameScore = PTwoGameScore;
     this.mPointNumber = PointNumber;
     this.mPointIndex = PointIndex;
-    mBreakPoint = breakPoint;
-    mDeuce = deuce;
+    mBreakPoint = false;
+    mDeuce = false;
     mFirstServe = null;
     mTennisCode = "t";
     mResult = "m";
@@ -353,6 +352,16 @@ public class Point
   }
 
   /**
+   * setter for mBreakpoint
+   *
+   * @param bBreakpoint - is the point a breakpoint
+   */
+  public void setmBreakPoint (Boolean bBreakpoint)
+  {
+    this.mBreakPoint = bBreakpoint;
+  }
+
+  /**
    * getter for mDeuce
    *
    * @return mDeuce
@@ -360,5 +369,15 @@ public class Point
   public Boolean getmDeuce ()
   {
     return mDeuce;
+  }
+
+  /**
+   * setter for mDeuce
+   *
+   * @param bDeuce - is the point a deuce
+   */
+  public void setmDeuce (Boolean bDeuce)
+  {
+    this.mDeuce = bDeuce;
   }
 }

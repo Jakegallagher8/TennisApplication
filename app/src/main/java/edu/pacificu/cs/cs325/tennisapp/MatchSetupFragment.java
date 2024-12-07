@@ -169,6 +169,10 @@ public class MatchSetupFragment extends Fragment {
             main.theMatch = new Match ();
             main.theMatch.addPlayers (main.playerOne, main.playerTwo);
             main.theMatch.setFormat (main.theFormat);
+            Set newSet = new Set (0, 0, 0);
+            main.theMatch.addSet (newSet);
+            Game newGame = new Game (0, main.playerOne, 0, 0);
+            main.theMatch.getmSets ().get (0).addGame (newGame);
         });
 
     }
