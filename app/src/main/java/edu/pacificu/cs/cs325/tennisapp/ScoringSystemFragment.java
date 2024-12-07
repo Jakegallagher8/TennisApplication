@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding;
 public class ScoringSystemFragment extends Fragment
 {
   private FragmentScoringSystemBinding mcBinding;
+  private Observer<Integer> mcObserver;
 
   public ScoringSystemFragment ()
   {
@@ -40,12 +42,6 @@ public class ScoringSystemFragment extends Fragment
   }
 
   @Override
-  public void onDestroyView ()
-  {
-    super.onDestroyView ();
-  }
-
-  @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
   {
@@ -59,6 +55,17 @@ public class ScoringSystemFragment extends Fragment
     Point currentPoint;
     ArrayList<Integer> p1SetScores = new ArrayList<> ();
     ArrayList<Integer> p2SetScores = new ArrayList<> ();
+
+    //setup observer
+    mcObserver = new Observer<Integer> ()
+    {
+      @Override
+      public void onChanged (Integer theInt)
+      {
+        //things to change here
+      }
+    };
+    main.theMatch.getUiState ().observe (getActivity (), mcObserver);
 
     if (!currentGame.getmPoints ().isEmpty ()) {
       previousPoint = currentGame.getmPoints ().get
@@ -161,6 +168,15 @@ public class ScoringSystemFragment extends Fragment
 
   }
 
+  @Override
+  public void onDestroyView ()
+  {
+    MainActivity main = (MainActivity)getActivity ();
+    super.onDestroyView ();
+    mcBinding = null;
+    main.theMatch.getUiState ().removeObserver (mcObserver);
+  }
+
   /**
    * decides if a point is a deuce
    *
@@ -178,6 +194,51 @@ public class ScoringSystemFragment extends Fragment
     }
 
     return isDeuce;
+  }
+
+  /**
+   * decides if a point is a breakpoint
+   *
+   * @param thePoint - the point to decide for
+   * @return true if is a breakpoint
+   */
+  private Boolean isBreakpoint (Point thePoint) {
+    Boolean isBreakpoint = false;
+    MainActivity main = (MainActivity)getActivity ();
+    Set currentSet = main.theMatch.getmSets ().get
+        (main.theMatch.getmSets ().size () - 1);
+    Game currentGame = currentSet.getmGames ().get
+        (currentSet.getmGames ().size () - 1);
+    Player currentServer = currentGame.getmServer ();
+    int p1GameScore = thePoint.getmPOneGameScore ();
+    int p2GameScore = thePoint.getmPTwoGameScore ();
+    int gameScoreDiff = p1GameScore - p2GameScore;
+
+    //if player 1 serving
+    if (currentServer.equals (main.playerOne) && p2GameScore >= 3) {
+      //check for advantage
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == -1) {
+        isBreakpoint = true;
+      }
+    }
+
+    //if player 2 serving
+    if (currentServer.equals (main.playerTwo) && p1GameScore >= 3) {
+      //check for advantage
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == 1) {
+        isBreakpoint = true;
+      }
+    }
+
+    return isBreakpoint;
+  }
+
+  /**
+   * setup score display
+   *
+   */
+  private void scoreSetup () {
+
   }
 
 }

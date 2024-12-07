@@ -1,5 +1,7 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import java.sql.Date;
@@ -17,6 +19,7 @@ import java.util.Random;
  */
 public class Match extends ViewModel
 {
+  private MutableLiveData<Integer> mUIUpdate;
   private Date mDate;
   private int mPOneFinalScore;
   private int mPTwoFinalScore;
@@ -47,6 +50,8 @@ public class Match extends ViewModel
     this.mTemperature = 0.0f;
     this.mMUID = randomInt;
     this.mbMatchComplete = false;
+    this.mUIUpdate = new MutableLiveData<> ();
+    this.mUIUpdate.setValue (0);
   }
   /**
    * add the players to the match
@@ -229,8 +234,9 @@ public class Match extends ViewModel
   /**
    * add a point to the match with all relevant logic
    *
+   * @return if the match is completed or not
    */
-  public void addPoint (Point thePoint) {
+  public Boolean addPoint (Point thePoint) {
     Boolean gameFinished = false;
     Boolean setFinished = false;
     int gameWin = 4;
@@ -258,96 +264,110 @@ public class Match extends ViewModel
       nonServer = this.mParticipants.get (0);
     }
 
-
-    // check if game is finished
-    if (p1GameScore == gameWin || p2GameScore == gameWin) {
-      //check advantage
-      if (this.mMatchFormat.getMbAdvantage ()) {
-        if (gameScoreDiff >= 2 || gameScoreDiff <= -2) {
+    //check if the match is completed already before inserting new point
+    if (!mbMatchComplete) {
+      // check if game is finished
+      if (p1GameScore == gameWin || p2GameScore == gameWin) {
+        //check advantage
+        if (this.mMatchFormat.getMbAdvantage ()) {
+          if (gameScoreDiff >= 2 || gameScoreDiff <= -2) {
+            gameFinished = true;
+          }
+        }
+        else
+        {
           gameFinished = true;
         }
       }
-      else
-      {
-        gameFinished = true;
-      }
-    }
 
-    //check that set is finished
-    if (gameFinished) {
-      //figure out who won the game so set scores can be updated
-      if (gameScoreDiff > 0) {
-        p1SetScore++;
-        currentGame.setmGameWinner (this.mParticipants.get (0));
-      }
-      else {
-        p2SetScore++;
-        currentGame.setmGameWinner (this.mParticipants.get (1));
-      }
-      currentGame.gameConclusion (p1SetScore, p2SetScore);
-
-      //check if set is complete
-      if (p1SetScore == gamesInSet || p2SetScore == gamesInSet) {
-        //set may be finished, need to check for lead by 2
-        if (setScoreDiff >= 2 || setScoreDiff <= -2) {
-          setFinished = true;
-        }
-        else if (p1SetScore == tiebreakTo || p2SetScore ==tiebreakTo) {
-          setFinished = true;
-        }
-      }
-    }
-
-    //if the set finished check if match is complete
-    if (setFinished) {
-      //update match score
-      if (setScoreDiff > 0)
-      {
-        p1MatchScore++;
-        currentSet.setmSetWinner (this.mParticipants.get(0));
-      }
-      else {
-        p2MatchScore++;
-        currentSet.setmSetWinner (this.mParticipants.get(1));
-      }
-      currentSet.setConclusion (p1MatchScore, p2MatchScore);
-
-      if (p1MatchScore == setsNeededForWin || p2MatchScore == setsNeededForWin)
-      {
-        //a player has won
-        //check who won
-        if (p1MatchScore == setsNeededForWin) {
-          this.mMatchWinner = this.mParticipants.get(0);
+      //check that set is finished
+      if (gameFinished) {
+        //figure out who won the game so set scores can be updated
+        if (gameScoreDiff > 0) {
+          p1SetScore++;
+          currentGame.setmGameWinner (this.mParticipants.get (0));
         }
         else {
-          this.mMatchWinner = this.mParticipants.get(1);
+          p2SetScore++;
+          currentGame.setmGameWinner (this.mParticipants.get (1));
         }
-        this.mPOneFinalScore = p1MatchScore;
-        this.mPTwoFinalScore = p2MatchScore;
-        this.mbMatchComplete = true;
+        currentGame.gameConclusion (p1SetScore, p2SetScore);
+
+        //check if set is complete
+        if (p1SetScore == gamesInSet || p2SetScore == gamesInSet) {
+          //set may be finished, need to check for lead by 2
+          if (setScoreDiff >= 2 || setScoreDiff <= -2) {
+            setFinished = true;
+          }
+          else if (p1SetScore == tiebreakTo || p2SetScore ==tiebreakTo) {
+            setFinished = true;
+          }
+        }
       }
-    }
-    //if match not complete, update and add relevant data
-    if (!this.mbMatchComplete) {
+
+      //if the set finished check if match is complete
       if (setFinished) {
-        Set newSet = new Set (currentSet.getmSetNumInMatch () + 1,
-            p1MatchScore, p2MatchScore);
-        this.addSet (newSet);
+        //update match score
+        if (setScoreDiff > 0)
+        {
+          p1MatchScore++;
+          currentSet.setmSetWinner (this.mParticipants.get(0));
+        }
+        else {
+          p2MatchScore++;
+          currentSet.setmSetWinner (this.mParticipants.get(1));
+        }
+        currentSet.setConclusion (p1MatchScore, p2MatchScore);
 
-        //if adding new set, then new game must be made
-        Game newGame = new Game (0, nonServer, 0,0);
-        newSet.addGame (newGame);
-        currentGame = newGame;
-        currentSet = newSet;
+        if (p1MatchScore == setsNeededForWin || p2MatchScore == setsNeededForWin)
+        {
+          //a player has won
+          //check who won
+          if (p1MatchScore == setsNeededForWin) {
+            this.mMatchWinner = this.mParticipants.get(0);
+          }
+          else {
+            this.mMatchWinner = this.mParticipants.get(1);
+          }
+          this.mPOneFinalScore = p1MatchScore;
+          this.mPTwoFinalScore = p2MatchScore;
+          this.mbMatchComplete = true;
+        }
       }
-      else if (gameFinished) {
-        Game newGame = new Game (currentGame.getmGameInSetNum () + 1,
-            nonServer, p1SetScore, p2SetScore);
-        currentSet.addGame (newGame);
-        currentGame = newGame;
+      //if match not complete, update and add relevant data
+      if (!this.mbMatchComplete) {
+        if (setFinished) {
+          Set newSet = new Set (currentSet.getmSetNumInMatch () + 1,
+              p1MatchScore, p2MatchScore);
+          this.addSet (newSet);
+
+          //if adding new set, then new game must be made
+          Game newGame = new Game (0, nonServer, 0,0);
+          newSet.addGame (newGame);
+          currentGame = newGame;
+          currentSet = newSet;
+          mUIUpdate.setValue (mUIUpdate.getValue () + 1);
+        }
+        else if (gameFinished) {
+          Game newGame = new Game (currentGame.getmGameInSetNum () + 1,
+              nonServer, p1SetScore, p2SetScore);
+          currentSet.addGame (newGame);
+          currentGame = newGame;
+          mUIUpdate.setValue (mUIUpdate.getValue () + 1);
+        }
+        currentGame.addPoint (thePoint);
+
       }
-      currentGame.addPoint (thePoint);
     }
+    return mbMatchComplete;
+  }
 
+  /**
+   * allow for the use of an observer
+   *
+   * @return the data to observe
+   */
+  public LiveData<Integer> getUiState() {
+    return mUIUpdate;
   }
 }
