@@ -15,7 +15,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0.0"
-            app:layout_constraintHorizontal_bias="0.082" />
+            app:layout_constraintHorizontal_bias="0.082"
+            android:textColor="#FFFFFF" />
 
     <TextView
             android:text="TextView"
@@ -27,7 +28,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0.0"
-            app:layout_constraintHorizontal_bias="0.939" />
+            app:layout_constraintHorizontal_bias="0.939"
+            android:textColor="#FFFFFF" />
 
     <Space
             android:layout_width="72dp"

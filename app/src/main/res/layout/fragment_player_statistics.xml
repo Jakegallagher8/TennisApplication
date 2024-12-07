@@ -18,7 +18,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.501"
-            app:layout_constraintVertical_bias="0.058" />
+            app:layout_constraintVertical_bias="0.058"
+            android:textColor="#FFFFFF" />
 
     <CheckBox
             android:text="@string/cbtnLast10"
@@ -30,7 +31,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.505"
             app:layout_constraintTop_toBottomOf="@+id/cbtnLast5"
-            app:layout_constraintVertical_bias="0.068" />
+            app:layout_constraintVertical_bias="0.068"
+            android:textColor="#FFFFFF" />
 
     <ImageView
             android:src="@android:drawable/btn_star_big_on"
@@ -131,7 +133,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.501"
-            app:layout_constraintVertical_bias="0.036" />
+            app:layout_constraintVertical_bias="0.036"
+            android:textColor="#FFFFFF" />
 
     <CheckBox
             android:text="@string/cbtnSpecificYear"
@@ -143,7 +146,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.501"
-            app:layout_constraintVertical_bias="0.096" />
+            app:layout_constraintVertical_bias="0.096"
+            android:textColor="#FFFFFF" />
 
     <CheckBox
             android:text="@string/cbtnRH"
@@ -156,7 +160,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintVertical_bias="0.054" />
+            app:layout_constraintVertical_bias="0.054"
+            android:textColor="#FFFFFF" />
 
     <CheckBox
             android:text="@string/cbtnOPS"
@@ -169,7 +174,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.501"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintVertical_bias="0.0"
+            android:textColor="#FFFFFF" />
 
     <EditText
             android:layout_width="150dp"
@@ -185,5 +191,6 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.507"
             app:layout_constraintVertical_bias="0.0"
-            android:hint="@string/OPSName" />
+            android:hint="@string/OPSName"
+            android:textColor="#FFFFFF" />
 </androidx.constraintlayout.widget.ConstraintLayout>
