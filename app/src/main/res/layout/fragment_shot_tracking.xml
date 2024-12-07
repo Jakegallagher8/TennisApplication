@@ -19,7 +19,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.914"
             android:textColor="#090909"
-            android:backgroundTint="#FF0000" />
+            android:backgroundTint="#FFFFFF" />
 
     <TextView
             android:text="@string/tvOrientation"
@@ -31,5 +31,5 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0.134"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -55,7 +55,8 @@
             app:layout_constraintHorizontal_bias="0.875"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.444"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvPlayerName"
@@ -67,7 +68,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_bias="0.099"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvLatestMatch"
@@ -80,19 +82,22 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.128"
             app:layout_constraintVertical_bias="0.249"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvFilteredMatches"
-            android:layout_width="170dp"
-            android:layout_height="52dp"
+            android:layout_width="228dp"
+            android:layout_height="54dp"
             android:id="@+id/tvFilteredMatches"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintVertical_bias="0.251"
-            android:textColor="#FF0000" />
+            app:layout_constraintVertical_bias="0.249"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintHorizontal_bias="0.532" />
 
     <androidx.recyclerview.widget.RecyclerView
             android:layout_width="415dp"

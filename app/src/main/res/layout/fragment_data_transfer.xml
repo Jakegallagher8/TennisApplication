@@ -18,7 +18,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_bias="0.145"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF" />
 
     <EditText
             android:layout_width="513dp"
@@ -33,7 +33,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_bias="0.396"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF" />
 
     <Button
             android:text="@string/btnImportURL"
@@ -46,6 +46,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_bias="0.203"
             android:textColor="#090909"
-            android:backgroundTint="#FF0000" />
+            android:backgroundTint="#FFFFFF" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
