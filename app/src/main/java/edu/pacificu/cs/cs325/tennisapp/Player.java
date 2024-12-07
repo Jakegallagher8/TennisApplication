@@ -24,6 +24,8 @@ public class Player
     mRank = null;
     mIOC = null;
     mHandedness = null;
+    mYear = 0;
+    mName = null;
   }
 
   /**

@@ -201,32 +201,32 @@
         app:layout_constraintVertical_bias="0.022" />
 
     <TextView
-        android:id="@+id/tvSetupP1Year"
-        android:layout_width="174dp"
-        android:layout_height="39dp"
-        android:text="@string/YearText"
-        android:textColor="#FF0000"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.114"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvSetupP1Team"
-        app:layout_constraintVertical_bias="0.027" />
+            android:id="@+id/tvSetupP1Year"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/BirthYear"
+            android:textColor="#FF0000"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.114"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP1Team"
+            app:layout_constraintVertical_bias="0.027" />
 
     <TextView
-        android:id="@+id/tvSetupP2Year"
-        android:layout_width="174dp"
-        android:layout_height="39dp"
-        android:text="@string/YearText"
-        android:textColor="#FF0000"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.698"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvSetupP2Team"
-        app:layout_constraintVertical_bias="0.027" />
+            android:id="@+id/tvSetupP2Year"
+            android:layout_width="174dp"
+            android:layout_height="39dp"
+            android:text="@string/BirthYear"
+            android:textColor="#FF0000"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.698"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSetupP2Team"
+            app:layout_constraintVertical_bias="0.027" />
 
     <TextView
         android:id="@+id/tvSetupP1Hand"

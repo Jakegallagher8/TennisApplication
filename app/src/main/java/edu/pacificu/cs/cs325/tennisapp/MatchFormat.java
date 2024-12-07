@@ -26,6 +26,12 @@ public class MatchFormat extends ViewModel
   public MatchFormat () {
     mDescription = null;
     mCode = null;
+    mFormatName = null;
+    mbSuperTiebreak = false;
+    mbAdvantage = false;
+    mTibreakTo = null;
+    mGamesInSet = null;
+    mNumSets = null;
   }
 
   /**
@@ -43,7 +49,7 @@ public class MatchFormat extends ViewModel
    *
    * @return mNumSets
    */
-  public int getmNumSets ()
+  public Integer getmNumSets ()
   {
     return mNumSets;
   }
@@ -63,7 +69,7 @@ public class MatchFormat extends ViewModel
    *
    * @return mGamesInSet
    */
-  public int getmGamesInSet ()
+  public Integer getmGamesInSet ()
   {
     return mGamesInSet;
   }
@@ -73,7 +79,7 @@ public class MatchFormat extends ViewModel
    *
    * @return mTibreakTo
    */
-  public int getmTibreakTo ()
+  public Integer getmTibreakTo ()
   {
     return mTibreakTo;
   }

@@ -70,4 +70,5 @@
     <string name="FormatName">Format Name</string>
     <string name="TiebreakTo">Tibreak To Value</string>
     <string name="DefaultTibreak">7</string>
+    <string name="BirthYear">Birth Year</string>
 </resources>

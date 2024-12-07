@@ -47,6 +47,9 @@ public class ScoringSystemFragment extends Fragment
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
   {
+    MainActivity main = (MainActivity)getActivity ();
     super.onViewCreated (view, savedInstanceState);
+
+
   }
 }

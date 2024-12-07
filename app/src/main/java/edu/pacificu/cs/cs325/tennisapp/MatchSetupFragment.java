@@ -12,6 +12,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import org.jetbrains.annotations.NotNull;
+
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentMatchSetupBinding;
 
 public class MatchSetupFragment extends Fragment {
@@ -45,9 +47,63 @@ public class MatchSetupFragment extends Fragment {
     {
         MainActivity main = (MainActivity)getActivity ();
         super.onViewCreated (view, savedInstanceState);
-        main.theMatch = new ViewModelProvider (getActivity ()).get (Match.class);
-        main.theFormat = new ViewModelProvider (getActivity ()).get (MatchFormat.class);
         // owner: getActivity() is MainActivity
+
+        if (!(main.playerOne.getmName () == null ||
+            main.playerOne.getmName ().isEmpty ())) {
+            mcBinding.editP1Name.setText (main.playerOne.getmName ());
+        }
+        if (!(main.playerOne.getmTeam () == null ||
+            main.playerOne.getmTeam ().isEmpty())) {
+            mcBinding.editP1Team.setText (main.playerOne.getmTeam ());
+        }
+        if (main.playerOne.getmYear () != 0) {
+            mcBinding.editP1Year.setText
+                (String.valueOf (main.playerOne.getmYear ()));
+        }
+        if (!(main.playerOne.getmHandedness () == null ||
+            main.playerOne.getmHandedness ().isEmpty())) {
+            mcBinding.editP1Hand.setText (main.playerOne.getmHandedness ());
+        }
+        if (!(main.playerTwo.getmName () == null ||
+            main.playerTwo.getmName ().isEmpty ())) {
+            mcBinding.editP2Name.setText (main.playerTwo.getmName ());
+        }
+        if (!(main.playerTwo.getmTeam () == null ||
+            main.playerTwo.getmTeam ().isEmpty())) {
+            mcBinding.editP2Team.setText (main.playerTwo.getmTeam ());
+        }
+        if (main.playerTwo.getmYear () != 0) {
+            mcBinding.editP2Year.setText
+                (String.valueOf (main.playerTwo.getmYear ()));
+        }
+        if (!(main.playerTwo.getmHandedness () == null ||
+            main.playerTwo.getmHandedness ().isEmpty())) {
+            mcBinding.editP2Hand.setText (main.playerTwo.getmHandedness ());
+        }
+        if (!(main.theFormat.getmFormatName () == null ||
+            main.theFormat.getmFormatName ().isEmpty())) {
+            mcBinding.editFormatName.setText (main.theFormat.getmFormatName ());
+        }
+        if (!(main.theFormat.getmTibreakTo () == null ||
+            main.theFormat.getmTibreakTo () == 7)) {
+            mcBinding.editTiebreakTo.setText
+                (String.valueOf (main.theFormat.getmTibreakTo ()));
+        }
+        if (main.theFormat.getmNumSets () != null) {
+            mcBinding.editBestOfSetsNumber.setText
+                (String.valueOf (main.theFormat.getmNumSets ()));
+        }
+        if (main.theFormat.getmGamesInSet () != null) {
+            mcBinding.editBestOfGames.setText
+                (String.valueOf (main.theFormat.getmGamesInSet ()));
+        }
+        if (main.theFormat.getMbAdvantage ()) {
+            mcBinding.checkAdvantage.setChecked (true);
+        }
+        if (main.theFormat.getMbSuperTiebreak ()) {
+            mcBinding.checkSuperTieBreak.setChecked (true);
+        }
 
 
         mcBinding.btnSetupMatch.setOnClickListener ((v) -> {
@@ -92,7 +148,7 @@ public class MatchSetupFragment extends Fragment {
                     (mcBinding.editP1Year.getText ().toString ()));
             }
             catch (NumberFormatException e) {
-                main.playerOne.setmYear (2000);
+                main.playerOne.setmYear (0);
             }
             main.playerOne.setmHandedness
                 (mcBinding.editP1Hand.getText ().toString ());
@@ -106,10 +162,11 @@ public class MatchSetupFragment extends Fragment {
                     (mcBinding.editP2Year.getText ().toString ()));
             }
             catch (NumberFormatException e) {
-                main.playerTwo.setmYear (2000);
+                main.playerTwo.setmYear (0);
             }
             main.playerTwo.setmHandedness
                 (mcBinding.editP2Hand.getText ().toString ());
+            main.theMatch = new Match ();
             main.theMatch.addPlayers (main.playerOne, main.playerTwo);
             main.theMatch.setFormat (main.theFormat);
         });
