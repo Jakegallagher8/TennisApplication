@@ -98,18 +98,18 @@ public class MatchSetupFragment extends Fragment {
                 (mcBinding.editP1Hand.getText ().toString ());
 
             main.playerTwo = new Player ();
-            main.playerTwo.setmName (mcBinding.editP1Name.getText ().toString ());
-            main.playerTwo.setmTeam (mcBinding.editP1Team.getText ().toString ());
+            main.playerTwo.setmName (mcBinding.editP2Name.getText ().toString ());
+            main.playerTwo.setmTeam (mcBinding.editP2Team.getText ().toString ());
             try
             {
                 main.playerTwo.setmYear (Integer.parseInt
-                    (mcBinding.editP1Year.getText ().toString ()));
+                    (mcBinding.editP2Year.getText ().toString ()));
             }
             catch (NumberFormatException e) {
                 main.playerTwo.setmYear (2000);
             }
             main.playerTwo.setmHandedness
-                (mcBinding.editP1Hand.getText ().toString ());
+                (mcBinding.editP2Hand.getText ().toString ());
             main.theMatch.addPlayers (main.playerOne, main.playerTwo);
             main.theMatch.setFormat (main.theFormat);
         });
