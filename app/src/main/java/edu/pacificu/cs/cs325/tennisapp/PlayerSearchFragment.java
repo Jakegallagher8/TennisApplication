@@ -9,8 +9,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
+
 public class PlayerSearchFragment extends Fragment {
     private Button btnTakePicture;
+    private FragmentPlayerSearchBinding mcBinding;
 
 
     public PlayerSearchFragment() {
@@ -26,9 +29,15 @@ public class PlayerSearchFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_player_search, container, false);
 
+        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding.inflate(
+            getLayoutInflater());
+        View view = mcBinding.getRoot();
 
+        mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
+            getActivity ().getSupportFragmentManager ().beginTransaction ().setReorderingAllowed (true).add (R.id.fragment_container_view, PlayerStatisticsFragment.class, null).commit ();
+        });
 
+        return view;
     }
 }
