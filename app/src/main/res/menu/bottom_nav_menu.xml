@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/matchSetup"
+        android:icon="@drawable/baseline_add_home_24"
+        android:title="Match Setup" />
+
+    <item android:id="@+id/scoringSystem"
+        android:icon="@drawable/baseline_candlestick_chart_24"
+        android:title="Scoring System"/>
+
+    <item
+        android:id="@+id/analyticalBreakdown"
+        android:icon= "@drawable/baseline_adjust_24"
+        android:title="Analytical Breakdown"/>
+
+    <item android:id="@+id/playerSearch"
+        android:icon= "@drawable/baseline_attribution_24"
+        android:title="Search Player"/>
+
+    <item android:id="@+id/dataTransfer"
+        android:icon= "@drawable/baseline_arrow_outward_24"
+        android:title="Data Transfer"/>
+</menu>
