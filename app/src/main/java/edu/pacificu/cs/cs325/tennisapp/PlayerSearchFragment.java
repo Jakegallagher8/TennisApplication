@@ -4,6 +4,8 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.OptIn;
+import androidx.camera.core.ExperimentalGetImage;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -27,7 +29,7 @@ public class PlayerSearchFragment extends Fragment {
         super.onCreate(savedInstanceState);
     }
 
-    @Override
+    @OptIn(markerClass = ExperimentalGetImage.class) @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
@@ -38,6 +40,10 @@ public class PlayerSearchFragment extends Fragment {
 
         mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
             getActivity ().getSupportFragmentManager ().beginTransaction ().setReorderingAllowed (true).add (R.id.fragment_container_view, PlayerStatisticsFragment.class, null).commit ();
+        });
+
+        mcBinding.btnTakePlayerProfilePicture.setOnClickListener((v) -> {
+            getActivity().getSupportFragmentManager().beginTransaction().setReorderingAllowed(true).add (R.id.fragment_container_view, TakePlayerPictureFragment.class, null).commit ();
         });
 
         return view;

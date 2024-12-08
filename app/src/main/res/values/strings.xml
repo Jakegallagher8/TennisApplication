@@ -82,4 +82,8 @@
     <string name="DefaultTibreak">7</string>
     <string name="BirthYear">Birth Year</string>
     <string name="SaveMatch">Save Match</string>
+    <string name="textTemp">The Tempature Outside Is:</string>
+    <string name="Temperature">Temperature is:</string>
+    <string name="SendToMain">Send Temp!</string>
+    <string name="SendTemp">Send Temperature!</string>
 </resources>

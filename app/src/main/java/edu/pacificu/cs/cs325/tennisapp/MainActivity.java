@@ -77,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
                             if (null != intent) {
                                 String cText =
                                         intent.getStringExtra(Intent.EXTRA_TEXT);
-
+                                mcBinding.tvInputTemperature.setText(cText);
                             }
                         }
                     }
@@ -88,25 +88,28 @@ public class MainActivity extends AppCompatActivity {
 
             Log.d("bottomNav", "Item selected: " + item.getItemId());
 
-            switch(item.getItemId()){
 
-                case 2131231024:
+                if (item.getTitle().equals("Match Setup")) {
                     replaceFragment(new MatchSetupFragment());
-                    break;
-                case 2131231154:
+                }
+
+                else if (item.getTitle().equals("Scoring System")){
                     replaceFragment(new ScoringSystemFragment());
-                    break;
-                case 2131230799:
+                }
+
+                else if (item.getTitle().equals("Analytical Breakdown")){
                     replaceFragment(new AnalyiticalBreakdownFragment());
-                    break;
-                case 2131231133:
+                }
+
+                else if (item.getTitle().equals("Player Search")){
                     replaceFragment(new PlayerSearchFragment());
-                    break;
-                case 2131230890:
+                }
+
+                else {
                     Intent resultIntent = new Intent (this, DataTransfer.class);
-                        mActivityLauncher.launch (resultIntent);
-                    break;
-            }
+                    mActivityLauncher.launch (resultIntent);
+                }
+
             return true;
         });
     }
