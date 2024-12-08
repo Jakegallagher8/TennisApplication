@@ -66,4 +66,6 @@
     <string name="BestOfGamesText">Best out of Games #:</string>
     <string name="SuperTieBreakerText">Super Tie Breaker:</string>
     <string name="EnterText">Enter Here</string>
+    <string name="GoogleSearch">Enter A Google Search Here...</string>
+    <string name="SearchOnWeb">Search On Web</string>
 </resources>

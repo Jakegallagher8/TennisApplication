@@ -1,5 +1,7 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -7,6 +9,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -25,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private TennisDBDAO dataDAO;
     private TextView tvFirst;
     private ActivityMainBinding mcBinding;
+    private ActivityResultLauncher<Intent> mActivityLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +48,25 @@ public class MainActivity extends AppCompatActivity {
         setContentView(view);
 
         replaceFragment(new MatchSetupFragment());
+
+        mActivityLauncher = registerForActivityResult (
+                new ActivityResultContracts.StartActivityForResult (),
+                new ActivityResultCallback<ActivityResult>()
+                {
+                    @Override
+                    public void onActivityResult (ActivityResult result)
+                    {
+                        Log.d("Activity", "In Result");
+                        if (result.getResultCode () == Activity.RESULT_OK) {
+                            Intent intent = result.getData ();
+                            if (null != intent) {
+                                String cText =
+                                        intent.getStringExtra(Intent.EXTRA_TEXT);
+
+                            }
+                        }
+                    }
+                });
 
 
         mcBinding.bottomNavigationView.setOnItemSelectedListener(item -> {
@@ -62,7 +88,8 @@ public class MainActivity extends AppCompatActivity {
                     replaceFragment(new PlayerSearchFragment());
                     break;
                 case 2131230890:
-                    replaceFragment(new DataTransferFragment());
+                    Intent resultIntent = new Intent (this, DataTransfer.class);
+                        mActivityLauncher.launch (resultIntent);
                     break;
             }
             return true;

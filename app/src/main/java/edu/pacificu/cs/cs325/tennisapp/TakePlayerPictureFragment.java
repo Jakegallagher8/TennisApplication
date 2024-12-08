@@ -162,7 +162,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
 
                                                                 Bitmap maskBitmap= Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
 
-                                                                Bitmap resizedBitmap = Bitmap.createScaledBitmap(maskBitmap, bitmap.getWidth() - 250, bitmap.getHeight() + 425, false);
+                                                                Bitmap resizedBitmap = Bitmap.createScaledBitmap(maskBitmap, bitmap.getWidth() - 275, bitmap.getHeight() + 375, false);
 
                                                                 Matrix matrix = new Matrix();
                                                                 matrix.postRotate(270);
@@ -270,13 +270,13 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
         for (int i = 0; i < maskWidth * maskHeight; i++) {
             float backgroundLikelihood = 1 - byteBuffer.getFloat();
             if (backgroundLikelihood > 0.9) {
-                colors[i] = Color.argb(255, 0, 0, 0);
+                colors[i] = Color.argb(255, 32, 32, 32);
             } else if (backgroundLikelihood > 0.2) {
                 // Linear interpolation to make sure when backgroundLikelihood is 0.2, the alpha is 0 and
                 // when backgroundLikelihood is 0.9, the alpha is 128.
                 // +0.5 to round the float value to the nearest int.
                 int alpha = (int) (182.9 * backgroundLikelihood - 36.6 + 0.5);
-                colors[i] = Color.argb(255, 0, 0, 0);
+                colors[i] = Color.argb(255, 32, 32, 32);
             }
         }
         return colors;
