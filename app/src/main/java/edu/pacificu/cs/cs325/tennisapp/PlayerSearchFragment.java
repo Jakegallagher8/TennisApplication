@@ -3,8 +3,9 @@ package edu.pacificu.cs.cs325.tennisapp;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.OptIn;
-import androidx.camera.core.ExperimentalGetImage;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -29,7 +30,7 @@ public class PlayerSearchFragment extends Fragment {
 
     }
 
-    @OptIn(markerClass = ExperimentalGetImage.class) @Override
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
@@ -50,6 +51,12 @@ public class PlayerSearchFragment extends Fragment {
         return view;
 
 
+
+    }
+    @Override
+    public void onViewCreated (@NonNull View view,
+        @Nullable Bundle savedInstanceState)
+    {
 
     }
 }
