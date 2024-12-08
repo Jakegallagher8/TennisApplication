@@ -30,6 +30,17 @@ public class Set
   }
 
   /**
+   * conclude a set
+   *
+   * @param mPOneMatchScore - player one score in current match
+   * @param mPTwoMatchScore - player two score in current match
+   */
+  public void setConclusion (int mPOneMatchScore, int mPTwoMatchScore) {
+    this.mPOneMatchScore = mPOneMatchScore;
+    this.mPTwoMatchScore = mPTwoMatchScore;
+  }
+
+  /**
    * getter for mSetNumInMatch
    *
    * @return mSetNumInMatch
@@ -94,7 +105,7 @@ public class Set
    *
    * @param gameAdd - the game to add
    */
-  public void addPoint (Game gameAdd) {
+  public void addGame (Game gameAdd) {
     mGames.add (gameAdd);
   }
 

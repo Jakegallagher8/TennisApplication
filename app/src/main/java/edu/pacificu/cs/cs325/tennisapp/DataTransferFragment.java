@@ -47,5 +47,9 @@ public class DataTransferFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated (view, savedInstanceState);
+
+    mcBinding.btnImportURL.setOnClickListener ((v) -> {
+
+    });
   }
 }

@@ -1,41 +1,37 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
 /*
  * implement the MatchFormat class
  *
  * @author Andrew Zinn
  */
-public class MatchFormat
+public class MatchFormat extends ViewModel
 {
   private String mFormatName;
   private String mDescription;
   private String mCode;
-  private int mNumSets;
+  private Integer mNumSets;
   private Boolean mbAdvantage;
-  private int mGamesInSet;
-  private int mTibreakTo;
+  private Integer mGamesInSet;
+  private Integer mTibreakTo;
   private Boolean mbSuperTiebreak;
 
   /**
    * constructor for the MatchFormat class
    *
-   * @param formatName - name of format
-   * @param numSets - best of ___ sets
-   * @param bAdvantage - does the match use advantage
-   * @param gamesPerSet - number of games in a set
-   * @param tieBreakTo - tibreak threshold
-   * @param bSuperTiebreak - if the match uses supertiebreaks
    */
-  public MatchFormat (String formatName, int numSets, Boolean bAdvantage,
-      int gamesPerSet, int tieBreakTo, Boolean bSuperTiebreak) {
-    mFormatName = formatName;
-    mNumSets = numSets;
-    mbAdvantage = bAdvantage;
-    mGamesInSet = gamesPerSet;
-    mTibreakTo = tieBreakTo;
-    mbSuperTiebreak = bSuperTiebreak;
+  public MatchFormat () {
     mDescription = null;
     mCode = null;
+    mFormatName = null;
+    mbSuperTiebreak = false;
+    mbAdvantage = false;
+    mTibreakTo = null;
+    mGamesInSet = null;
+    mNumSets = null;
   }
 
   /**
@@ -53,7 +49,7 @@ public class MatchFormat
    *
    * @return mNumSets
    */
-  public int getmNumSets ()
+  public Integer getmNumSets ()
   {
     return mNumSets;
   }
@@ -73,7 +69,7 @@ public class MatchFormat
    *
    * @return mGamesInSet
    */
-  public int getmGamesInSet ()
+  public Integer getmGamesInSet ()
   {
     return mGamesInSet;
   }
@@ -83,7 +79,7 @@ public class MatchFormat
    *
    * @return mTibreakTo
    */
-  public int getmTibreakTo ()
+  public Integer getmTibreakTo ()
   {
     return mTibreakTo;
   }
@@ -136,5 +132,65 @@ public class MatchFormat
   public void setmCode (String mCode)
   {
     this.mCode = mCode;
+  }
+
+  /**
+   * setter for mFormatName
+   *
+   * @param mFormatName - the format name
+   */
+  public void setmFormatName (String mFormatName)
+  {
+    this.mFormatName = mFormatName;
+  }
+
+  /**
+   * setter for mNumSets
+   *
+   * @param mNumSets - the number of sets in match
+   */
+  public void setmNumSets (int mNumSets)
+  {
+    this.mNumSets = mNumSets;
+  }
+
+  /**
+   * setter for mbAdvantage
+   *
+   * @param mbAdvantage - advantage true false
+   */
+  public void setMbAdvantage (Boolean mbAdvantage)
+  {
+    this.mbAdvantage = mbAdvantage;
+  }
+
+  /**
+   * setter for mGamesInSet
+   *
+   * @param mGamesInSet - the games in set
+   */
+  public void setmGamesInSet (int mGamesInSet)
+  {
+    this.mGamesInSet = mGamesInSet;
+  }
+
+  /**
+   * setter for mTibreakTo
+   *
+   * @param mTibreakTo - the tibreak value
+   */
+  public void setmTibreakTo (int mTibreakTo)
+  {
+    this.mTibreakTo = mTibreakTo;
+  }
+
+  /**
+   * setter for mbSuperTiebreak
+   *
+   * @param mbSuperTiebreak - tiebreak true false
+   */
+  public void setMbSuperTiebreak (Boolean mbSuperTiebreak)
+  {
+    this.mbSuperTiebreak = mbSuperTiebreak;
   }
 }

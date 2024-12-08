@@ -9,17 +9,17 @@
     tools:context=".TakePlayerPictureFragment">
 
     <TextView
-        android:id="@+id/textView2"
-        android:layout_width="223dp"
-        android:layout_height="45dp"
-        android:text="@string/TakePlayerPictureText"
-        android:textColor="#FF0000"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.021" />
+            android:id="@+id/textView2"
+            android:layout_width="223dp"
+            android:layout_height="45dp"
+            android:text="@string/TakePlayerPictureText"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.021" />
 
 
     <ImageView
@@ -35,32 +35,32 @@
         app:layout_constraintVertical_bias="0.434" />
 
     <Button
-        android:id="@+id/btnSavePictureProfile"
-        android:layout_width="226dp"
-        android:layout_height="59dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/SavePictureText"
-        android:textColor="#090909"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.619"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivPlayerProfilePicture"
-        app:layout_constraintVertical_bias="0.778" />
+            android:id="@+id/btnSavePictureProfile"
+            android:layout_width="226dp"
+            android:layout_height="59dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="@string/SavePictureText"
+            android:textColor="#090909"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.619"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ivPlayerProfilePicture"
+            app:layout_constraintVertical_bias="0.778" />
 
     <Button
-        android:id="@+id/btnTakePic"
-        android:layout_width="226dp"
-        android:layout_height="59dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/takePic"
-        android:textColor="#090909"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.382"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/viewFinder"
-        app:layout_constraintVertical_bias="0.698" />
+            android:id="@+id/btnTakePic"
+            android:layout_width="226dp"
+            android:layout_height="59dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="@string/takePic"
+            android:textColor="#090909"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.382"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/viewFinder"
+            app:layout_constraintVertical_bias="0.698" />
 
     <androidx.camera.view.PreviewView
         android:id="@+id/viewFinder"

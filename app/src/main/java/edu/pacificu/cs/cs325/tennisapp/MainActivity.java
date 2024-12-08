@@ -13,6 +13,7 @@ import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -31,6 +32,10 @@ public class MainActivity extends AppCompatActivity {
     private TennisDBDAO dataDAO;
     private TextView tvFirst;
     private ActivityMainBinding mcBinding;
+    public Match theMatch;
+    public MatchFormat theFormat;
+    public Player playerOne;
+    public Player playerTwo;
     private ActivityResultLauncher<Intent> mActivityLauncher;
 
     @Override
@@ -42,6 +47,16 @@ public class MainActivity extends AppCompatActivity {
          //   v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
          //   return insets;
         //});
+
+        theMatch = new Match ();
+        theFormat = new MatchFormat ();
+        playerOne = new Player ();
+        playerTwo = new Player ();
+
+        ExecutorService cExec = Executors.newSingleThreadExecutor ();
+        cExec.execute (() -> {
+            //database stuff
+        });
 
         mcBinding = ActivityMainBinding.inflate(getLayoutInflater());
         View view = mcBinding.getRoot();
