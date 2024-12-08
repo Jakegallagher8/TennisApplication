@@ -48,57 +48,7 @@ public class MatchSetupFragment extends Fragment {
         MainActivity main = (MainActivity)getActivity ();
         super.onViewCreated (view, savedInstanceState);
         // owner: getActivity() is MainActivity
-
-        if (!(main.playerOne.getmName () == null ||
-            main.playerOne.getmName ().isEmpty ())) {
-            mcBinding.editP1Name.setText (main.playerOne.getmName ());
-        }
-        if (!(main.playerOne.getmTeam () == null ||
-            main.playerOne.getmTeam ().isEmpty())) {
-            mcBinding.editP1Team.setText (main.playerOne.getmTeam ());
-        }
-        if (main.playerOne.getmYear () != 0) {
-            mcBinding.editP1Year.setText
-                (String.valueOf (main.playerOne.getmYear ()));
-        }
-        if (!(main.playerOne.getmHandedness () == null ||
-            main.playerOne.getmHandedness ().isEmpty())) {
-            mcBinding.editP1Hand.setText (main.playerOne.getmHandedness ());
-        }
-        if (!(main.playerTwo.getmName () == null ||
-            main.playerTwo.getmName ().isEmpty ())) {
-            mcBinding.editP2Name.setText (main.playerTwo.getmName ());
-        }
-        if (!(main.playerTwo.getmTeam () == null ||
-            main.playerTwo.getmTeam ().isEmpty())) {
-            mcBinding.editP2Team.setText (main.playerTwo.getmTeam ());
-        }
-        if (main.playerTwo.getmYear () != 0) {
-            mcBinding.editP2Year.setText
-                (String.valueOf (main.playerTwo.getmYear ()));
-        }
-        if (!(main.playerTwo.getmHandedness () == null ||
-            main.playerTwo.getmHandedness ().isEmpty())) {
-            mcBinding.editP2Hand.setText (main.playerTwo.getmHandedness ());
-        }
-        if (!(main.theFormat.getmFormatName () == null ||
-            main.theFormat.getmFormatName ().isEmpty())) {
-            mcBinding.editFormatName.setText (main.theFormat.getmFormatName ());
-        }
-        if (!(main.theFormat.getmTibreakTo () == null ||
-            main.theFormat.getmTibreakTo () == 7)) {
-            mcBinding.editTiebreakTo.setText
-                (String.valueOf (main.theFormat.getmTibreakTo ()));
-        }
-        if (main.theFormat.getmNumSets () != null) {
-            mcBinding.editBestOfSetsNumber.setText
-                (String.valueOf (main.theFormat.getmNumSets ()));
-        }
-        if (main.theFormat.getmGamesInSet () != null) {
-            mcBinding.editBestOfGames.setText
-                (String.valueOf (main.theFormat.getmGamesInSet ()));
-        }
-
+        setupDisplay ();
 
         mcBinding.btnSetupMatch.setOnClickListener ((v) -> {
             main.theFormat.setmFormatName
@@ -173,6 +123,7 @@ public class MatchSetupFragment extends Fragment {
             main.theMatch.addSet (newSet);
             Game newGame = new Game (0, main.playerOne, 0, 0);
             main.theMatch.getmSets ().get (0).addGame (newGame);
+            setupDisplay ();
         });
 
     }
@@ -181,6 +132,60 @@ public class MatchSetupFragment extends Fragment {
     public void onDestroyView ()
     {
         super.onDestroyView ();
+    }
+
+    private void setupDisplay () {
+        MainActivity main = (MainActivity)getActivity ();
+
+        if (!(main.playerOne.getmName () == null ||
+            main.playerOne.getmName ().isEmpty ())) {
+            mcBinding.editP1Name.setText (main.playerOne.getmName ());
+        }
+        if (!(main.playerOne.getmTeam () == null ||
+            main.playerOne.getmTeam ().isEmpty())) {
+            mcBinding.editP1Team.setText (main.playerOne.getmTeam ());
+        }
+        if (main.playerOne.getmYear () != 0) {
+            mcBinding.editP1Year.setText
+                (String.valueOf (main.playerOne.getmYear ()));
+        }
+        if (!(main.playerOne.getmHandedness () == null ||
+            main.playerOne.getmHandedness ().isEmpty())) {
+            mcBinding.editP1Hand.setText (main.playerOne.getmHandedness ());
+        }
+        if (!(main.playerTwo.getmName () == null ||
+            main.playerTwo.getmName ().isEmpty ())) {
+            mcBinding.editP2Name.setText (main.playerTwo.getmName ());
+        }
+        if (!(main.playerTwo.getmTeam () == null ||
+            main.playerTwo.getmTeam ().isEmpty())) {
+            mcBinding.editP2Team.setText (main.playerTwo.getmTeam ());
+        }
+        if (main.playerTwo.getmYear () != 0) {
+            mcBinding.editP2Year.setText
+                (String.valueOf (main.playerTwo.getmYear ()));
+        }
+        if (!(main.playerTwo.getmHandedness () == null ||
+            main.playerTwo.getmHandedness ().isEmpty())) {
+            mcBinding.editP2Hand.setText (main.playerTwo.getmHandedness ());
+        }
+        if (!(main.theFormat.getmFormatName () == null ||
+            main.theFormat.getmFormatName ().isEmpty())) {
+            mcBinding.editFormatName.setText (main.theFormat.getmFormatName ());
+        }
+        if (!(main.theFormat.getmTibreakTo () == null ||
+            main.theFormat.getmTibreakTo () == 7)) {
+            mcBinding.editTiebreakTo.setText
+                (String.valueOf (main.theFormat.getmTibreakTo ()));
+        }
+        if (main.theFormat.getmNumSets () != null) {
+            mcBinding.editBestOfSetsNumber.setText
+                (String.valueOf (main.theFormat.getmNumSets ()));
+        }
+        if (main.theFormat.getmGamesInSet () != null) {
+            mcBinding.editBestOfGames.setText
+                (String.valueOf (main.theFormat.getmGamesInSet ()));
+        }
     }
 
 

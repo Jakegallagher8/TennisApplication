@@ -65,8 +65,8 @@ public class ScoringSystemFragment extends Fragment
           (main.theMatch.getmSets ().size () - 1);
       currentGame = currentSet.getmGames ().get
           (currentSet.getmGames ().size () - 1);
-      scoreSetup ();
       currentServer = currentGame.getmServer ();
+      scoreSetup ();
       if (currentServer.equals (main.playerOne)) {
         nonServer = main.playerTwo;
       } else {
@@ -124,13 +124,17 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnFault.setOnClickListener ((v) -> {
+      String faultTrue = "Fault: true";
+      String faultFalse = "Fault: false";
       if (currentPoint != null) {
         if (currentPoint.getmFirstServe () == null) {
           currentPoint.setmFirstServe ("1");
           currentPoint.setmServeError ("1");
+          mcBinding.tvFaultTracker.setText (faultTrue);
         }
         else {
           currentPoint.setmResult ("Double Fault");
+          mcBinding.tvFaultTracker.setText (faultFalse);
           if (currentServer.equals (main.playerOne)) {
             pointUpdate (main.playerTwo);
           } else {
@@ -298,6 +302,11 @@ public class ScoringSystemFragment extends Fragment
   private void scoreSetup () {
     ArrayList<Integer> p1SetScores = new ArrayList<> ();
     ArrayList<Integer> p2SetScores = new ArrayList<> ();
+    String serverName = "Server: ";
+    if (!main.theMatch.getmSets ().isEmpty ()) {
+      serverName += currentServer.getmName ();
+    }
+    String faultValue = "Fault: false";
 
     //setup set score display
     if (main.theFormat != null && main.theFormat.getmNumSets () != null) {
@@ -334,6 +343,8 @@ public class ScoringSystemFragment extends Fragment
       mcBinding.tvP2SetScores.setText (p2ScoreDisplay);
       mcBinding.tvP1TitleName.setText (main.playerOne.getmName ());
       mcBinding.tvP2TitleName.setText (main.playerTwo.getmName ());
+      mcBinding.tvServerTracker.setText (serverName);
+      mcBinding.tvFaultTracker.setText (faultValue);
     }
   }
 
@@ -392,6 +403,9 @@ public class ScoringSystemFragment extends Fragment
           (currentSet.getmGames ().size () - 1);
       scoreSetup ();
       currentServer = currentGame.getmServer ();
+      if (main.theMatch.getMbMatchComplete ()) {
+        ///send toast!!!!!
+      }
       if (currentServer.equals (main.playerOne)) {
         nonServer = main.playerTwo;
       } else {

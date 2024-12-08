@@ -249,4 +249,30 @@
             app:layout_constraintTop_toBottomOf="@+id/tvP2TitleName"
             app:layout_constraintVertical_bias="0.578" />
 
+    <TextView
+            android:text="TextView"
+            android:layout_width="345dp"
+            android:layout_height="56dp"
+            android:id="@+id/tvServerTracker"
+            app:layout_constraintEnd_toStartOf="@+id/btnSave"
+            app:layout_constraintTop_toBottomOf="@+id/tvP1TitleName"
+            app:layout_constraintBottom_toTopOf="@+id/btnP1Win"
+            app:layout_constraintStart_toStartOf="parent"
+            android:textColor="#FFFFFF"
+            android:textAlignment="center"
+            android:textSize="34sp" />
+
+    <TextView
+            android:text="TextView"
+            android:layout_width="345dp"
+            android:layout_height="56dp"
+            android:id="@+id/tvFaultTracker"
+            app:layout_constraintStart_toEndOf="@+id/btnFault"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2TitleName"
+            app:layout_constraintBottom_toTopOf="@+id/btnP2Win"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -27,10 +27,12 @@ public class Match extends ViewModel
   private ArrayList<Player> mParticipants;
   private ArrayList<Set> mSets;
   private Player mMatchWinner;
-  private float mTemperature;
   private MatchFormat mMatchFormat;
   private int mMUID;
+
   private Boolean mbMatchComplete;
+
+  private Boolean mbSavedToDB;
 
   /**
    * constructor for the Match class
@@ -47,11 +49,11 @@ public class Match extends ViewModel
     this.mParticipants = new ArrayList<> ();
     this.mSets = new ArrayList<>();
     this.mMatchWinner = null;
-    this.mTemperature = 0.0f;
     this.mMUID = randomInt;
     this.mbMatchComplete = false;
     this.mUIUpdate = new MutableLiveData<> ();
     this.mUIUpdate.setValue (0);
+    this.mbSavedToDB = false;
   }
   /**
    * add the players to the match
@@ -144,16 +146,6 @@ public class Match extends ViewModel
   }
 
   /**
-   * getter for mTemperature
-   *
-   * @return mTemperature
-   */
-  public float getmTemperature ()
-  {
-    return mTemperature;
-  }
-
-  /**
    * setter for mPOneFinalScore
    *
    * @param mPOneFinalScore - player one final score
@@ -194,16 +186,6 @@ public class Match extends ViewModel
   }
 
   /**
-   * setter for mTemperature
-   *
-   * @param mTemperature - tempurature durng the match
-   */
-  public void setmTemperature (float mTemperature)
-  {
-    this.mTemperature = mTemperature;
-  }
-
-  /**
    * getter for mMatchFormat
    *
    * @return mMatchFormat
@@ -221,6 +203,46 @@ public class Match extends ViewModel
   public int getmMUID ()
   {
     return mMUID;
+  }
+
+  /**
+   * getter for mbSavedToDB
+   *
+   * @return mbSavedToDB
+   */
+  public Boolean getMbSavedToDB ()
+  {
+    return mbSavedToDB;
+  }
+
+  /**
+   * setter for mbSavedToDB
+   *
+   * @param mbSavedToDB - if the match has been saved to db
+   */
+  public void setMbSavedToDB (Boolean mbSavedToDB)
+  {
+    this.mbSavedToDB = mbSavedToDB;
+  }
+
+  /**
+   * getter for mbMatchComplete
+   *
+   * @return mbMatchComplete
+   */
+  public Boolean getMbMatchComplete ()
+  {
+    return mbMatchComplete;
+  }
+
+  /**
+   * setter for mbMatchComplete
+   *
+   * @param mbMatchComplete - if the match has been completed
+   */
+  public void setMbMatchComplete (Boolean mbMatchComplete)
+  {
+    this.mbMatchComplete = mbMatchComplete;
   }
 
   /**
