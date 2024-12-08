@@ -158,7 +158,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                                                 maskHeight = mask.getHeight();
 
                                                                 Bitmap maskBitmap = Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
-
+                                                                //need a way to cast this bitmap to a variable that is compatible with varbinary
                                                                 //Bitmap finalBitmap = applyMask(bitmap, maskBitmap);
 
                                                                 getActivity().runOnUiThread(() -> {

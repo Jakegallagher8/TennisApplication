@@ -64,73 +64,47 @@
             app:layout_constraintTop_toBottomOf="@+id/btnP2ManScore" />
 
     <TextView
-            android:layout_width="623dp"
-            android:layout_height="44dp"
-            android:id="@+id/tvP1SetScores"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.946"
-            android:textColor="#FFFFFF"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.041"
-            android:textSize="34sp" />
-
-    <TextView
-            android:layout_width="623dp"
-            android:layout_height="44dp"
+            android:layout_width="1187dp"
+            android:layout_height="40dp"
             android:id="@+id/tvP2SetScores"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.946"
+            app:layout_constraintHorizontal_bias="0.505"
             android:textColor="#FFFFFF"
             android:textSize="34sp"
             app:layout_constraintTop_toBottomOf="@+id/tvP1SetScores"
-            app:layout_constraintVertical_bias="0.014" />
+            app:layout_constraintVertical_bias="0.03"
+            android:textAlignment="center" />
 
     <TextView
-            android:text="@string/tvP1Name"
-            android:layout_width="570dp"
+            android:layout_width="1187dp"
             android:layout_height="40dp"
-            android:id="@+id/tvP1Name"
+            android:id="@+id/tvP1SetScores"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.505"
+            android:textColor="#FFFFFF"
+            android:textSize="34sp"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.014"
-            app:layout_constraintVertical_bias="0.04"
-            android:textColor="#FFFFFF"
-            android:textSize="34sp" />
-
-    <TextView
-            android:text="@string/tvP2Name"
-            android:layout_width="568dp"
-            android:layout_height="43dp"
-            android:id="@+id/tvP2Name"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1Name"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.014"
-            app:layout_constraintVertical_bias="0.021"
-            android:textColor="#FFFFFF"
-            android:textSize="34sp" />
+            app:layout_constraintVertical_bias="0.048"
+            android:textAlignment="center" />
 
     <TextView
             android:text="@string/tvP1Name"
             android:layout_width="568dp"
             android:layout_height="45dp"
             android:id="@+id/tvP1TitleName"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2Name"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintHorizontal_bias="0.014"
-            app:layout_constraintVertical_bias="0.09"
+            app:layout_constraintHorizontal_bias="0.037"
             android:textColor="#FFFFFF"
             android:textSize="34sp"
-            android:textAlignment="center" />
+            android:textAlignment="center"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2SetScores"
+            app:layout_constraintVertical_bias="0.089" />
 
     <TextView
             android:text="@string/tvP2Name"
@@ -201,7 +175,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.356"
             app:layout_constraintTop_toBottomOf="@+id/tvP1TitleName"
-            app:layout_constraintVertical_bias="0.088" />
+            app:layout_constraintVertical_bias="0.082" />
 
     <Button
             android:text="@string/btnUnforcedError"

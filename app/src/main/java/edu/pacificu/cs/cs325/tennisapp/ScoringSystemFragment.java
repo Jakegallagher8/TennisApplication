@@ -5,16 +5,30 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+
+import java.util.ArrayList;
+import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding;
 
 public class ScoringSystemFragment extends Fragment
 {
   private FragmentScoringSystemBinding mcBinding;
+  private Observer<Integer> mcObserver;
+  private Button btnFault;
+  private Point currentPoint;
+  private Point previousPoint;
+  private Player currentServer;
+  private Player nonServer;
+  private Set currentSet;
+  private Game currentGame;
+  private MainActivity main;
 
   public ScoringSystemFragment ()
   {
@@ -38,68 +52,373 @@ public class ScoringSystemFragment extends Fragment
   }
 
   @Override
-  public void onDestroyView ()
-  {
-    super.onDestroyView ();
-  }
-
-  @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
   {
-    MainActivity main = (MainActivity)getActivity ();
+    Boolean bFault = false;
+    main = (MainActivity)getActivity ();
     super.onViewCreated (view, savedInstanceState);
+    currentPoint = null;
 
-    mcBinding.btnFault.setOnClickListener ((v) -> {
+    if (!main.theMatch.getmSets ().isEmpty ()) {
+      currentSet = main.theMatch.getmSets ().get
+          (main.theMatch.getmSets ().size () - 1);
+      currentGame = currentSet.getmGames ().get
+          (currentSet.getmGames ().size () - 1);
+      scoreSetup ();
+      currentServer = currentGame.getmServer ();
+      if (currentServer.equals (main.playerOne)) {
+        nonServer = main.playerTwo;
+      } else {
+        nonServer = main.playerOne;
+      }
 
+      if (!currentGame.getmPoints ().isEmpty ()) {
+        previousPoint = currentGame.getmPoints ().get
+            (currentGame.getmPoints ().size () - 1);
+      }
+      else {
+        // no previous points means it is the first point of a match
+        previousPoint = new Point (-1,-1);
+        previousPoint.setmPOneGameScore (0);
+        previousPoint.setmPTwoGameScore (0);
+      }
+      currentPoint = new Point (previousPoint.getmPointNumber () + 1,
+          previousPoint.getmPointIndex () + 1);
+      //display points
+      buttonSetup (previousPoint);
+
+    }
+
+    //setup observer
+    mcObserver = new Observer<Integer> ()
+    {
+      @Override
+      public void onChanged (Integer theInt)
+      {
+        if (!main.theMatch.getmSets ().isEmpty ()) {
+          scoreSetup ();
+        }
+      }
+    };
+
+    main.theMatch.getUiState ().observe (getActivity (), mcObserver);
+
+    mcBinding.btnSave.setOnClickListener ((v) -> {
+      // insert to db
     });
 
     mcBinding.btnAce.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Ace");
+        if (currentServer.equals (main.playerOne))
+        {
+          pointUpdate (main.playerOne);
+        }
+        else
+        {
+          pointUpdate (main.playerTwo);
+        }
+      }
     });
 
-    mcBinding.btnP2Win.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
-
+    mcBinding.btnFault.setOnClickListener ((v) -> {
+      if (currentPoint != null) {
+        if (currentPoint.getmFirstServe () == null) {
+          currentPoint.setmFirstServe ("1");
+          currentPoint.setmServeError ("1");
+        }
+        else {
+          currentPoint.setmResult ("Double Fault");
+          if (currentServer.equals (main.playerOne)) {
+            pointUpdate (main.playerTwo);
+          } else {
+            pointUpdate (main.playerOne);
+          }
+        }
+      }
     });
 
     mcBinding.btnP1Win.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Winner");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1ForcedE.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.btnSave.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Forced Error");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1UnforcedE.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Unforced Error");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1ManScore.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("m");
+        pointUpdate (main.playerOne);
+      }
+    });
 
+    mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        //player 2 point
+        currentPoint.setmResult ("Penalty");
+        pointUpdate (main.playerTwo);
+      }
+    });
+
+    mcBinding.btnP2Win.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Winner");
+        pointUpdate (main.playerTwo);
+      }
+    });
+
+    mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Forced Error");
+        pointUpdate (main.playerTwo);
+      }
+    });
+
+    mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Unforced Error");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2ManScore.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("m");
+        pointUpdate (main.playerTwo);
+      }
     });
+
+    mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Penalty");
+        pointUpdate (main.playerOne);
+      }
+    });
+  }
+
+  @Override
+  public void onDestroyView ()
+  {
+    super.onDestroyView ();
+    mcBinding = null;
+    if (mcObserver != null) {
+      main.theMatch.getUiState ().removeObserver (mcObserver);
+    }
+  }
+
+  /**
+   * decides if a point is a deuce
+   *
+   * @param thePoint - the point to decide for
+   * @return true if is a duece
+   */
+  private Boolean isDeuce (Point thePoint) {
+    Boolean isDeuce = false;
+    int p1GameScore = thePoint.getmPOneGameScore ();
+    int p2GameScore = thePoint.getmPTwoGameScore ();
+    int gameScoreDiff = p1GameScore - p2GameScore;
+
+    if ((p1GameScore >= 3 || p2GameScore >= 3) && gameScoreDiff == 0) {
+      isDeuce = true;
+    }
+
+    return isDeuce;
+  }
+
+  /**
+   * decides if a point is a breakpoint
+   *
+   * @param thePoint - the point to decide for
+   * @return true if is a breakpoint
+   */
+  private Boolean isBreakpoint (Point thePoint) {
+    Boolean isBreakpoint = false;
+    currentSet = main.theMatch.getmSets ().get
+        (main.theMatch.getmSets ().size () - 1);
+    currentGame = currentSet.getmGames ().get
+        (currentSet.getmGames ().size () - 1);
+    Player currentServer = currentGame.getmServer ();
+    int p1GameScore = thePoint.getmPOneGameScore ();
+    int p2GameScore = thePoint.getmPTwoGameScore ();
+    int gameScoreDiff = p1GameScore - p2GameScore;
+
+    //if player 1 serving
+    if (currentServer.equals (main.playerOne) && p2GameScore >= 3) {
+      //check for advantage
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == -1) {
+        isBreakpoint = true;
+      } else if (p2GameScore != 4) {
+        isBreakpoint = true;
+      }
+    }
+
+    //if player 2 serving
+    if (currentServer.equals (main.playerTwo) && p1GameScore >= 3) {
+      //check for advantage
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == 1) {
+        isBreakpoint = true;
+      } else if (p1GameScore != 4) {
+        isBreakpoint = true;
+      }
+    }
+
+    return isBreakpoint;
+  }
+
+  /**
+   * setup score display
+   *
+   */
+  private void scoreSetup () {
+    ArrayList<Integer> p1SetScores = new ArrayList<> ();
+    ArrayList<Integer> p2SetScores = new ArrayList<> ();
+
+    //setup set score display
+    if (main.theFormat != null && main.theFormat.getmNumSets () != null) {
+      for (Set set : main.theMatch.getmSets ()) {
+        Game finalGame = set.getmGames ().get (set.getmGames ().size () - 1);
+        p1SetScores.add (finalGame.getmPOneSetScore ());
+        p2SetScores.add (finalGame.getmPTwoSetScore ());
+      }
+
+      for (int i = p1SetScores.size (); i < main.theFormat.getmNumSets (); i++) {
+        p1SetScores.add (0);
+        p2SetScores.add (0);
+      }
+
+      StringBuilder p1ScoreDisplayBuilder = new StringBuilder ();
+      StringBuilder p2ScoreDisplayBuilder = new StringBuilder ();
+
+      p1ScoreDisplayBuilder.append (main.playerOne.getmName ());
+      p1ScoreDisplayBuilder.append (" : ");
+      p2ScoreDisplayBuilder.append (main.playerTwo.getmName ());
+      p2ScoreDisplayBuilder.append (" : ");
+
+      for (int i = 0; i < main.theFormat.getmNumSets () - 1;
+           i++) {
+        p1ScoreDisplayBuilder.append (p1SetScores.get (i)).append (" - ");
+        p2ScoreDisplayBuilder.append (p2SetScores.get (i)).append (" - ");
+      }
+      p1ScoreDisplayBuilder.append (p1SetScores.get (p1SetScores.size () - 1));
+      p2ScoreDisplayBuilder.append (p2SetScores.get (p1SetScores.size () - 1));
+      String p1ScoreDisplay = p1ScoreDisplayBuilder.toString ();
+      String p2ScoreDisplay = p2ScoreDisplayBuilder.toString ();
+
+      mcBinding.tvP1SetScores.setText (p1ScoreDisplay);
+      mcBinding.tvP2SetScores.setText (p2ScoreDisplay);
+      mcBinding.tvP1TitleName.setText (main.playerOne.getmName ());
+      mcBinding.tvP2TitleName.setText (main.playerTwo.getmName ());
+    }
+  }
+
+  /**
+   * setup button points display
+   *
+   * @param thePoint - the point to change to button values to match
+   */
+  private void buttonSetup (Point thePoint) {
+    int p1Score = thePoint.getmPOneGameScore ();
+    int p2Score = thePoint.getmPTwoGameScore ();
+    int scoreDiff = p1Score - p2Score;
+    ArrayList<Integer> pointArray = new ArrayList<> ();
+    pointArray.add(0);
+    pointArray.add(15);
+    pointArray.add(30);
+    pointArray.add(40);
+
+    if (p1Score <= 2 || p2Score <= 2) {
+      if (p1Score >= 4 || p2Score >= 4) {
+        mcBinding.btnP1ManScore.setText (String.valueOf (0));
+        mcBinding.btnP2ManScore.setText (String.valueOf (0));
+      } else {
+        mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (p1Score)));
+        mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (p2Score)));
+      }
+    } else if (scoreDiff >= 1) {
+      mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (3)));
+      mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (2)));
+    } else if (scoreDiff <= -1) {
+      mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (2)));
+      mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (3)));
+    } else {
+      mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (3)));
+      mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (3)));
+    }
+  }
+
+  /**
+   * update points and reset previous and current
+   *
+   */
+  private void updatePoints () {
+    Boolean gameCompleted;
+    gameCompleted = main.theMatch.addPoint (currentPoint);
+    previousPoint = currentPoint;
+    currentPoint = new Point (previousPoint.getmPointNumber () + 1,
+        previousPoint.getmPointIndex () + 1);
+    if (gameCompleted) {
+      previousPoint = new Point (-1, previousPoint.getmPointIndex ());
+      previousPoint.setmPOneGameScore (0);
+      previousPoint.setmPTwoGameScore (0);
+      currentSet = main.theMatch.getmSets ().get
+          (main.theMatch.getmSets ().size () - 1);
+      currentGame = currentSet.getmGames ().get
+          (currentSet.getmGames ().size () - 1);
+      scoreSetup ();
+      currentServer = currentGame.getmServer ();
+      if (currentServer.equals (main.playerOne)) {
+        nonServer = main.playerTwo;
+      } else {
+        nonServer = main.playerOne;
+      }
+    }
+    buttonSetup (previousPoint);
+  }
+
+
+  /**
+   * update point data before being inserted to db
+   *
+   */
+  private void pointUpdate (Player pointWinner) {
+    if (pointWinner.equals (main.playerOne)) {
+      currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
+      currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
+      currentPoint.setmPointWinner (main.playerOne);
+    }
+    else {
+      currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore ());
+      currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore () + 1);
+      currentPoint.setmPointWinner (main.playerTwo);
+    }
+    currentPoint.setmBreakPoint (isBreakpoint (currentPoint));
+    currentPoint.setmDeuce (isDeuce (currentPoint));
+    updatePoints ();
   }
 }

@@ -145,20 +145,6 @@
             app:layout_constraintVertical_bias="0.084" />
 
     <TextView
-            android:id="@+id/tvSetupAdvantage"
-            android:layout_width="174dp"
-            android:layout_height="39dp"
-            android:text="@string/AdvantageText"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.113"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvSetupBestSets"
-            app:layout_constraintVertical_bias="0.089" />
-
-    <TextView
             android:id="@+id/tvSetupP2Name"
             android:layout_width="174dp"
             android:layout_height="39dp"
@@ -269,20 +255,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvSetupTiebreakTo"
             app:layout_constraintVertical_bias="0.066" />
-
-    <TextView
-            android:id="@+id/tvSuperTieBreaker"
-            android:layout_width="219dp"
-            android:layout_height="46dp"
-            android:text="@string/SuperTieBreakerText"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.698"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvBestOfGames"
-            app:layout_constraintVertical_bias="0.089" />
 
     <TextView
             android:id="@+id/tvSetupPlayerTwo"
@@ -478,28 +450,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:backgroundTint="#FFFFFF"
-            android:textColor="#000000" />
-
-    <CheckBox
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/checkAdvantage"
-            app:layout_constraintStart_toEndOf="@+id/tvSetupAdvantage"
-            app:layout_constraintTop_toBottomOf="@+id/editBestOfSetsNumber"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.11"
-            app:layout_constraintVertical_bias="0.056" />
-
-    <CheckBox
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/checkSuperTieBreak"
-            app:layout_constraintStart_toEndOf="@+id/tvSuperTieBreaker"
-            app:layout_constraintTop_toBottomOf="@+id/editBestOfGames"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.441"
-            app:layout_constraintVertical_bias="0.023" />
+            android:textColor="#000000"
+            app:layout_constraintTop_toBottomOf="@+id/tvMatchFormat"
+            app:layout_constraintVertical_bias="0.739" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
