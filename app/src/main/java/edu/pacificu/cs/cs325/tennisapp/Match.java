@@ -335,6 +335,7 @@ public class Match extends ViewModel
       }
       //if match not complete, update and add relevant data
       if (!this.mbMatchComplete) {
+        currentGame.addPoint (thePoint);
         if (setFinished) {
           Set newSet = new Set (currentSet.getmSetNumInMatch () + 1,
               p1MatchScore, p2MatchScore);
@@ -354,8 +355,6 @@ public class Match extends ViewModel
           currentGame = newGame;
           mUIUpdate.setValue (mUIUpdate.getValue () + 1);
         }
-        currentGame.addPoint (thePoint);
-
       }
     }
     return gameFinished;

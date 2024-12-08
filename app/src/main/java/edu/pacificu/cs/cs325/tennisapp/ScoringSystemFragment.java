@@ -109,7 +109,18 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnAce.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Ace");
+        if (currentServer.equals (main.playerOne))
+        {
+          pointUpdate (main.playerOne);
+        }
+        else
+        {
+          pointUpdate (main.playerTwo);
+        }
+      }
     });
 
     mcBinding.btnFault.setOnClickListener ((v) -> {
@@ -121,63 +132,94 @@ public class ScoringSystemFragment extends Fragment
         else {
           currentPoint.setmResult ("Double Fault");
           if (currentServer.equals (main.playerOne)) {
-            currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore () + 1);
-            currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore ());
-
+            pointUpdate (main.playerTwo);
           } else {
-            currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
-            currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
+            pointUpdate (main.playerOne);
           }
-          updatePoints ();
         }
       }
     });
 
     mcBinding.btnP1Win.setOnClickListener ((v) -> {
-      if (currentPoint != null) {
-        currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
-        currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
+      if (currentPoint != null)
+      {
         currentPoint.setmResult ("Winner");
-        updatePoints ();
+        pointUpdate (main.playerOne);
       }
     });
 
     mcBinding.btnP1ForcedE.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Forced Error");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1UnforcedE.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Unforced Error");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1ManScore.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("m");
+        pointUpdate (main.playerOne);
+      }
     });
 
     mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
-      //player 2 point
+      if (currentPoint != null)
+      {
+        //player 2 point
+        currentPoint.setmResult ("Penalty");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2Win.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Winner");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Forced Error");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
-
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Unforced Error");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2ManScore.setOnClickListener ((v) -> {
-      //player 2 point
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("m");
+        pointUpdate (main.playerTwo);
+      }
     });
 
     mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
-      //player 1 point
+      if (currentPoint != null)
+      {
+        currentPoint.setmResult ("Penalty");
+        pointUpdate (main.playerOne);
+      }
     });
-
   }
 
   @Override
@@ -231,6 +273,8 @@ public class ScoringSystemFragment extends Fragment
       //check for advantage
       if (main.theFormat.getMbAdvantage () && gameScoreDiff == -1) {
         isBreakpoint = true;
+      } else if (p2GameScore != 4) {
+        isBreakpoint = true;
       }
     }
 
@@ -238,6 +282,8 @@ public class ScoringSystemFragment extends Fragment
     if (currentServer.equals (main.playerTwo) && p1GameScore >= 3) {
       //check for advantage
       if (main.theFormat.getMbAdvantage () && gameScoreDiff == 1) {
+        isBreakpoint = true;
+      } else if (p1GameScore != 4) {
         isBreakpoint = true;
       }
     }
@@ -337,12 +383,40 @@ public class ScoringSystemFragment extends Fragment
     currentPoint = new Point (previousPoint.getmPointNumber () + 1,
         previousPoint.getmPointIndex () + 1);
     if (gameCompleted) {
+      previousPoint = new Point (-1, previousPoint.getmPointIndex ());
       previousPoint.setmPOneGameScore (0);
       previousPoint.setmPTwoGameScore (0);
-      previousPoint.setmPointNumber (-1);
+      currentSet = main.theMatch.getmSets ().get
+          (main.theMatch.getmSets ().size () - 1);
+      currentGame = currentSet.getmGames ().get
+          (currentSet.getmGames ().size () - 1);
+      scoreSetup ();
+      currentServer = currentGame.getmServer ();
+      if (currentServer.equals (main.playerOne)) {
+        nonServer = main.playerTwo;
+      } else {
+        nonServer = main.playerOne;
+      }
     }
     buttonSetup (previousPoint);
   }
 
 
+  /**
+   * update point data before being inserted to db
+   *
+   */
+  private void pointUpdate (Player pointWinner) {
+    if (pointWinner.equals (main.playerOne)) {
+      currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
+      currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
+    }
+    else {
+      currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore ());
+      currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore () + 1);
+    }
+    currentPoint.setmBreakPoint (isBreakpoint (currentPoint));
+    currentPoint.setmDeuce (isDeuce (currentPoint));
+    updatePoints ();
+  }
 }

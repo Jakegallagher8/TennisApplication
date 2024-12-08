@@ -98,12 +98,6 @@ public class MatchSetupFragment extends Fragment {
             mcBinding.editBestOfGames.setText
                 (String.valueOf (main.theFormat.getmGamesInSet ()));
         }
-        if (main.theFormat.getMbAdvantage ()) {
-            mcBinding.checkAdvantage.setChecked (true);
-        }
-        if (main.theFormat.getMbSuperTiebreak ()) {
-            mcBinding.checkSuperTieBreak.setChecked (true);
-        }
 
 
         mcBinding.btnSetupMatch.setOnClickListener ((v) -> {
@@ -134,10 +128,6 @@ public class MatchSetupFragment extends Fragment {
             catch (NumberFormatException e) {
                 main.theFormat.setmGamesInSet (6);
             }
-            main.theFormat.setMbAdvantage
-                (mcBinding.checkAdvantage.isChecked ());
-            main.theFormat.setMbSuperTiebreak
-                (mcBinding.checkSuperTieBreak.isChecked ());
 
             main.playerOne = new Player ();
             main.playerOne.setmName (mcBinding.editP1Name.getText ().toString ());
