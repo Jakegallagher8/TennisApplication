@@ -38,7 +38,14 @@ public class PlayerSearchFragment extends Fragment {
         View view = mcBinding.getRoot();
 
         mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
-            getActivity ().getSupportFragmentManager ().beginTransaction ().setReorderingAllowed (true).add (R.id.fragment_container_view, PlayerStatisticsFragment.class, null).commit ();
+            getActivity ().getSupportFragmentManager ().beginTransaction ()
+                .setReorderingAllowed (true).add
+                    (R.id.fragment_container_view,
+                        PlayerStatisticsFragment.class, null).commit ();
+        });
+
+        mcBinding.btnSearchPlayer.setOnClickListener ((v) -> {
+
         });
 
         return view;

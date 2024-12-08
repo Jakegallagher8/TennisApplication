@@ -8,6 +8,21 @@
     android:background="#100F0F"
     tools:context=".PlayerSearchFragment">
 
+    <Button
+            android:id="@+id/btnSearchPlayer"
+            android:layout_width="209dp"
+            android:layout_height="88dp"
+            android:backgroundTint="#FFFFFF"
+            android:text="@string/SearchPlayer"
+            android:textColor=" #090909"
+            android:textSize="24sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/tvNameText"
+            app:layout_constraintEnd_toStartOf="@+id/editTextText"
+            app:layout_constraintHorizontal_bias="0.865"
+            app:layout_constraintVertical_bias="0.268" />
+
     <TextView
             android:id="@+id/tvPlayerSearchFragment"
             android:layout_width="230dp"
@@ -207,7 +222,7 @@
             android:textSize="24sp"
             app:layout_constraintBottom_toTopOf="@+id/ivPlayerSearchPicture"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.48"
+            app:layout_constraintHorizontal_bias="0.134"
             app:layout_constraintStart_toEndOf="@+id/editTextText"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.659" />

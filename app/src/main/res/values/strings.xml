@@ -80,4 +80,5 @@
     <string name="DefaultTibreak">7</string>
     <string name="BirthYear">Birth Year</string>
     <string name="SaveMatch">Save Match</string>
+    <string name="SearchPlayer">Search Player</string>
 </resources>
