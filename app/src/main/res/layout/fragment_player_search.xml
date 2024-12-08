@@ -19,7 +19,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/tvNameText"
-            app:layout_constraintEnd_toStartOf="@+id/editTextText"
+            app:layout_constraintEnd_toStartOf="@+id/editPlayerSearch"
             app:layout_constraintHorizontal_bias="0.865"
             app:layout_constraintVertical_bias="0.268" />
 
@@ -38,7 +38,7 @@
             app:layout_constraintVertical_bias="0.021" />
 
     <EditText
-            android:id="@+id/editTextText"
+            android:id="@+id/editPlayerSearch"
             android:layout_width="504dp"
             android:layout_height="48dp"
             android:ems="10"
@@ -223,7 +223,7 @@
             app:layout_constraintBottom_toTopOf="@+id/ivPlayerSearchPicture"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.134"
-            app:layout_constraintStart_toEndOf="@+id/editTextText"
+            app:layout_constraintStart_toEndOf="@+id/editPlayerSearch"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.659" />
 </androidx.constraintlayout.widget.ConstraintLayout>

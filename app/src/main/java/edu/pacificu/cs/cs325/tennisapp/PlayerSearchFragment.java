@@ -17,6 +17,9 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
 public class PlayerSearchFragment extends Fragment {
     private Button btnTakePicture;
     private FragmentPlayerSearchBinding mcBinding;
+    private TennisDBDAO theDAO;
+    private Player searchedPlayer;
+    private int playerID;
 
 
     public PlayerSearchFragment() {
@@ -32,6 +35,9 @@ public class PlayerSearchFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
+        theDAO = new TennisDBDAO ();
+        theDAO.openDB ();
+        searchedPlayer = new Player ();
 
         mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding.inflate(
             getLayoutInflater());
@@ -45,7 +51,10 @@ public class PlayerSearchFragment extends Fragment {
         });
 
         mcBinding.btnSearchPlayer.setOnClickListener ((v) -> {
-
+            playerID = theDAO.getPlayerID (mcBinding.editPlayerSearch.getText ().toString ());
+            searchedPlayer.setmName (theDAO.getPlayerName (playerID));
+            searchedPlayer.setmTeam (theDAO.getPlayerTeam (playerID));
+            searchedPlayer.setmHandedness (theDAO.getPlayerHandedness (playerID));
         });
 
         return view;
