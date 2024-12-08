@@ -105,10 +105,10 @@
             app:layout_constraintVertical_bias="0.076" />
 
     <TextView
-            android:id="@+id/tvTotalPointsWon"
+            android:id="@+id/tvWithLeadWonPercentage"
             android:layout_width="255dp"
             android:layout_height="40dp"
-            android:text="@string/TotalPointsWonText"
+            android:text="@string/WithLeadWonPercentage"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -119,10 +119,10 @@
             app:layout_constraintVertical_bias="0.041" />
 
     <TextView
-            android:id="@+id/tvP2TotalPointsWon"
+            android:id="@+id/tvP2WithLeadWonPercentage"
             android:layout_width="235dp"
             android:layout_height="41dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -134,10 +134,10 @@
             app:layout_constraintVertical_bias="0.04" />
 
     <TextView
-            android:id="@+id/tvP1TotalPointsWon"
+            android:id="@+id/tvP1WithLeadWonPercentage"
             android:layout_width="235dp"
             android:layout_height="41dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -149,24 +149,24 @@
             app:layout_constraintVertical_bias="0.04" />
 
     <TextView
-            android:id="@+id/tvMaxPtsRow"
-            android:layout_width="162dp"
-            android:layout_height="42dp"
-            android:text="@string/MaxPtsRowText"
+            android:id="@+id/tvWithTightWonPercentage"
+            android:layout_width="260dp"
+            android:layout_height="44dp"
+            android:text="@string/WithTightWonPercentage"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvTotalPointsWon"
+            app:layout_constraintTop_toBottomOf="@+id/tvWithLeadWonPercentage"
             app:layout_constraintVertical_bias="0.03" />
 
     <TextView
-            android:id="@+id/tvP2MaxPtsRow"
+            android:id="@+id/tvP2WithTightWonPercentage"
             android:layout_width="162dp"
             android:layout_height="42dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -174,14 +174,14 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.886"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2TotalPointsWon"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2WithLeadWonPercentage"
             app:layout_constraintVertical_bias="0.031" />
 
     <TextView
-            android:id="@+id/tvP1MaxPtsRow"
+            android:id="@+id/tvP1WithTightWonPercentage"
             android:layout_width="162dp"
             android:layout_height="42dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -189,28 +189,28 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.131"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1TotalPointsWon"
+            app:layout_constraintTop_toBottomOf="@+id/tvP1WithLeadWonPercentage"
             app:layout_constraintVertical_bias="0.031" />
 
     <TextView
-            android:id="@+id/tvMaxGamesRow"
+            android:id="@+id/tvWithBehindWonPercentage"
             android:layout_width="219dp"
             android:layout_height="46dp"
-            android:text="@string/MaxGamesRowText"
+            android:text="@string/WithBehindWonPercentage"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvMaxPtsRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvWithTightWonPercentage"
             app:layout_constraintVertical_bias="0.05" />
 
     <TextView
-            android:id="@+id/tvP2MaxGamesRow"
+            android:id="@+id/tvP2WithBehindWonPercentage"
             android:layout_width="219dp"
             android:layout_height="46dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -218,14 +218,14 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.906"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2MaxPtsRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2WithTightWonPercentage"
             app:layout_constraintVertical_bias="0.046" />
 
     <TextView
-            android:id="@+id/tvP1MaxGamesRow"
+            android:id="@+id/tvP1WithBehindWonPercentage"
             android:layout_width="219dp"
             android:layout_height="46dp"
-            android:text="@string/StockIntText"
+            android:text="@string/StockPercentText"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
@@ -233,26 +233,26 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.112"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1MaxPtsRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvP1WithTightWonPercentage"
             app:layout_constraintVertical_bias="0.046" />
 
     <TextView
-            android:id="@+id/tvPointsWonFirst"
+            android:id="@+id/tvBreakpointPercentage"
             android:layout_width="226dp"
             android:layout_height="41dp"
-            android:text="@string/PointsWonFirstText"
+            android:text="@string/BreakpointPercentage"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvMaxGamesRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvWithBehindWonPercentage"
             app:layout_constraintVertical_bias="0.05"
             tools:ignore="TextSizeCheck" />
 
     <TextView
-            android:id="@+id/tvP2PointsWonFirst"
+            android:id="@+id/tvP2BreakpointPercentage"
             android:layout_width="226dp"
             android:layout_height="41dp"
             android:text="@string/StockPercentText"
@@ -263,11 +263,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.911"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2MaxGamesRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2WithBehindWonPercentage"
             app:layout_constraintVertical_bias="0.049" />
 
     <TextView
-            android:id="@+id/tvP1PointsWonFirst"
+            android:id="@+id/tvP1BreakpointPercentage"
             android:layout_width="226dp"
             android:layout_height="41dp"
             android:text="@string/StockPercentText"
@@ -278,25 +278,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.106"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1MaxGamesRow"
+            app:layout_constraintTop_toBottomOf="@+id/tvP1WithBehindWonPercentage"
             app:layout_constraintVertical_bias="0.049" />
 
     <TextView
-            android:id="@+id/tvFirstServePercent6"
-            android:layout_width="249dp"
-            android:layout_height="41dp"
-            android:text="@string/tvPointsWonReceiving"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvPointsWonFirst"
-            app:layout_constraintVertical_bias="0.084" />
-
-    <TextView
-            android:id="@+id/tvP2PointsWonReceiving"
+            android:id="@+id/tvP2DeucepointPercentage"
             android:layout_width="249dp"
             android:layout_height="41dp"
             android:text="@string/StockPercentText"
@@ -307,11 +293,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.92"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2PointsWonFirst"
+            app:layout_constraintTop_toBottomOf="@+id/tvP2BreakpointPercentage"
             app:layout_constraintVertical_bias="0.084" />
 
     <TextView
-            android:id="@+id/tvP1PointsWonReceiving"
+            android:id="@+id/tvP1DeucepointPercentage"
             android:layout_width="249dp"
             android:layout_height="41dp"
             android:text="@string/StockPercentText"
@@ -322,96 +308,22 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.097"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1PointsWonFirst"
+            app:layout_constraintTop_toBottomOf="@+id/tvP1BreakpointPercentage"
             app:layout_constraintVertical_bias="0.084" />
 
     <TextView
-            android:id="@+id/tvBreakpointsSaved"
-            android:layout_width="211dp"
-            android:layout_height="42dp"
-            android:text="@string/BreakpointsSavedText"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvFirstServePercent6"
-            app:layout_constraintVertical_bias="0.1" />
-
-    <TextView
-            android:id="@+id/tvP2BreakpointsSaved"
-            android:layout_width="211dp"
-            android:layout_height="42dp"
-            android:text="@string/StockIntText"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.906"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2PointsWonReceiving"
-            app:layout_constraintVertical_bias="0.112" />
-
-    <TextView
-            android:id="@+id/tvP1BreakpointsSaved"
-            android:layout_width="211dp"
-            android:layout_height="42dp"
-            android:text="@string/StockIntText"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.111"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1PointsWonReceiving"
-            app:layout_constraintVertical_bias="0.112" />
-
-    <TextView
-            android:id="@+id/tvBreakpointsConverted"
+            android:id="@+id/tvDeucepointPercentage"
             android:layout_width="287dp"
             android:layout_height="46dp"
-            android:text="@string/BreakpointsConvertedText"
+            android:text="@string/DeucepointPercentage"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvBreakpointsSaved"
-            app:layout_constraintVertical_bias="0.232" />
-
-    <TextView
-            android:id="@+id/tvP2BreakpointsConverted"
-            android:layout_width="287dp"
-            android:layout_height="46dp"
-            android:text="@string/StockPercentText"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.938"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP2BreakpointsSaved"
-            app:layout_constraintVertical_bias="0.195" />
-
-    <TextView
-            android:id="@+id/tvP1BreakpointsConverted"
-            android:layout_width="287dp"
-            android:layout_height="46dp"
-            android:text="@string/StockPercentText"
-            android:textAlignment="center"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.079"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvP1BreakpointsSaved"
-            app:layout_constraintVertical_bias="0.195" />
+            app:layout_constraintTop_toBottomOf="@+id/tvBreakpointPercentage"
+            app:layout_constraintVertical_bias="0.081" />
 
     <TextView
             android:id="@+id/tvP1Name"

@@ -41,19 +41,7 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        mcBinding.btnSetTwo.setOnClickListener ((v) -> {
-
-        });
-
         mcBinding.btnMatch.setOnClickListener ((v) -> {
-
-        });
-
-        mcBinding.btnSetOne.setOnClickListener ((v) -> {
-
-        });
-
-        mcBinding.btnSetThree.setOnClickListener ((v) -> {
 
         });
     }

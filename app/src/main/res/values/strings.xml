@@ -81,4 +81,10 @@
     <string name="BirthYear">Birth Year</string>
     <string name="SaveMatch">Save Match</string>
     <string name="SearchPlayer">Search Player</string>
+    <string name="WithLeadWonPercentage">With Lead Won %</string>
+    <string name="WithTightWonPercentage">With Tight Won %</string>
+    <string name="WithBehindWonPercentage">With Behind Won %</string>
+    <string name="blank11" />
+    <string name="BreakpointPercentage">Breakpoint %</string>
+    <string name="DeucepointPercentage">Deucepoint %</string>
 </resources>
