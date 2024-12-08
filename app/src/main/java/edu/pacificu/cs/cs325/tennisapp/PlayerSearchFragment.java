@@ -1,6 +1,5 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
-import android.graphics.BitmapFactory;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -14,10 +13,11 @@ import android.view.ViewGroup;
 import android.widget.Button;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
-import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBinding;
 
 public class PlayerSearchFragment extends Fragment {
+    private Button btnTakePicture;
     private FragmentPlayerSearchBinding mcBinding;
+
 
     public PlayerSearchFragment() {
         // Required empty public constructor
@@ -26,8 +26,6 @@ public class PlayerSearchFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-
     }
 
     @Override
@@ -36,27 +34,26 @@ public class PlayerSearchFragment extends Fragment {
         // Inflate the layout for this fragment
 
         mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding.inflate(
-                getLayoutInflater());
+            getLayoutInflater());
         View view = mcBinding.getRoot();
 
-        mcBinding.btnTakePlayerProfilePicture.setOnClickListener((v) -> {
-
-            getActivity().getSupportFragmentManager().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .add (R.id.fragment_container_view,
-                            TakePlayerPictureFragment.class, null)
-                    .commit ();
+        mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
+            getActivity ().getSupportFragmentManager ().beginTransaction ().setReorderingAllowed (true).add (R.id.fragment_container_view, PlayerStatisticsFragment.class, null).commit ();
         });
 
         return view;
-
-
-
     }
+
+    @Override
+    public void onDestroyView ()
+    {
+        super.onDestroyView ();
+    }
+
     @Override
     public void onViewCreated (@NonNull View view,
         @Nullable Bundle savedInstanceState)
     {
-
+        super.onViewCreated (view, savedInstanceState);
     }
 }

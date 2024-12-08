@@ -167,5 +167,11 @@ public class MatchSetupFragment extends Fragment {
 
     }
 
+    @Override
+    public void onDestroyView ()
+    {
+        super.onDestroyView ();
+    }
+
 
 }

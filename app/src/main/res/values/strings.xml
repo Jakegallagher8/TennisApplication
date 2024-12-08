@@ -59,6 +59,14 @@
     <string name="tvLatestMatch">Latest Match</string>
     <string name="tvFilteredMatches">Filtered Matches</string>
     <string name="tvFilters">Filters</string>
+    <string name="cbtnLH">LH</string>
+    <string name="cbtnRH">RH</string>
+    <string name="cbtnLast5">Last 5 Matches</string>
+    <string name="cbtnLast10">Last 10 Matches</string>
+    <string name="cbtnSpecificYear">Specific Year</string>
+    <string name="cbtnOPS">Opponent\nPlayer Search</string>
+    <string name="OPSName">Enter Opponent Name...</string>
+    <string name="blank" />
     <string name="P2Name">Player 2</string>
     <string name="MatchFormatText">Match Format</string>
     <string name="BestOfSetsText">Best out of Sets #:</string>

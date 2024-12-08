@@ -8,6 +8,32 @@
         android:id="@+id/frameLayout2"
         android:background="#100F0F">
 
+    <CheckBox
+            android:text="@string/cbtnLast5"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnLast5"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnRH"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.501"
+            app:layout_constraintVertical_bias="0.058"
+            android:textColor="#FFFFFF" />
+
+    <CheckBox
+            android:text="@string/cbtnLast10"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnLast10"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.505"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnLast5"
+            app:layout_constraintVertical_bias="0.068"
+            android:textColor="#FFFFFF" />
+
     <ImageView
             android:src="@android:drawable/btn_star_big_on"
             android:layout_width="210dp"
@@ -31,7 +57,8 @@
             app:layout_constraintHorizontal_bias="0.875"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.444"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvPlayerName"
@@ -43,7 +70,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintVertical_bias="0.099"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvLatestMatch"
@@ -54,19 +82,115 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.137"
+            app:layout_constraintHorizontal_bias="0.128"
             app:layout_constraintVertical_bias="0.249"
-            android:textColor="#FF0000" />
+            android:textColor="#FFFFFF"
+            android:textSize="24sp" />
 
     <TextView
             android:text="@string/tvFilteredMatches"
-            android:layout_width="170dp"
-            android:layout_height="52dp"
+            android:layout_width="228dp"
+            android:layout_height="54dp"
             android:id="@+id/tvFilteredMatches"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintVertical_bias="0.251"
-            android:textColor="#FF0000" />
+            app:layout_constraintVertical_bias="0.249"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            app:layout_constraintHorizontal_bias="0.532" />
+
+    <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="415dp"
+            android:layout_height="496dp"
+            app:layout_constraintTop_toBottomOf="@+id/tvLatestMatch"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.019"
+            app:layout_constraintVertical_bias="0.417"
+            android:id="@+id/rvLatestMatch" />
+
+    <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="417dp"
+            android:layout_height="497dp"
+            app:layout_constraintTop_toBottomOf="@+id/tvFilteredMatches"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="412dp"
+            app:layout_constraintVertical_bias="0.412"
+            android:id="@+id/rvFilteredMatch"
+            app:layout_constraintStart_toEndOf="@+id/rvLatestMatch" />
+
+    <CheckBox
+            android:text="@string/cbtnLH"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnLH"
+            app:layout_constraintTop_toBottomOf="@+id/tvFilters"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.501"
+            app:layout_constraintVertical_bias="0.036"
+            android:textColor="#FFFFFF" />
+
+    <CheckBox
+            android:text="@string/cbtnSpecificYear"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnSpecificYear"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnLast10"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.501"
+            app:layout_constraintVertical_bias="0.096"
+            android:textColor="#FFFFFF" />
+
+    <CheckBox
+            android:text="@string/cbtnRH"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnRH"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnLH"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            android:layout_marginStart="136dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintVertical_bias="0.054"
+            android:textColor="#FFFFFF" />
+
+    <CheckBox
+            android:text="@string/cbtnOPS"
+            android:layout_width="151dp"
+            android:layout_height="38dp"
+            android:id="@+id/cbtnOPS"
+            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnSpecificYear"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.501"
+            app:layout_constraintVertical_bias="0.0"
+            android:textColor="#FFFFFF" />
+
+    <EditText
+            android:layout_width="150dp"
+            android:layout_height="30dp"
+            android:inputType="text"
+            android:text="@string/blank"
+            android:ems="10"
+            android:id="@+id/OPSName"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@+id/cbtnOPS"
+            app:layout_constraintStart_toEndOf="@+id/rvFilteredMatch"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.507"
+            app:layout_constraintVertical_bias="0.0"
+            android:hint="@string/OPSName"
+            android:textColor="#FFFFFF" />
 </androidx.constraintlayout.widget.ConstraintLayout>
