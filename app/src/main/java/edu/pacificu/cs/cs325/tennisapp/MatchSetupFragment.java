@@ -131,6 +131,9 @@ public class MatchSetupFragment extends Fragment {
 
             main.playerOne = new Player ();
             main.playerOne.setmName (mcBinding.editP1Name.getText ().toString ());
+            if (mcBinding.editP1Name.getText ().toString ().equals ("")) {
+                main.playerOne.setmName ("PlayerOne");
+            }
             main.playerOne.setmTeam (mcBinding.editP1Team.getText ().toString ());
             try
             {
@@ -145,6 +148,13 @@ public class MatchSetupFragment extends Fragment {
 
             main.playerTwo = new Player ();
             main.playerTwo.setmName (mcBinding.editP2Name.getText ().toString ());
+            if (mcBinding.editP2Name.getText ().toString ().equals ("")) {
+                main.playerTwo.setmName ("PlayerTwo");
+            } else if (mcBinding.editP2Name.getText ().toString ()
+                .equals (main.playerOne.getmName ())) {
+                main.playerTwo.setmName (mcBinding.editP2Name.getText ()
+                    .toString () + "(1)");
+            }
             main.playerTwo.setmTeam (mcBinding.editP2Team.getText ().toString ());
             try
             {

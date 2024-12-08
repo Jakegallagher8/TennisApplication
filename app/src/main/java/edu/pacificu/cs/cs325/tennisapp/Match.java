@@ -368,4 +368,220 @@ public class Match extends ViewModel
   public LiveData<Integer> getUiState() {
     return mUIUpdate;
   }
+
+  /**
+   * calculate a player's first serve percentage
+   *
+   * @param thePlayer  the player to calculate for
+   * @return the first serve percentage of the player in the match
+   */
+  public double calculatePlayerServePercent (Player thePlayer) {
+    double firstServePercent;
+    double totalServes = 0;
+    double failedServes = 0;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          if (theGame.getmServer ().equals (thePlayer)) {
+            totalServes += 1;
+            if (thePoint.getmFirstServe ().equals ("1")) {
+              failedServes += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (totalServes != 0) {
+      firstServePercent = failedServes / totalServes;
+    } else {
+      firstServePercent = failedServes / (totalServes + 1);
+    }
+
+    return firstServePercent;
+  }
+
+  /**
+   * calculate a player's with tight won percentage
+   *
+   * @param thePlayer - the player to calculate for
+   * @return the with tight percent for the player
+   */
+  public double calculateWithTightWon (Player thePlayer) {
+    double withTightPercent;
+    double withTightTotal = 0;
+    double withTightWon = 0;
+    int gameDiff;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          gameDiff = theGame.getmPOneSetScore () - theGame.getmPTwoSetScore ();
+          if (gameDiff <= 2 && gameDiff >= -2) {
+            withTightTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              withTightWon += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (withTightTotal != 0) {
+      withTightPercent = withTightWon / withTightTotal;
+    } else {
+      withTightPercent = withTightWon / (withTightTotal + 1);
+    }
+
+    return withTightPercent;
+  }
+
+  /**
+   * calculate a player's with lead won percentage
+   *
+   * @param thePlayer - the player to calculate for
+   * @return the with lead percent for the player
+   */
+  public double calculateWithLeadWon (Player thePlayer) {
+    double withLeadPercent;
+    double withLeadTotal = 0;
+    double withLeadWon = 0;
+    int gameDiff;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          gameDiff = theGame.getmPOneSetScore () - theGame.getmPTwoSetScore ();
+          if (gameDiff > 2 && thePlayer.equals (this.mParticipants.get (0))) {
+            withLeadTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              withLeadWon += 1;
+            }
+          }
+          if (gameDiff < -2 && thePlayer.equals (this.mParticipants.get (1))) {
+            withLeadTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              withLeadWon += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (withLeadTotal != 0) {
+      withLeadPercent = withLeadWon / withLeadTotal;
+    } else {
+      withLeadPercent = withLeadWon / (withLeadTotal + 1);
+    }
+
+    return withLeadPercent;
+  }
+
+  /**
+   * calculate a player's with behind won percentage
+   *
+   * @param thePlayer - the player to calculate for
+   * @return the with behind percent for the player
+   */
+  public double calculateWithBehindWon (Player thePlayer) {
+    double withBehindPercent;
+    double withBehindTotal = 0;
+    double withBehindWon = 0;
+    int gameDiff;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          gameDiff = theGame.getmPOneSetScore () - theGame.getmPTwoSetScore ();
+          if (gameDiff < -2 && thePlayer.equals (this.mParticipants.get (0))) {
+            withBehindTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              withBehindWon += 1;
+            }
+          }
+          if (gameDiff > 2 && thePlayer.equals (this.mParticipants.get (1))) {
+            withBehindTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              withBehindWon += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (withBehindTotal != 0) {
+      withBehindPercent = withBehindWon / withBehindTotal;
+    } else {
+      withBehindPercent = withBehindWon / (withBehindTotal + 1);
+    }
+
+    return withBehindPercent;
+  }
+
+  /**
+   * calculate a player's with breakpoint percentage
+   *
+   * @param thePlayer - the player to calculate for
+   * @return the breakpoint percentage for the player
+   */
+  public double calculateBreakpointPercent (Player thePlayer) {
+    double breakpointPercent;
+    double breakpointTotal = 0;
+    double breakpointWon = 0;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          if (thePoint.getmBreakPoint ()) {
+            breakpointTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              breakpointWon += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (breakpointTotal != 0) {
+      breakpointPercent = breakpointWon / breakpointTotal;
+    } else {
+      breakpointPercent = breakpointWon / (breakpointTotal + 1);
+    }
+
+    return breakpointPercent;
+  }
+
+  /**
+   * calculate a player's with deuce percentage
+   *
+   * @param thePlayer - the player to calculate for
+   * @return the deuce percentage for the player
+   */
+  public double calculateDeucePercent (Player thePlayer) {
+    double deucePercent;
+    double deuceTotal = 0;
+    double deuceWon = 0;
+
+    for (Set theSet : this.mSets) {
+      for (Game theGame : theSet.getmGames ()) {
+        for (Point thePoint : theGame.getmPoints ()) {
+          if (thePoint.getmDeuce ()) {
+            deuceTotal += 1;
+            if (thePoint.getmPointWinner ().equals (thePlayer)) {
+              deuceWon += 1;
+            }
+          }
+        }
+      }
+    }
+
+    if (deuceTotal != 0) {
+      deucePercent = deuceWon / deuceTotal;
+    } else {
+      deucePercent = deuceWon / (deuceTotal + 1);
+    }
+
+    return deucePercent;
+  }
 }

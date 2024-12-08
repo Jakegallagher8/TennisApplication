@@ -12,6 +12,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
 
 public class PlayerSearchFragment extends Fragment {
@@ -35,12 +38,15 @@ public class PlayerSearchFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        theDAO = new TennisDBDAO ();
-        theDAO.openDB ();
+        ExecutorService cExec = Executors.newSingleThreadExecutor ();
+        cExec.execute (() -> {
+            theDAO = new TennisDBDAO ();
+            theDAO.openDB ();
+        });
         searchedPlayer = new Player ();
 
-        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding.inflate(
-            getLayoutInflater());
+        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+            FragmentPlayerSearchBinding.inflate(getLayoutInflater());
         View view = mcBinding.getRoot();
 
         mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
@@ -51,10 +57,24 @@ public class PlayerSearchFragment extends Fragment {
         });
 
         mcBinding.btnSearchPlayer.setOnClickListener ((v) -> {
-            playerID = theDAO.getPlayerID (mcBinding.editPlayerSearch.getText ().toString ());
-            searchedPlayer.setmName (theDAO.getPlayerName (playerID));
-            searchedPlayer.setmTeam (theDAO.getPlayerTeam (playerID));
-            searchedPlayer.setmHandedness (theDAO.getPlayerHandedness (playerID));
+            cExec.execute (() -> {
+                playerID = theDAO.getPlayerID (mcBinding.editPlayerSearch.getText ()
+                    .toString ());
+                searchedPlayer.setmName (theDAO.getPlayerName (playerID));
+                searchedPlayer.setmTeam (theDAO.getPlayerTeam (playerID));
+                searchedPlayer.setmHandedness (theDAO.getPlayerHandedness
+                    (playerID));
+                searchedPlayer.setmYear (theDAO.getPlayerYear (playerID));
+
+                requireActivity ().runOnUiThread (() -> {
+                    mcBinding.tvNameInsert.setText (searchedPlayer.getmName ());
+                    mcBinding.tvTeamInsert.setText (searchedPlayer.getmTeam ());
+                    mcBinding.tvHandednessInsert.setText
+                        (searchedPlayer.getmHandedness ());
+                    mcBinding.tvYearInsert.setText
+                        (String.valueOf(searchedPlayer.getmYear ()));
+                });
+            });
         });
 
         return view;

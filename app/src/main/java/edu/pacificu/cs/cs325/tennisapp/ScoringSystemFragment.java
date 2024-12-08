@@ -410,10 +410,12 @@ public class ScoringSystemFragment extends Fragment
     if (pointWinner.equals (main.playerOne)) {
       currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
       currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
+      currentPoint.setmPointWinner (main.playerOne);
     }
     else {
       currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore ());
       currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore () + 1);
+      currentPoint.setmPointWinner (main.playerTwo);
     }
     currentPoint.setmBreakPoint (isBreakpoint (currentPoint));
     currentPoint.setmDeuce (isDeuce (currentPoint));

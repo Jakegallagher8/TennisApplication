@@ -209,6 +209,31 @@ public class TennisDBDAO
   }
 
   /**
+   * get a player year
+   *
+   * @param playerID - id of the player who's year is needed
+   * @return the Player's year
+   */
+  public int getPlayerYear (int playerID) {
+    int info = 0;
+    try {
+      String sql = "SELECT Year FROM Player WHERE PlayerID = ? LIMIT 1";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt(1, playerID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        info = resultSet.getInt("Year");
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return info;
+  }
+
+  /**
    * insert a Player to the database
    *
    * @param thePlayer - Player to insert

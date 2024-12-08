@@ -50,7 +50,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvPlayerSearchFragment"
-            app:layout_constraintVertical_bias="0.0" />
+            app:layout_constraintVertical_bias="0.0"
+            android:textColor="#FFFFFF" />
 
     <TextView
             android:id="@+id/tvNameText"
@@ -108,20 +109,6 @@
             app:layout_constraintTop_toBottomOf="@+id/tvHandedness"
             app:layout_constraintVertical_bias="0.056" />
 
-    <TextView
-            android:id="@+id/tvRank"
-            android:layout_width="88dp"
-            android:layout_height="56dp"
-            android:text="@string/RankText"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/ivPlayerSearchPicture"
-            app:layout_constraintHorizontal_bias="0.146"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvYear"
-            app:layout_constraintVertical_bias="0.071" />
-
     <ImageView
         android:id="@+id/ivPlayerSearchPicture"
         android:layout_width="605dp"
@@ -174,7 +161,7 @@
             app:layout_constraintVertical_bias="0.04" />
 
     <TextView
-            android:id="@+id/textView7"
+            android:id="@+id/tvYearInsert"
             android:layout_width="393dp"
             android:layout_height="54dp"
             android:textColor="#FFFFFF"
@@ -183,11 +170,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.219"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvYearInsert"
+            app:layout_constraintTop_toBottomOf="@+id/tvHandednessInsert"
             app:layout_constraintVertical_bias="0.057" />
 
     <TextView
-            android:id="@+id/tvYearInsert"
+            android:id="@+id/tvHandednessInsert"
             android:layout_width="393dp"
             android:layout_height="54dp"
             android:textColor="#FFFFFF"
@@ -198,19 +185,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvTeamInsert"
             app:layout_constraintVertical_bias="0.045" />
-
-    <TextView
-            android:id="@+id/tvRankInsert"
-            android:layout_width="393dp"
-            android:layout_height="54dp"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.218"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/textView7"
-            app:layout_constraintVertical_bias="0.073" />
 
     <Button
             android:id="@+id/btnTakePlayerProfilePicture"
