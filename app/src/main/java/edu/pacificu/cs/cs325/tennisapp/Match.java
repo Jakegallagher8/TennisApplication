@@ -234,7 +234,8 @@ public class Match extends ViewModel
   /**
    * add a point to the match with all relevant logic
    *
-   * @return if the match is completed or not
+   * @param thePoint - the point to add
+   * @return if a game completed
    */
   public Boolean addPoint (Point thePoint) {
     Boolean gameFinished = false;
@@ -243,10 +244,8 @@ public class Match extends ViewModel
     Set currentSet = mSets.get (mSets.size () - 1);
     ArrayList<Game> currentSetGames = currentSet.getmGames ();
     Game currentGame = currentSetGames.get (currentSetGames.size () - 1);
-    ArrayList<Point> currentGamePoints = currentGame.getmPoints ();
-    Point currentPoint = currentGamePoints.get (currentGamePoints.size () - 1);
-    int p1GameScore = currentPoint.getmPOneGameScore ();
-    int p2GameScore = currentPoint.getmPTwoGameScore ();
+    int p1GameScore = thePoint.getmPOneGameScore ();
+    int p2GameScore = thePoint.getmPTwoGameScore ();
     int gameScoreDiff = p1GameScore - p2GameScore;
     int p1SetScore = currentGame.getmPOneSetScore ();
     int p2SetScore = currentGame.getmPTwoSetScore ();
@@ -359,7 +358,7 @@ public class Match extends ViewModel
 
       }
     }
-    return mbMatchComplete;
+    return gameFinished;
   }
 
   /**

@@ -24,6 +24,7 @@ public class Set
    */
   public Set (int mSetNumInMatch, int mPOneMatchScore, int mPTwoMatchScore)
   {
+    mGames = new ArrayList<> ();
     this.mSetNumInMatch = mSetNumInMatch;
     this.mPOneMatchScore = mPOneMatchScore;
     this.mPTwoMatchScore = mPTwoMatchScore;

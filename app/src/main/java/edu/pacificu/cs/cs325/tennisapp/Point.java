@@ -9,8 +9,8 @@ import java.sql.Timestamp;
  */
 public class Point
 {
-  private int mPOneGameScore;
-  private int mPTwoGameScore;
+  private Integer mPOneGameScore;
+  private Integer mPTwoGameScore;
   private int mPointNumber;
   private int mPointIndex;
   private Date mUts;
@@ -30,15 +30,13 @@ public class Point
   /**
    * constructor for the Point class
    *
-   * @param POneGameScore - player one score
-   * @param PTwoGameScore - player Two score
    * @param PointNumber - point number in game
    * @param PointIndex - point number in match
    */
-  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex) {
+  public Point (int PointNumber, int PointIndex) {
     this.mUts = new Date(System.currentTimeMillis());
-    this.mPOneGameScore = POneGameScore;
-    this.mPTwoGameScore = PTwoGameScore;
+    this.mPOneGameScore = null;
+    this.mPTwoGameScore = null;
     this.mPointNumber = PointNumber;
     this.mPointIndex = PointIndex;
     mBreakPoint = false;
@@ -339,6 +337,16 @@ public class Point
   public String getmServeError ()
   {
     return mServeError;
+  }
+
+  /**
+   * setter for mServeError
+   *
+   * @param mServeError - did they win the point on first serve
+   */
+  public void setmServeError (String mServeError)
+  {
+    this.mServeError = mServeError;
   }
 
   /**
