@@ -90,7 +90,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-
+        MainActivity main = (MainActivity)getActivity ();
         mcBinding = FragmentTakePlayerPictureBinding.inflate(
                 getLayoutInflater());
         View view = mcBinding.getRoot();
@@ -170,8 +170,8 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                                                 Bitmap rotateBitmap = Bitmap.createBitmap(resizedBitmap, 0, 0, resizedBitmap.getWidth(), resizedBitmap.getHeight(), matrix, true);
 
 
-                                                                Bitmap bmOverlay = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig());
-                                                                Canvas canvas = new Canvas(bmOverlay);
+                                                                main.bmOverlay = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig());
+                                                                Canvas canvas = new Canvas(main.bmOverlay);
                                                                 canvas.drawBitmap(bitmap, new Matrix(), null);
                                                                 canvas.drawBitmap(rotateBitmap, 0, -25
                                                                         , null);
@@ -182,7 +182,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
 
 
                                                                 getActivity().runOnUiThread(() -> {
-                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bmOverlay);
+                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(main.bmOverlay);
                                                                     //mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
                                                                     mcBinding.ivPlayerProfilePicture.setRotation(90);
                                                                 });

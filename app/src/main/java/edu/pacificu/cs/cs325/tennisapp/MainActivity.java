@@ -2,6 +2,7 @@ package edu.pacificu.cs.cs325.tennisapp;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -36,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     public MatchFormat theFormat;
     public Player playerOne;
     public Player playerTwo;
+    public Bitmap bmOverlay;
     private ActivityResultLauncher<Intent> mActivityLauncher;
 
     @Override
@@ -52,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
         theFormat = new MatchFormat ();
         playerOne = new Player ();
         playerTwo = new Player ();
+        bmOverlay = null;
 
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {

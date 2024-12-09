@@ -38,6 +38,7 @@ public class PlayerSearchFragment extends Fragment {
     @OptIn(markerClass = ExperimentalGetImage.class) @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        MainActivity main = (MainActivity)getActivity ();
         // Inflate the layout for this fragment
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {
@@ -45,6 +46,11 @@ public class PlayerSearchFragment extends Fragment {
             theDAO.openDB ();
         });
         searchedPlayer = new Player ();
+        if (main.bmOverlay != null) {
+            mcBinding.ivPlayerSearchPicture.setImageBitmap(main.bmOverlay);
+            //mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
+            mcBinding.ivPlayerSearchPicture.setRotation(90);
+        }
 
         mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
             FragmentPlayerSearchBinding.inflate(getLayoutInflater());
