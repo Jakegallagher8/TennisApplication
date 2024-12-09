@@ -1,5 +1,7 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import static java.lang.Double.NaN;
+
 import android.util.Log;
 
 import java.sql.Connection;
@@ -673,12 +675,11 @@ public class TennisDBDAO
     failedServe = matchStats.get (0);
     totalServe = matchStats.get(1);
 
-    //handle division by 0
-    try {
+    if (totalServe != 0) {
       servePercent = 1 - (failedServe / totalServe);
     }
-    catch (ArithmeticException e) {
-      servePercent = 0;
+    else  {
+      servePercent = 1 - (failedServe / (totalServe + 1));
     }
 
     return servePercent;
@@ -725,12 +726,11 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    //handle division by 0
-    try {
-      leadPercent = 1 - (leadWon / leadTotal);
+    if (leadTotal != 0) {
+      leadPercent = (leadWon / leadTotal);
     }
-    catch (ArithmeticException e) {
-      leadPercent = 0;
+    else  {
+      leadPercent = (leadWon / (leadTotal + 1));
     }
 
     return leadPercent;
@@ -776,12 +776,11 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    //handle division by 0
-    try {
-      tightPercent = 1 - (tightWon / tightTotal);
+    if (tightTotal != 0) {
+      tightPercent = (tightWon / tightTotal);
     }
-    catch (ArithmeticException e) {
-      tightPercent = 0;
+    else  {
+      tightPercent = (tightWon / (tightTotal + 1));
     }
 
     return tightPercent;
@@ -828,12 +827,11 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    //handle division by 0
-    try {
-      behindPercent = 1 - (behindWon / behindTotal);
+    if (behindTotal != 0) {
+      behindPercent = (behindWon / behindTotal);
     }
-    catch (ArithmeticException e) {
-      behindPercent = 0;
+    else  {
+      behindPercent = (behindWon / (behindTotal + 1));
     }
 
     return behindPercent;
@@ -879,12 +877,11 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    //handle division by 0
-    try {
-      breakpointPercent = 1 - (breakpointWon / breakpointTotal);
+    if (breakpointTotal != 0) {
+      breakpointPercent = (breakpointWon / breakpointTotal);
     }
-    catch (ArithmeticException e) {
-      breakpointPercent = 0;
+    else  {
+      breakpointPercent = (breakpointWon / (breakpointTotal + 1));
     }
 
     return breakpointPercent;
@@ -907,7 +904,7 @@ public class TennisDBDAO
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        deuceWon = resultSet.getInt ("t");
+        deuceTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -922,7 +919,7 @@ public class TennisDBDAO
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        deuceTotal = resultSet.getInt ("t");
+        deuceWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -931,11 +928,11 @@ public class TennisDBDAO
     }
 
     //handle division by 0
-    try {
-      deucePercent = 1 - (deuceWon / deuceTotal);
+    if (deuceTotal != 0) {
+      deucePercent = (deuceWon / deuceTotal);
     }
-    catch (ArithmeticException e) {
-      deucePercent = 0;
+    else  {
+      deucePercent = (deuceWon / (deuceTotal + 1));
     }
 
     return deucePercent;
