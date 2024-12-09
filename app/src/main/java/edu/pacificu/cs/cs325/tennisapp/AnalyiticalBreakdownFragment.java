@@ -20,18 +20,12 @@ public class AnalyiticalBreakdownFragment extends Fragment {
 
     private FragmentAnalyiticalBreakdownBinding mcBinding;
     private MainActivity main;
-    private TennisDBDAO theDAO;
-    private int playerOneID;
-    private int playerTwoID;
-    private ExecutorService cExec;
-
     private String mP1First;
     private String mP1Lead;
     private String mP1Tight;
     private String mP1Behind;
     private String mP1Break;
     private String mP1Deuce;
-
     private String mP2First;
     private String mP2Lead;
     private String mP2Tight;
@@ -53,11 +47,11 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        cExec = Executors.newFixedThreadPool (2);
-        cExec.execute (() -> {
-            theDAO = new TennisDBDAO ();
-            theDAO.openDB ();
-        });
+//        cExec = Executors.newFixedThreadPool (2);
+//        cExec.execute (() -> {
+//            theDAO = new TennisDBDAO ();
+//            theDAO.openDB ();
+//        });
 
         mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
             FragmentAnalyiticalBreakdownBinding.inflate(getLayoutInflater());
@@ -69,53 +63,79 @@ public class AnalyiticalBreakdownFragment extends Fragment {
         {
             mcBinding.tvP1Name.setText (main.playerOne.getmName ());
             mcBinding.tvP2Name.setText (main.playerTwo.getmName ());
+//            playerOneID = theDAO.getPlayerID (main.playerOne.getmName ());
+//            playerTwoID = theDAO.getPlayerID (main.playerTwo.getmName ());
 
-            cExec.execute (() -> {
-                playerOneID = theDAO.getPlayerID (main.playerOne.getmName ());
-                playerTwoID = theDAO.getPlayerID (main.playerTwo.getmName ());
+            mP1First = String.valueOf (main.theMatch.calculatePlayerServePercent
+                (main.playerOne));
+            mP1Lead = String.valueOf (main.theMatch.calculateWithLeadWon
+                (main.playerOne));
+            mP1Tight = String.valueOf (main.theMatch.calculateWithTightWon
+                (main.playerOne));
+            mP1Behind = String.valueOf (main.theMatch.calculateWithBehindWon
+                (main.playerOne));
+            mP1Break = String.valueOf (main.theMatch.calculateBreakpointPercent
+                (main.playerOne));
+            mP1Deuce = String.valueOf (main.theMatch.calculateDeucePercent
+                (main.playerOne));
 
-                mP1First = String.valueOf (theDAO.getServePercentMatch
-                    (main.theMatch.getmMUID (), playerOneID));
-                mP1Lead = String.valueOf (theDAO.getLeadPercentMatch
-                    (main.theMatch.getmMUID (), playerOneID));
-                //mP1Tight = String.valueOf (theDAO.getTightPercentMatch
-                    //(main.theMatch.getmMUID (), playerOneID));
-                mP1Behind = String.valueOf (theDAO.getBehindPercentMatch
-                    (main.theMatch.getmMUID (), playerOneID));
-                mP1Break = String.valueOf (theDAO.getBreakpointPercentMatch
-                    (main.theMatch.getmMUID (), playerOneID));
-                mP1Deuce = String.valueOf (theDAO.getDeucePercentMatch
-                    (main.theMatch.getmMUID (), playerOneID));
+            mP2First = String.valueOf (main.theMatch.calculatePlayerServePercent
+                (main.playerTwo));
+            mP2Lead = String.valueOf (main.theMatch.calculateWithLeadWon
+                (main.playerTwo));
+            mP2Tight = String.valueOf (main.theMatch.calculateWithTightWon
+                (main.playerTwo));
+            mP2Behind = String.valueOf (main.theMatch.calculateWithBehindWon
+                (main.playerTwo));
+            mP2Break = String.valueOf (main.theMatch.calculateBreakpointPercent
+                (main.playerTwo));
+            mP2Deuce = String.valueOf (main.theMatch.calculateDeucePercent
+                (main.playerTwo));
 
-                mP2First = String.valueOf (theDAO.getServePercentMatch
-                    (main.theMatch.getmMUID (), playerTwoID));
-                mP2Lead = String.valueOf (theDAO.getLeadPercentMatch
-                    (main.theMatch.getmMUID (), playerTwoID));
-                //mP2Tight = String.valueOf (theDAO.getTightPercentMatch
-                    //(main.theMatch.getmMUID (), playerTwoID));
-                mP2Behind = String.valueOf (theDAO.getBehindPercentMatch
-                    (main.theMatch.getmMUID (), playerTwoID));
-                mP2Break = String.valueOf (theDAO.getBreakpointPercentMatch
-                    (main.theMatch.getmMUID (), playerTwoID));
-                mP2Deuce = String.valueOf (theDAO.getDeucePercentMatch
-                    (main.theMatch.getmMUID (), playerTwoID));
+            mcBinding.tvP1FirstServePercent.setText (mP1First);
+            mcBinding.tvP1WithLeadWonPercentage.setText (mP1Lead);
+            mcBinding.tvP1WithTightWonPercentage.setText (mP1Tight);
+            mcBinding.tvP1WithBehindWonPercentage.setText (mP1Behind);
+            mcBinding.tvP1BreakpointPercentage.setText (mP1Break);
+            mcBinding.tvP1DeucepointPercentage.setText (mP1Deuce);
 
-                requireActivity ().runOnUiThread (() -> {
-                    mcBinding.tvP1FirstServePercent.setText (mP1First);
-                    mcBinding.tvP1WithLeadWonPercentage.setText (mP1Lead);
-                    //mcBinding.tvP1WithTightWonPercentage.setText (mP1Tight);
-                    mcBinding.tvP1WithBehindWonPercentage.setText (mP1Behind);
-                    mcBinding.tvP1BreakpointPercentage.setText (mP1Break);
-                    mcBinding.tvP1DeucepointPercentage.setText (mP1Deuce);
+            mcBinding.tvP2FirstServePercent.setText (mP2First);
+            mcBinding.tvP2WithLeadWonPercentage.setText (mP2Lead);
+            mcBinding.tvP2WithTightWonPercentage.setText (mP2Tight);
+            mcBinding.tvP2WithBehindWonPercentage.setText (mP2Behind);
+            mcBinding.tvP2BreakpointPercentage.setText (mP2Break);
+            mcBinding.tvP2DeucepointPercentage.setText (mP2Deuce);
 
-                    mcBinding.tvP2FirstServePercent.setText (mP2First);
-                    mcBinding.tvP2WithLeadWonPercentage.setText (mP2Lead);
-                    //mcBinding.tvP2WithTightWonPercentage.setText (mP2Tight);
-                    mcBinding.tvP2WithBehindWonPercentage.setText (mP2Behind);
-                    mcBinding.tvP2BreakpointPercentage.setText (mP2Break);
-                    mcBinding.tvP2DeucepointPercentage.setText (mP2Deuce);
-                });
-            });
+//            cExec.execute (() -> {
+//                playerOneID = theDAO.getPlayerID (main.playerOne.getmName ());
+//                playerTwoID = theDAO.getPlayerID (main.playerTwo.getmName ());
+//
+//                mP1First = String.valueOf (theDAO.getServePercentMatch
+//                    (main.theMatch.getmMUID (), playerOneID));
+//                mP1Lead = String.valueOf (theDAO.getLeadPercentMatch
+//                    (main.theMatch.getmMUID (), playerOneID));
+//                //mP1Tight = String.valueOf (theDAO.getTightPercentMatch
+//                    //(main.theMatch.getmMUID (), playerOneID));
+//                mP1Behind = String.valueOf (theDAO.getBehindPercentMatch
+//                    (main.theMatch.getmMUID (), playerOneID));
+//                mP1Break = String.valueOf (theDAO.getBreakpointPercentMatch
+//                    (main.theMatch.getmMUID (), playerOneID));
+//                mP1Deuce = String.valueOf (theDAO.getDeucePercentMatch
+//                    (main.theMatch.getmMUID (), playerOneID));
+//
+//                mP2First = String.valueOf (theDAO.getServePercentMatch
+//                    (main.theMatch.getmMUID (), playerTwoID));
+//                mP2Lead = String.valueOf (theDAO.getLeadPercentMatch
+//                    (main.theMatch.getmMUID (), playerTwoID));
+//                //mP2Tight = String.valueOf (theDAO.getTightPercentMatch
+//                    //(main.theMatch.getmMUID (), playerTwoID));
+//                mP2Behind = String.valueOf (theDAO.getBehindPercentMatch
+//                    (main.theMatch.getmMUID (), playerTwoID));
+//                mP2Break = String.valueOf (theDAO.getBreakpointPercentMatch
+//                    (main.theMatch.getmMUID (), playerTwoID));
+//                mP2Deuce = String.valueOf (theDAO.getDeucePercentMatch
+//                    (main.theMatch.getmMUID (), playerTwoID));
+//            });
         }
 
         return view;
@@ -125,9 +145,6 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        mcBinding.btnMatch.setOnClickListener ((v) -> {
-
-        });
     }
 
     @Override

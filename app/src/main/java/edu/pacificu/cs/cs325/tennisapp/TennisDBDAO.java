@@ -258,7 +258,7 @@ public class TennisDBDAO
     ID = getPlayerID (thePlayer.getmName ());
 
     try {
-      String sql = "CALL UpdatePlayerMisc (?,?,?,?,?,?,?,?)";
+      String sql = "CALL UpdatePlayerMisc2 (?,?,?,?,?,?,?,?,?)";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt(1, ID);
       statement.setString(2, thePlayer.getmRank ());
@@ -271,6 +271,7 @@ public class TennisDBDAO
       //we dont do tourney stuff here
       statement.setInt (7, 0);
       statement.setInt (8, 0);
+      statement.setInt (9,thePlayer.getmYear ());
       statement.executeQuery();
 
     }

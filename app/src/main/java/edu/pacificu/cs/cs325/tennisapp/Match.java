@@ -402,13 +402,15 @@ public class Match extends ViewModel
     double firstServePercent;
     double totalServes = 0;
     double failedServes = 0;
+    String fault = "1";
 
     for (Set theSet : this.mSets) {
       for (Game theGame : theSet.getmGames ()) {
         for (Point thePoint : theGame.getmPoints ()) {
           if (theGame.getmServer ().equals (thePlayer)) {
             totalServes += 1;
-            if (thePoint.getmFirstServe ().equals ("1")) {
+            if (thePoint.getmFirstServe () != null &&
+                thePoint.getmFirstServe ().equals (fault)) {
               failedServes += 1;
             }
           }
