@@ -127,6 +127,12 @@ public class ScoringSystemFragment extends Fragment
             toast.show();
           });
         });
+      } else {
+        CharSequence text = "Must complete match before saving to database";
+        int duration = Toast.LENGTH_SHORT;
+
+        Toast toast = Toast.makeText(main, text, duration);
+        toast.show();
       }
     });
 
