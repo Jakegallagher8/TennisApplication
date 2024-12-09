@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
@@ -21,11 +22,11 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerStatisticsBindi
 public class PlayerStatisticsFragment extends Fragment
 {
   private FragmentPlayerStatisticsBinding mcBinding;
-  private RecyclerView mcRVStats;
   private RecyclerView mcRVStatsFiltered;
   private StatsRecyclerViewAdapter mcAdapter;
   private ArrayList<String> mcStatTypeList;
   private TennisDBDAO theDAO;
+  private MainActivity main;
 
   public PlayerStatisticsFragment ()
   {
@@ -51,22 +52,12 @@ public class PlayerStatisticsFragment extends Fragment
       theDAO.openDB ();
     });
 
-    mcRVStats = mcBinding.rvLatestMatch;
-    mcRVStats.setHasFixedSize(true);
-    mcRVStats.setLayoutManager(new LinearLayoutManager (this.requireActivity ()));
-
     mcRVStatsFiltered = mcBinding.rvFilteredMatch;
     mcRVStatsFiltered.setHasFixedSize(true);
     mcRVStatsFiltered.setLayoutManager(new LinearLayoutManager (this.requireActivity ()));
 
     mcStatTypeList = new ArrayList<> ();
     buildStatTypeList (mcStatTypeList);
-
-//    mcRVStats.setHasFixedSize(true);
-//    mcRVStats.setLayoutManager(new LinearLayoutManager (this.requireActivity ()));
-//
-//    mcStatTypeList = new ArrayList<> ();
-//    buildStatTypeList (mcStatTypeList);
 
     return view;
   }
@@ -75,7 +66,6 @@ public class PlayerStatisticsFragment extends Fragment
   {
     super.onResume ();
     mcAdapter = new StatsRecyclerViewAdapter (mcStatTypeList);
-    mcRVStats.setAdapter(mcAdapter);
     mcRVStatsFiltered.setAdapter (mcAdapter);
   }
 
@@ -90,24 +80,34 @@ public class PlayerStatisticsFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated (view, savedInstanceState);
-    MainActivity main = (MainActivity)getActivity ();
+    main = (MainActivity)getActivity ();
+
+    mcBinding.tvPlayerName.setText (main.currentPlayer.getmName ());
 
     mcBinding.btnLastFive.setOnClickListener ((v) -> {
-//      ArrayList<Integer> theMatches = theDAO.getPlayerMatches
-//          (main.currentPlayer.getmName (), 5);
-//      int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
-//      for (int i : theMatches) {
-//        //display to recycler view
-//      }
+      ExecutorService cExec = Executors.newFixedThreadPool (2);
+      cExec.execute (() -> {
+        ArrayList<Integer> theMatches = theDAO.getPlayerMatches
+            (main.currentPlayer.getmName (), 5);
+        mcStatTypeList = displayToRecyle (theMatches);
+        requireActivity ().runOnUiThread (() -> {
+          mcAdapter = new StatsRecyclerViewAdapter (mcStatTypeList);
+          mcRVStatsFiltered.setAdapter (mcAdapter);
+        });
+      });
     });
 
     mcBinding.btnLast10.setOnClickListener ((v) -> {
-//      ArrayList<Integer> theMatches = theDAO.getPlayerMatches
-//          (main.currentPlayer.getmName (), 10);
-//      int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
-//      for (int i : theMatches) {
-//        //display to recycler view
-//      }
+      ExecutorService cExec = Executors.newFixedThreadPool (2);
+      cExec.execute (() -> {
+        ArrayList<Integer> theMatches = theDAO.getPlayerMatches
+                  (main.currentPlayer.getmName (), 10);
+        mcStatTypeList = displayToRecyle (theMatches);
+        requireActivity ().runOnUiThread (() -> {
+          mcAdapter = new StatsRecyclerViewAdapter (mcStatTypeList);
+          mcRVStatsFiltered.setAdapter (mcAdapter);
+        });
+      });
     });
 
   }
@@ -121,5 +121,47 @@ public class PlayerStatisticsFragment extends Fragment
     cList.add ("Points Won Receiving");
     cList.add ("Breakpoints Saved");
     cList.add ("Breakpoints Converted");
+  }
+
+  /**
+   * display a set of match data to the recycler view
+   *
+   * @param matchIds - ids of matched to display
+   */
+  private ArrayList<String> displayToRecyle (ArrayList<Integer> matchIds) {
+    ArrayList<String> cList = new ArrayList<> ();
+    double firstServe;
+    double withLead;
+    double withTight;
+    double withBehind;
+    double breakpoint;
+    double deuce;
+    int count = 0;
+
+    int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
+
+    for (int i : matchIds) {
+      StringBuilder theString = new StringBuilder ();
+      //display to recycler view
+      firstServe = theDAO.getServePercentMatch (i, playerID);
+      withLead = theDAO.getLeadPercentMatch (i, playerID);
+      withTight = theDAO.getTightPercentMatch (i, playerID);
+      withBehind = theDAO.getBehindPercentMatch (i, playerID);
+      breakpoint = theDAO.getBreakpointPercentMatch (i, playerID);
+      deuce = theDAO.getDeucePercentMatch (i, playerID);
+
+      //logic for putting the values into the recycler view
+      theString.append ("First Serve %: " + firstServe);
+      theString.append ("\nWith Lead %: " + withLead);
+      theString.append ("\nWith Tight %: " + withTight);
+      theString.append ("\nWith Behind %: " + withBehind);
+      theString.append ("\nBreakpoint Win %: " + breakpoint);
+      theString.append ("\nDeuce Win %: " + deuce);
+      String theBuilt = theString.toString ();
+
+      cList.add (theBuilt);
+    }
+
+    return cList;
   }
 }

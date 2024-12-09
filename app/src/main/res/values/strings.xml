@@ -93,4 +93,7 @@
     <string name="Temperature">Temperature is:</string>
     <string name="SendToMain">Send Temp!</string>
     <string name="SendTemp">Send Temperature!</string>
+    <string name="filteredMatches">"Filtered Matches For: "</string>
+    <string name="first5">First 5 Matches</string>
+    <string name="first10">First 10 Matches</string>
 </resources>

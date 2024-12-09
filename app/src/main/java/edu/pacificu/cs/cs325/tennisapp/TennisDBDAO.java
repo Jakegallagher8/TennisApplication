@@ -641,13 +641,13 @@ public class TennisDBDAO
     double failedServe;
     double totalServe;
     try {
-      String sql = "CALL pointsServeFailMatch (?, ?)";
+      String sql = "Select pointsServeFailMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        matchStats.add (resultSet.getInt (1));
+        matchStats.add (resultSet.getInt ("t"));
       }
     }
     catch (SQLException e)
@@ -656,13 +656,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL pointsServedMatch (?, ?)";
+      String sql = "Select pointsServedMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        matchStats.add (resultSet.getInt (1));
+        matchStats.add (resultSet.getInt ("t"));
       }
     }
     catch (SQLException e)
@@ -696,13 +696,13 @@ public class TennisDBDAO
     double leadWon = 0;
     double leadTotal = 0;
     try {
-      String sql = "CALL withLeadWonMatch (?, ?)";
+      String sql = "Select withLeadWonMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        leadWon = resultSet.getInt (1);
+        leadWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -711,13 +711,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL withLeadTotalMatch (?, ?)";
+      String sql = "Select withLeadTotalMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        leadTotal = resultSet.getInt (1);
+        leadTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -747,13 +747,13 @@ public class TennisDBDAO
     double tightWon = 0;
     double tightTotal = 0;
     try {
-      String sql = "CALL withTightWonMatch (?, ?)";
+      String sql = "Select withTightWonMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        tightWon = resultSet.getInt (1);
+        tightWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -762,13 +762,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL withTightTotalMatch (?, ?)";
+      String sql = "Select withTightTotalMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        tightTotal = resultSet.getInt (1);
+        tightTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -799,13 +799,13 @@ public class TennisDBDAO
     double behindWon = 0;
     double behindTotal = 0;
     try {
-      String sql = "CALL withBehindWonMatch (?, ?)";
+      String sql = "Select withBehindWonMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        behindWon = resultSet.getInt (1);
+        behindWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -814,13 +814,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL withBehindTotalMatch (?, ?)";
+      String sql = "Select withBehindTotalMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        behindTotal = resultSet.getInt (1);
+        behindTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -850,13 +850,13 @@ public class TennisDBDAO
     double breakpointWon = 0;
     double breakpointTotal = 0;
     try {
-      String sql = "CALL breakPointsServedWonMatch (?, ?)";
+      String sql = "select breakPointsServedWonMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        breakpointWon = resultSet.getInt (1);
+        breakpointWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -865,13 +865,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL breakPointsServedMatch (?, ?)";
+      String sql = "Select breakPointsServedMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        breakpointTotal = resultSet.getInt (1);
+        breakpointTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -901,13 +901,13 @@ public class TennisDBDAO
     double deuceWon = 0;
     double deuceTotal = 0;
     try {
-      String sql = "CALL deucePointsMatch (?, ?)";
+      String sql = "Select deucePointsMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        deuceWon = resultSet.getInt (1);
+        deuceWon = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
@@ -916,13 +916,13 @@ public class TennisDBDAO
     }
 
     try {
-      String sql = "CALL deucePointsWonMatch (?, ?)";
+      String sql = "select deucePointsWonMatch (?, ?) as t";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
-        deuceTotal = resultSet.getInt (1);
+        deuceTotal = resultSet.getInt ("t");
       }
     }
     catch (SQLException e)
