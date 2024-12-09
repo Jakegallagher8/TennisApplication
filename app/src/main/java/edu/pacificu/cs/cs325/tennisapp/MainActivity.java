@@ -101,7 +101,7 @@ public class MainActivity extends AppCompatActivity {
                     replaceFragment(new AnalyiticalBreakdownFragment());
                 }
 
-                else if (item.getTitle().equals("Player Search")){
+                else if (item.getTitle().equals("Search Player")){
                     replaceFragment(new PlayerSearchFragment());
                 }
 
