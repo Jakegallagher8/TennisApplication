@@ -31,7 +31,8 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.Fragment;
-
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -209,6 +210,13 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
+        });
+
+        mcBinding.btnSavePictureProfile.setOnClickListener ((v) -> {
+            FragmentManager fragmentManger = main.getSupportFragmentManager();
+            FragmentTransaction fragmentTransaction = fragmentManger.beginTransaction();
+            fragmentTransaction.replace(R.id.fragment_container_view, new PlayerSearchFragment());
+            fragmentTransaction.commit();
         });
 
         return view;

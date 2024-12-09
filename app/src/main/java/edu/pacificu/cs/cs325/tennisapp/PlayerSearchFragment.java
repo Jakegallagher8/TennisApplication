@@ -46,15 +46,16 @@ public class PlayerSearchFragment extends Fragment {
             theDAO.openDB ();
         });
         searchedPlayer = new Player ();
+
+        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+            FragmentPlayerSearchBinding.inflate(getLayoutInflater());
+        View view = mcBinding.getRoot();
+
         if (main.bmOverlay != null) {
             mcBinding.ivPlayerSearchPicture.setImageBitmap(main.bmOverlay);
             //mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
             mcBinding.ivPlayerSearchPicture.setRotation(90);
         }
-
-        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
-            FragmentPlayerSearchBinding.inflate(getLayoutInflater());
-        View view = mcBinding.getRoot();
 
         mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
             getActivity ().getSupportFragmentManager ().beginTransaction ()
@@ -71,6 +72,16 @@ public class PlayerSearchFragment extends Fragment {
                 searchedPlayer.setmTeam (theDAO.getPlayerTeam (playerID));
                 searchedPlayer.setmHandedness (theDAO.getPlayerHandedness
                     (playerID));
+
+
+
+
+
+
+
+
+
+
                 searchedPlayer.setmYear (theDAO.getPlayerYear (playerID));
 
                 requireActivity ().runOnUiThread (() -> {

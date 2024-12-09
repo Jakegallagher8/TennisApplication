@@ -101,6 +101,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 else if (item.getTitle().equals("Analytical Breakdown")){
+
                     replaceFragment(new AnalyiticalBreakdownFragment());
                 }
 
