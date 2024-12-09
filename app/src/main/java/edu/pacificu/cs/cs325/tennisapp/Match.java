@@ -271,7 +271,7 @@ public class Match extends ViewModel
     int gameScoreDiff = p1GameScore - p2GameScore;
     int p1SetScore = currentGame.getmPOneSetScore ();
     int p2SetScore = currentGame.getmPTwoSetScore ();
-    int setScoreDiff = p1SetScore - p2SetScore;
+    int setScoreDiff = 0;
     int p1MatchScore = currentSet.getmPOneMatchScore ();
     int p2MatchScore = currentSet.getmPTwoMatchScore ();
     int setsNeededForWin = (this.mMatchFormat.getmNumSets () + 1) / 2;
@@ -313,6 +313,7 @@ public class Match extends ViewModel
           currentGame.setmGameWinner (this.mParticipants.get (1));
         }
         currentGame.gameConclusion (p1SetScore, p2SetScore);
+        setScoreDiff = p1SetScore - p2SetScore;
 
         //check if set is complete
         if (p1SetScore == gamesInSet || p2SetScore == gamesInSet) {

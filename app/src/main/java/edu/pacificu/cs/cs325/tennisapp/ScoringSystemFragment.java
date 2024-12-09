@@ -11,8 +11,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding;
@@ -29,6 +31,7 @@ public class ScoringSystemFragment extends Fragment
   private Set currentSet;
   private Game currentGame;
   private MainActivity main;
+  private TennisDBDAO theDAO;
 
   public ScoringSystemFragment ()
   {
@@ -42,10 +45,11 @@ public class ScoringSystemFragment extends Fragment
   }
 
   @Override
-  public View onCreateView (LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+  public View onCreateView (LayoutInflater inflater, ViewGroup container,
+      Bundle savedInstanceState)
   {
-    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding.inflate(
-        getLayoutInflater());
+    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding
+        .FragmentScoringSystemBinding.inflate(getLayoutInflater());
     View view = mcBinding.getRoot();
     return view;
 
@@ -105,11 +109,30 @@ public class ScoringSystemFragment extends Fragment
     main.theMatch.getUiState ().observe (getActivity (), mcObserver);
 
     mcBinding.btnSave.setOnClickListener ((v) -> {
-      // insert to db
+      if (currentPoint != null)
+      {
+        ExecutorService cExec = Executors.newSingleThreadExecutor ();
+        cExec.execute (() -> {
+          theDAO = new TennisDBDAO ();
+          theDAO.openDB ();
+          theDAO.insertMatch (main.theMatch);
+          main.theMatch.setMbSavedToDB (true);
+
+          requireActivity ().runOnUiThread (() -> {
+            CharSequence text = "Match Saved, buttons will no longer update "
+                + "match";
+            int duration = Toast.LENGTH_SHORT;
+
+            Toast toast = Toast.makeText(main, text, duration);
+            toast.show();
+          });
+        });
+      }
     });
 
     mcBinding.btnAce.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Ace");
         if (currentServer.equals (main.playerOne))
@@ -126,7 +149,9 @@ public class ScoringSystemFragment extends Fragment
     mcBinding.btnFault.setOnClickListener ((v) -> {
       String faultTrue = "Fault: true";
       String faultFalse = "Fault: false";
-      if (currentPoint != null) {
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
+      {
         if (currentPoint.getmFirstServe () == null) {
           currentPoint.setmFirstServe ("1");
           currentPoint.setmServeError ("1");
@@ -145,7 +170,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP1Win.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Winner");
         pointUpdate (main.playerOne);
@@ -153,7 +179,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP1ForcedE.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Forced Error");
         pointUpdate (main.playerOne);
@@ -161,7 +188,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP1UnforcedE.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Unforced Error");
         pointUpdate (main.playerOne);
@@ -169,7 +197,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP1ManScore.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("m");
         pointUpdate (main.playerOne);
@@ -177,7 +206,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP1Penalty.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         //player 2 point
         currentPoint.setmResult ("Penalty");
@@ -186,7 +216,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP2Win.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Winner");
         pointUpdate (main.playerTwo);
@@ -194,7 +225,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP2ForcedE.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Forced Error");
         pointUpdate (main.playerTwo);
@@ -202,7 +234,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP2UnforcedE.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Unforced Error");
         pointUpdate (main.playerTwo);
@@ -210,7 +243,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP2ManScore.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("m");
         pointUpdate (main.playerTwo);
@@ -218,7 +252,8 @@ public class ScoringSystemFragment extends Fragment
     });
 
     mcBinding.btnP2Penalty.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
+          && !main.theMatch.getMbSavedToDB ())
       {
         currentPoint.setmResult ("Penalty");
         pointUpdate (main.playerOne);
@@ -404,7 +439,12 @@ public class ScoringSystemFragment extends Fragment
       scoreSetup ();
       currentServer = currentGame.getmServer ();
       if (main.theMatch.getMbMatchComplete ()) {
-        ///send toast!!!!!
+        CharSequence text = "Match Completed, buttons will no longer update "
+            + "match";
+        int duration = Toast.LENGTH_SHORT;
+
+        Toast toast = Toast.makeText(main, text, duration);
+        toast.show();
       }
       if (currentServer.equals (main.playerOne)) {
         nonServer = main.playerTwo;
