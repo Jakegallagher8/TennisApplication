@@ -10,87 +10,55 @@
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragment_container_view"
-        android:layout_width="1254dp"
-        android:layout_height="675dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavigationView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.526"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.085" />
 
-    <Button
-        android:id="@+id/btnMatchSetup"
-        android:layout_width="232dp"
-        android:layout_height="52dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/MatchSetupText"
-        android:textColor="#090909"
-        android:textSize="24sp"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="1034dp"
+        android:layout_height="99dp"
+        android:background="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.013"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fragment_container_view"
-        app:layout_constraintVertical_bias="0.532" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.991"
+        app:menu="@menu/bottom_nav_menu" />
 
-    <Button
-        android:id="@+id/btnScoringSystem"
-        android:layout_width="232dp"
-        android:layout_height="52dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/ScoringSystemText"
-        android:textColor="#090909"
+    <TextView
+        android:id="@+id/tvTemperatureIs"
+        android:layout_width="246dp"
+        android:layout_height="51dp"
+        android:background="#FFFFFF"
+        android:text="@string/Temperature"
+        android:textAlignment="center"
         android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.016"
-        app:layout_constraintStart_toEndOf="@+id/btnMatchSetup"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/bottomNavigationView"
         app:layout_constraintTop_toBottomOf="@+id/fragment_container_view"
-        app:layout_constraintVertical_bias="0.532" />
+        app:layout_constraintVertical_bias="0.0" />
 
-    <Button
-        android:id="@+id/btnAnalyticalBreakdown"
-        android:layout_width="285dp"
-        android:layout_height="54dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/AnalyticalBreakdownText"
-        android:textColor="#090909"
+    <TextView
+        android:id="@+id/tvInputTemperature"
+        android:layout_width="246dp"
+        android:layout_height="49dp"
+        android:background="#FFFFFF"
+        android:textAlignment="center"
         android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/fragment_container_view" />
-
-    <Button
-        android:id="@+id/btnPlayerSearch"
-        android:layout_width="232dp"
-        android:layout_height="52dp"
-        android:layout_marginEnd="252dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/PlayerSearchText"
-        android:textColor="#090909"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btnAnalyticalBreakdown"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/bottomNavigationView"
         app:layout_constraintTop_toBottomOf="@+id/fragment_container_view"
-        app:layout_constraintVertical_bias="0.483" />
-
-    <Button
-        android:id="@+id/btnDataTransfer"
-        android:layout_width="232dp"
-        android:layout_height="52dp"
-        android:layout_marginEnd="12dp"
-        android:backgroundTint="#FF0000"
-        android:text="@string/DataTransferText"
-        android:textColor="#090909"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btnPlayerSearch"
-        app:layout_constraintTop_toBottomOf="@+id/fragment_container_view"
-        app:layout_constraintVertical_bias="0.483" />
-
+        app:layout_constraintVertical_bias="0.888" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

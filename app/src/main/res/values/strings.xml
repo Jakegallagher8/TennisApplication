@@ -74,6 +74,8 @@
     <string name="BestOfGamesText">Best out of Games #:</string>
     <string name="SuperTieBreakerText">Super Tie Breaker:</string>
     <string name="EnterText">Enter Here</string>
+    <string name="GoogleSearch">Enter A Google Search Here...</string>
+    <string name="SearchOnWeb">Search On Web</string>
     <string name="SetupButton">Setup Match</string>
     <string name="FormatName">Format Name</string>
     <string name="TiebreakTo">Tibreak To Value</string>
@@ -87,4 +89,8 @@
     <string name="blank11" />
     <string name="BreakpointPercentage">Breakpoint %</string>
     <string name="DeucepointPercentage">Deucepoint %</string>
+    <string name="textTemp">The Tempature Outside Is:</string>
+    <string name="Temperature">Temperature is:</string>
+    <string name="SendToMain">Send Temp!</string>
+    <string name="SendTemp">Send Temperature!</string>
 </resources>

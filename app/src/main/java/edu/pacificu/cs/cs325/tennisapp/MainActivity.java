@@ -1,15 +1,26 @@
 package edu.pacificu.cs.cs325.tennisapp;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
@@ -25,12 +36,12 @@ public class MainActivity extends AppCompatActivity {
     public MatchFormat theFormat;
     public Player playerOne;
     public Player playerTwo;
+    private ActivityResultLauncher<Intent> mActivityLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
         //ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.tvPointsWonFirst), (v, insets) -> {
          //   Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
          //   v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -51,52 +62,62 @@ public class MainActivity extends AppCompatActivity {
         View view = mcBinding.getRoot();
         setContentView(view);
 
-        getSupportFragmentManager ().beginTransaction ()
-                .setReorderingAllowed (true)
-                .add (R.id.fragment_container_view,
-                        MatchSetupFragment.class, null)
-                .commit ();
+        replaceFragment(new MatchSetupFragment());
 
-        mcBinding.btnMatchSetup.setOnClickListener((v) -> {
-            getSupportFragmentManager ().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .add (R.id.fragment_container_view,
-                            MatchSetupFragment.class, null)
-                    .commit ();
+        mActivityLauncher = registerForActivityResult (
+                new ActivityResultContracts.StartActivityForResult (),
+                new ActivityResultCallback<ActivityResult>()
+                {
+                    @Override
+                    public void onActivityResult (ActivityResult result)
+                    {
+                        Log.d("Activity", "In Result");
+                        if (result.getResultCode () == Activity.RESULT_OK) {
+                            Intent intent = result.getData ();
+                            if (null != intent) {
+                                String cText =
+                                        intent.getStringExtra(Intent.EXTRA_TEXT);
+                                mcBinding.tvInputTemperature.setText(cText);
+                            }
+                        }
+                    }
+                });
+
+
+        mcBinding.bottomNavigationView.setOnItemSelectedListener(item -> {
+
+            Log.d("bottomNav", "Item selected: " + item.getItemId());
+
+
+                if (item.getTitle().equals("Match Setup")) {
+                    replaceFragment(new MatchSetupFragment());
+                }
+
+                else if (item.getTitle().equals("Scoring System")){
+                    replaceFragment(new ScoringSystemFragment());
+                }
+
+                else if (item.getTitle().equals("Analytical Breakdown")){
+                    replaceFragment(new AnalyiticalBreakdownFragment());
+                }
+
+                else if (item.getTitle().equals("Search Player")){
+                    replaceFragment(new PlayerSearchFragment());
+                }
+
+                else {
+                    Intent resultIntent = new Intent (this, DataTransfer.class);
+                    mActivityLauncher.launch (resultIntent);
+                }
+
+            return true;
         });
+    }
 
-
-        mcBinding.btnAnalyticalBreakdown.setOnClickListener((v)->{
-            getSupportFragmentManager ().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .replace (R.id.fragment_container_view, AnalyiticalBreakdownFragment.class,
-                            null)
-                    .commit ();
-        });
-
-        mcBinding.btnPlayerSearch.setOnClickListener((v)->{
-            getSupportFragmentManager ().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .replace (R.id.fragment_container_view, PlayerSearchFragment.class,
-                            null)
-                    .commit ();
-        });
-
-        mcBinding.btnScoringSystem.setOnClickListener((v)->{
-            getSupportFragmentManager ().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .replace (R.id.fragment_container_view, ScoringSystemFragment.class,
-                            null)
-                    .commit ();
-        });
-
-        mcBinding.btnDataTransfer.setOnClickListener((v) ->{
-            getSupportFragmentManager ().beginTransaction ()
-                    .setReorderingAllowed (true)
-                    .replace (R.id.fragment_container_view, DataTransferFragment.class,
-                            null)
-                    .commit ();
-        });
-
+    private void replaceFragment(Fragment fragment){
+        FragmentManager fragmentManger = getSupportFragmentManager();
+        FragmentTransaction fragmentTransaction = fragmentManger.beginTransaction();
+        fragmentTransaction.replace(R.id.fragment_container_view, fragment);
+        fragmentTransaction.commit();
     }
 }

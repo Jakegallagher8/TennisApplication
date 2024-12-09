@@ -5,7 +5,10 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.media.Image;
 import android.os.Bundle;
 
@@ -134,6 +137,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                 Bitmap bitmap = image.toBitmap();
                                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayStream);
 
+
                                 SelfieSegmenterOptions options =
                                         new SelfieSegmenterOptions.Builder()
                                                 .setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE)
@@ -157,13 +161,29 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
                                                                 maskWidth = mask.getWidth();
                                                                 maskHeight = mask.getHeight();
 
-                                                                Bitmap maskBitmap = Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
-                                                                //need a way to cast this bitmap to a variable that is compatible with varbinary
-                                                                //Bitmap finalBitmap = applyMask(bitmap, maskBitmap);
+                                                                Bitmap maskBitmap= Bitmap.createBitmap(maskColorsFromByteBuffer(maskBuff), maskWidth, maskHeight, Bitmap.Config.ARGB_8888);
+
+                                                                Bitmap resizedBitmap = Bitmap.createScaledBitmap(maskBitmap, bitmap.getWidth() - 275, bitmap.getHeight() + 375, false);
+
+                                                                Matrix matrix = new Matrix();
+                                                                matrix.postRotate(270);
+                                                                Bitmap rotateBitmap = Bitmap.createBitmap(resizedBitmap, 0, 0, resizedBitmap.getWidth(), resizedBitmap.getHeight(), matrix, true);
+
+
+                                                                Bitmap bmOverlay = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), bitmap.getConfig());
+                                                                Canvas canvas = new Canvas(bmOverlay);
+                                                                canvas.drawBitmap(bitmap, new Matrix(), null);
+                                                                canvas.drawBitmap(rotateBitmap, 0, -25
+                                                                        , null);
+
+                                                                bitmap.recycle();
+                                                                maskBitmap.recycle();
+                                                                resizedBitmap.recycle();
+
 
                                                                 getActivity().runOnUiThread(() -> {
-                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bitmap);
-                                                                    mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
+                                                                    mcBinding.ivPlayerProfilePicture.setImageBitmap(bmOverlay);
+                                                                    //mcBinding.ivPlayerProfilePictureMask.setImageBitmap(maskBitmap);
                                                                     mcBinding.ivPlayerProfilePicture.setRotation(90);
                                                                 });
                                                             }
@@ -251,13 +271,13 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
         for (int i = 0; i < maskWidth * maskHeight; i++) {
             float backgroundLikelihood = 1 - byteBuffer.getFloat();
             if (backgroundLikelihood > 0.9) {
-                colors[i] = Color.argb(255, 0, 0, 0);
+                colors[i] = Color.argb(255, 32, 32, 32);
             } else if (backgroundLikelihood > 0.2) {
                 // Linear interpolation to make sure when backgroundLikelihood is 0.2, the alpha is 0 and
                 // when backgroundLikelihood is 0.9, the alpha is 128.
                 // +0.5 to round the float value to the nearest int.
                 int alpha = (int) (182.9 * backgroundLikelihood - 36.6 + 0.5);
-                colors[i] = Color.argb(255, 0, 0, 0);
+                colors[i] = Color.argb(255, 32, 32, 32);
             }
         }
         return colors;
