@@ -316,12 +316,12 @@ public class Match extends ViewModel
         setScoreDiff = p1SetScore - p2SetScore;
 
         //check if set is complete
-        if (p1SetScore == gamesInSet || p2SetScore == gamesInSet) {
+        if (p1SetScore >= gamesInSet || p2SetScore >= gamesInSet) {
           //set may be finished, need to check for lead by 2
           if (setScoreDiff >= 2 || setScoreDiff <= -2) {
             setFinished = true;
           }
-          else if (p1SetScore == tiebreakTo || p2SetScore ==tiebreakTo) {
+          else if (p1SetScore == tiebreakTo || p2SetScore == tiebreakTo) {
             setFinished = true;
           }
         }

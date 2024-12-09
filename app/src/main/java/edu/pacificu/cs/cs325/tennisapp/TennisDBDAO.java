@@ -252,6 +252,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot insert player");
+      throw new RuntimeException (e);
     }
 
     ID = getPlayerID (thePlayer.getmName ());
@@ -276,6 +277,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot update player");
+      throw new RuntimeException (e);
     }
 
     return ID;
@@ -315,7 +317,10 @@ public class TennisDBDAO
    */
   public int insertMatch (Match theMatch) {
     int ID = 0;
+    insertFormat (theMatch.getmMatchFormat ());
     int formatID = getFormatID (theMatch.getmMatchFormat ());
+    int playerOneID = insertPlayer (theMatch.getmParticipants ().get (0));
+    int playerTwoID = insertPlayer (theMatch.getmParticipants ().get (1));
     int winnerID = getPlayerID (theMatch.getmMatchWinner ().getmName ());
 
     try {
@@ -330,6 +335,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot insert match");
+      throw new RuntimeException (e);
     }
 
     ID = getMatchID (theMatch);
@@ -349,6 +355,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot insert match data");
+      throw new RuntimeException (e);
     }
 
     try {
@@ -368,6 +375,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot insert player to match");
+      throw new RuntimeException (e);
     }
     for (Set temp : theMatch.getmSets ()) {
       insertSet (temp, theMatch);
@@ -388,11 +396,11 @@ public class TennisDBDAO
     int matchID = getMatchID (theMatch);
 
     try {
-      String sql = "SELECT SetID FROM TennisSet WHERE SetNumInMatch = :SNIM"
-          + "AND MatchID = :MatchID";
+      String sql = "SELECT SetID FROM TennisSet WHERE SetNumInMatch = ?"
+          + " AND MatchID = ?";
       PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, matchID);
-      statement.setInt(2, theSet.getmSetNumInMatch ());
+      statement.setInt(2, matchID);
+      statement.setInt(1, theSet.getmSetNumInMatch ());
       ResultSet resultSet = statement.executeQuery();
       if (resultSet.next()) {
         ID = resultSet.getInt("SetID");
@@ -402,6 +410,7 @@ public class TennisDBDAO
     catch (SQLException e)
     {
       Log.d (LOG_TAG, "cannot retrieve SetID");
+      throw new RuntimeException (e);
     }
     return ID;
   }
@@ -453,12 +462,12 @@ public class TennisDBDAO
     int setID = getSetID (theSet, theMatch);
 
     try {
-      String sql = "SELECT GameID"
-          + "FROM TennisGame, TennisSet"
-          + "WHERE TennisGame.SetID = TennisSet.SetID"
-          + "AND TennisSet.MatchID = :MatchID?"
-          + "AND GameInSetNum = :GISN?"
-          + "AND TennisGame.SetID = :SetID?";
+      String sql = "SELECT GameID "
+          + "FROM TennisGame, TennisSet "
+          + "WHERE TennisGame.SetID = TennisSet.SetID "
+          + "AND TennisSet.MatchID = ? "
+          + "AND GameInSetNum = ? "
+          + "AND TennisGame.SetID = ?";
       PreparedStatement statement = dbConn.prepareStatement(sql);
       statement.setInt(1, matchID);
       statement.setInt(2, theGame.getmGameInSetNum ());

@@ -109,7 +109,7 @@ public class ScoringSystemFragment extends Fragment
     main.theMatch.getUiState ().observe (getActivity (), mcObserver);
 
     mcBinding.btnSave.setOnClickListener ((v) -> {
-      if (currentPoint != null)
+      if (currentPoint != null && main.theMatch.getMbMatchComplete ())
       {
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {
