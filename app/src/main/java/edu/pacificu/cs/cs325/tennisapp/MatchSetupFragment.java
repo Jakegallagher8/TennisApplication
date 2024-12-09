@@ -98,12 +98,6 @@ public class MatchSetupFragment extends Fragment {
             mcBinding.editBestOfGames.setText
                 (String.valueOf (main.theFormat.getmGamesInSet ()));
         }
-        if (main.theFormat.getMbAdvantage ()) {
-            mcBinding.checkAdvantage.setChecked (true);
-        }
-        if (main.theFormat.getMbSuperTiebreak ()) {
-            mcBinding.checkSuperTieBreak.setChecked (true);
-        }
 
 
         mcBinding.btnSetupMatch.setOnClickListener ((v) -> {
@@ -134,13 +128,12 @@ public class MatchSetupFragment extends Fragment {
             catch (NumberFormatException e) {
                 main.theFormat.setmGamesInSet (6);
             }
-            main.theFormat.setMbAdvantage
-                (mcBinding.checkAdvantage.isChecked ());
-            main.theFormat.setMbSuperTiebreak
-                (mcBinding.checkSuperTieBreak.isChecked ());
 
             main.playerOne = new Player ();
             main.playerOne.setmName (mcBinding.editP1Name.getText ().toString ());
+            if (mcBinding.editP1Name.getText ().toString ().equals ("")) {
+                main.playerOne.setmName ("PlayerOne");
+            }
             main.playerOne.setmTeam (mcBinding.editP1Team.getText ().toString ());
             try
             {
@@ -155,6 +148,13 @@ public class MatchSetupFragment extends Fragment {
 
             main.playerTwo = new Player ();
             main.playerTwo.setmName (mcBinding.editP2Name.getText ().toString ());
+            if (mcBinding.editP2Name.getText ().toString ().equals ("")) {
+                main.playerTwo.setmName ("PlayerTwo");
+            } else if (mcBinding.editP2Name.getText ().toString ()
+                .equals (main.playerOne.getmName ())) {
+                main.playerTwo.setmName (mcBinding.editP2Name.getText ()
+                    .toString () + "(1)");
+            }
             main.playerTwo.setmTeam (mcBinding.editP2Team.getText ().toString ());
             try
             {
@@ -169,6 +169,10 @@ public class MatchSetupFragment extends Fragment {
             main.theMatch = new Match ();
             main.theMatch.addPlayers (main.playerOne, main.playerTwo);
             main.theMatch.setFormat (main.theFormat);
+            Set newSet = new Set (0, 0, 0);
+            main.theMatch.addSet (newSet);
+            Game newGame = new Game (0, main.playerOne, 0, 0);
+            main.theMatch.getmSets ().get (0).addGame (newGame);
         });
 
     }

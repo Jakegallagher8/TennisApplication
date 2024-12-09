@@ -9,8 +9,8 @@ import java.sql.Timestamp;
  */
 public class Point
 {
-  private int mPOneGameScore;
-  private int mPTwoGameScore;
+  private Integer mPOneGameScore;
+  private Integer mPTwoGameScore;
   private int mPointNumber;
   private int mPointIndex;
   private Date mUts;
@@ -30,20 +30,17 @@ public class Point
   /**
    * constructor for the Point class
    *
-   * @param POneGameScore - player one score
-   * @param PTwoGameScore - player Two score
    * @param PointNumber - point number in game
    * @param PointIndex - point number in match
-   * @param breakPoint - is the point a breakpoint
    */
-  public Point(int POneGameScore, int PTwoGameScore, int PointNumber, int PointIndex, Boolean breakPoint, Boolean deuce) {
+  public Point (int PointNumber, int PointIndex) {
     this.mUts = new Date(System.currentTimeMillis());
-    this.mPOneGameScore = POneGameScore;
-    this.mPTwoGameScore = PTwoGameScore;
+    this.mPOneGameScore = null;
+    this.mPTwoGameScore = null;
     this.mPointNumber = PointNumber;
     this.mPointIndex = PointIndex;
-    mBreakPoint = breakPoint;
-    mDeuce = deuce;
+    mBreakPoint = false;
+    mDeuce = false;
     mFirstServe = null;
     mTennisCode = "t";
     mResult = "m";
@@ -343,6 +340,16 @@ public class Point
   }
 
   /**
+   * setter for mServeError
+   *
+   * @param mServeError - did they win the point on first serve
+   */
+  public void setmServeError (String mServeError)
+  {
+    this.mServeError = mServeError;
+  }
+
+  /**
    * getter for mBreakPoint
    *
    * @return mBreakPoint
@@ -353,6 +360,16 @@ public class Point
   }
 
   /**
+   * setter for mBreakpoint
+   *
+   * @param bBreakpoint - is the point a breakpoint
+   */
+  public void setmBreakPoint (Boolean bBreakpoint)
+  {
+    this.mBreakPoint = bBreakpoint;
+  }
+
+  /**
    * getter for mDeuce
    *
    * @return mDeuce
@@ -360,5 +377,15 @@ public class Point
   public Boolean getmDeuce ()
   {
     return mDeuce;
+  }
+
+  /**
+   * setter for mDeuce
+   *
+   * @param bDeuce - is the point a deuce
+   */
+  public void setmDeuce (Boolean bDeuce)
+  {
+    this.mDeuce = bDeuce;
   }
 }

@@ -11,11 +11,33 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentAnalyiticalBreakdownBinding;
 
 public class AnalyiticalBreakdownFragment extends Fragment {
 
     private FragmentAnalyiticalBreakdownBinding mcBinding;
+    private MainActivity main;
+    private TennisDBDAO theDAO;
+    private int playerOneID;
+    private int playerTwoID;
+    private ExecutorService cExec;
+
+    private String mP1First;
+    private String mP1Lead;
+    private String mP1Tight;
+    private String mP1Behind;
+    private String mP1Break;
+    private String mP1Deuce;
+
+    private String mP2First;
+    private String mP2Lead;
+    private String mP2Tight;
+    private String mP2Behind;
+    private String mP2Break;
+    private String mP2Deuce;
 
     public AnalyiticalBreakdownFragment() {
         // Required empty public constructor
@@ -31,9 +53,71 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentAnalyiticalBreakdownBinding.inflate(
-            getLayoutInflater());
+        cExec = Executors.newFixedThreadPool (2);
+        cExec.execute (() -> {
+            theDAO = new TennisDBDAO ();
+            theDAO.openDB ();
+        });
+
+        mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+            FragmentAnalyiticalBreakdownBinding.inflate(getLayoutInflater());
         View view = mcBinding.getRoot();
+
+        main = (MainActivity)getActivity ();
+
+        if (main != null)
+        {
+            mcBinding.tvP1Name.setText (main.playerOne.getmName ());
+            mcBinding.tvP2Name.setText (main.playerTwo.getmName ());
+
+            cExec.execute (() -> {
+                playerOneID = theDAO.getPlayerID (main.playerOne.getmName ());
+                playerTwoID = theDAO.getPlayerID (main.playerTwo.getmName ());
+
+                mP1First = String.valueOf (theDAO.getServePercentMatch
+                    (main.theMatch.getmMUID (), playerOneID));
+                mP1Lead = String.valueOf (theDAO.getLeadPercentMatch
+                    (main.theMatch.getmMUID (), playerOneID));
+                //mP1Tight = String.valueOf (theDAO.getTightPercentMatch
+                    //(main.theMatch.getmMUID (), playerOneID));
+                mP1Behind = String.valueOf (theDAO.getBehindPercentMatch
+                    (main.theMatch.getmMUID (), playerOneID));
+                mP1Break = String.valueOf (theDAO.getBreakpointPercentMatch
+                    (main.theMatch.getmMUID (), playerOneID));
+                mP1Deuce = String.valueOf (theDAO.getDeucePercentMatch
+                    (main.theMatch.getmMUID (), playerOneID));
+
+                mP2First = String.valueOf (theDAO.getServePercentMatch
+                    (main.theMatch.getmMUID (), playerTwoID));
+                mP2Lead = String.valueOf (theDAO.getLeadPercentMatch
+                    (main.theMatch.getmMUID (), playerTwoID));
+                //mP2Tight = String.valueOf (theDAO.getTightPercentMatch
+                    //(main.theMatch.getmMUID (), playerTwoID));
+                mP2Behind = String.valueOf (theDAO.getBehindPercentMatch
+                    (main.theMatch.getmMUID (), playerTwoID));
+                mP2Break = String.valueOf (theDAO.getBreakpointPercentMatch
+                    (main.theMatch.getmMUID (), playerTwoID));
+                mP2Deuce = String.valueOf (theDAO.getDeucePercentMatch
+                    (main.theMatch.getmMUID (), playerTwoID));
+
+                requireActivity ().runOnUiThread (() -> {
+                    mcBinding.tvP1FirstServePercent.setText (mP1First);
+                    mcBinding.tvP1WithLeadWonPercentage.setText (mP1Lead);
+                    //mcBinding.tvP1WithTightWonPercentage.setText (mP1Tight);
+                    mcBinding.tvP1WithBehindWonPercentage.setText (mP1Behind);
+                    mcBinding.tvP1BreakpointPercentage.setText (mP1Break);
+                    mcBinding.tvP1DeucepointPercentage.setText (mP1Deuce);
+
+                    mcBinding.tvP2FirstServePercent.setText (mP2First);
+                    mcBinding.tvP2WithLeadWonPercentage.setText (mP2Lead);
+                    //mcBinding.tvP2WithTightWonPercentage.setText (mP2Tight);
+                    mcBinding.tvP2WithBehindWonPercentage.setText (mP2Behind);
+                    mcBinding.tvP2BreakpointPercentage.setText (mP2Break);
+                    mcBinding.tvP2DeucepointPercentage.setText (mP2Deuce);
+                });
+            });
+        }
+
         return view;
     }
 
@@ -41,19 +125,7 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        mcBinding.btnSetTwo.setOnClickListener ((v) -> {
-
-        });
-
         mcBinding.btnMatch.setOnClickListener ((v) -> {
-
-        });
-
-        mcBinding.btnSetOne.setOnClickListener ((v) -> {
-
-        });
-
-        mcBinding.btnSetThree.setOnClickListener ((v) -> {
 
         });
     }

@@ -38,7 +38,8 @@ public class TennisDBDAO
     try
     {
       dbConn = DriverManager.getConnection
-          ("jdbc:mysql://10.0.2.2:3306/TennisDB","root","mariadb");
+          ("jdbc:mysql://10.0.2.2:3306/TennisDB","root",
+              "mariadb");
       //Class.forName("org.mysql.jdbc.Driver");
     }
     catch (SQLException e)
@@ -153,6 +154,83 @@ public class TennisDBDAO
       Log.d (LOG_TAG, "cannot retrieve playerID");
     }
     return ID;
+  }
+
+  /**
+   * get a player team
+   *
+   * @param playerID - id of the player who's team is needed
+   * @return the Player's team
+   */
+  public String getPlayerTeam (int playerID) {
+    String info = "no data returned";
+    try {
+      String sql = "SELECT Team.Name FROM Player, Team WHERE PlayerID = ? "
+          + "AND Player.TeamID = Team.TeamID LIMIT 1";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt(1, playerID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        info = resultSet.getString("Name");
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return info;
+  }
+
+  /**
+   * get a player hand
+   *
+   * @param playerID - id of the player who's team is needed
+   * @return the Player's handedness
+   */
+  public String getPlayerHandedness (int playerID) {
+    String info = "no data returned";
+    try {
+      String sql = "SELECT Handedness.Name FROM Player, Handedness WHERE PlayerID = ? "
+          + "AND Player.HandednessID = Handedness.HandednessID LIMIT 1";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt(1, playerID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        info = resultSet.getString("Name");
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return info;
+  }
+
+  /**
+   * get a player year
+   *
+   * @param playerID - id of the player who's year is needed
+   * @return the Player's year
+   */
+  public int getPlayerYear (int playerID) {
+    int info = 0;
+    try {
+      String sql = "SELECT Year FROM Player WHERE PlayerID = ? LIMIT 1";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt(1, playerID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        info = resultSet.getInt("Year");
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    return info;
   }
 
   /**
