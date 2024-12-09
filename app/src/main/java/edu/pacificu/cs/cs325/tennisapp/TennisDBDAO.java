@@ -8,7 +8,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Random;
 
 /*
  * implement the TennisDBDAO class
@@ -735,6 +734,57 @@ public class TennisDBDAO
     }
 
     return leadPercent;
+  }
+  /**
+   * gets a players with tight percentage
+   *
+   * @param matchID - the id of the match to pull stats for
+   * @param playerID - ID of player to get stats for
+   * @return the percent of points won while in the tight
+   */
+  public double getTightPercentMatch (int matchID, int playerID) {
+    double tightPercent = -1.0;
+    double tightWon = 0;
+    double tightTotal = 0;
+    try {
+      String sql = "CALL withTightWonMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        tightWon = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    try {
+      String sql = "CALL withTightTotalMatch (?, ?)";
+      PreparedStatement statement = dbConn.prepareStatement(sql);
+      statement.setInt (1, playerID);
+      statement.setInt (2, matchID);
+      ResultSet resultSet = statement.executeQuery();
+      if (resultSet.next()) {
+        tightTotal = resultSet.getInt (1);
+      }
+    }
+    catch (SQLException e)
+    {
+      throw new RuntimeException (e);
+    }
+
+    //handle division by 0
+    try {
+      tightPercent = 1 - (tightWon / tightTotal);
+    }
+    catch (ArithmeticException e) {
+      tightPercent = 0;
+    }
+
+    return tightPercent;
   }
 
   /**

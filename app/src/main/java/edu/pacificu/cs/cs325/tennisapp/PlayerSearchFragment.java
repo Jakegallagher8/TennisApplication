@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.Toast;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -58,14 +59,23 @@ public class PlayerSearchFragment extends Fragment {
         }
 
         mcBinding.btnSeePlayerStats.setOnClickListener ((v) -> {
-            getActivity ().getSupportFragmentManager ().beginTransaction ()
-                .setReorderingAllowed (true).add
-                    (R.id.fragment_container_view,
-                        PlayerStatisticsFragment.class, null).commit ();
+            if (main.currentPlayer != null) {
+                getActivity ().getSupportFragmentManager ().beginTransaction ()
+                    .setReorderingAllowed (true).add
+                        (R.id.fragment_container_view,
+                            PlayerStatisticsFragment.class, null).commit ();
+            } else {
+                CharSequence text = "Must search player to view stats";
+                int duration = Toast.LENGTH_SHORT;
+
+                Toast toast = Toast.makeText (main, text, duration);
+                toast.show();
+            }
         });
 
         mcBinding.btnSearchPlayer.setOnClickListener ((v) -> {
             cExec.execute (() -> {
+                String noData = "no data returned";
                 playerID = theDAO.getPlayerID (mcBinding.editPlayerSearch.getText ()
                     .toString ());
                 searchedPlayer.setmName (theDAO.getPlayerName (playerID));
@@ -73,16 +83,11 @@ public class PlayerSearchFragment extends Fragment {
                 searchedPlayer.setmHandedness (theDAO.getPlayerHandedness
                     (playerID));
 
-
-
-
-
-
-
-
-
-
                 searchedPlayer.setmYear (theDAO.getPlayerYear (playerID));
+
+                if (!searchedPlayer.getmName ().equals (noData)) {
+                    main.currentPlayer = searchedPlayer;
+                }
 
                 requireActivity ().runOnUiThread (() -> {
                     mcBinding.tvNameInsert.setText (searchedPlayer.getmName ());

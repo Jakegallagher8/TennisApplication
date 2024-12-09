@@ -13,6 +13,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerStatisticsBinding;
 
@@ -23,6 +25,7 @@ public class PlayerStatisticsFragment extends Fragment
   private RecyclerView mcRVStatsFiltered;
   private StatsRecyclerViewAdapter mcAdapter;
   private ArrayList<String> mcStatTypeList;
+  private TennisDBDAO theDAO;
 
   public PlayerStatisticsFragment ()
   {
@@ -41,6 +44,12 @@ public class PlayerStatisticsFragment extends Fragment
     mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerStatisticsBinding.inflate(
         getLayoutInflater());
     View view = mcBinding.getRoot();
+
+    ExecutorService cExec = Executors.newFixedThreadPool (2);
+    cExec.execute (() -> {
+      theDAO = new TennisDBDAO ();
+      theDAO.openDB ();
+    });
 
     mcRVStats = mcBinding.rvLatestMatch;
     mcRVStats.setHasFixedSize(true);
@@ -81,30 +90,26 @@ public class PlayerStatisticsFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated (view, savedInstanceState);
+    MainActivity main = (MainActivity)getActivity ();
 
-    mcBinding.cbtnLast5.setOnClickListener ((v) -> {
-
+    mcBinding.btnLastFive.setOnClickListener ((v) -> {
+//      ArrayList<Integer> theMatches = theDAO.getPlayerMatches
+//          (main.currentPlayer.getmName (), 5);
+//      int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
+//      for (int i : theMatches) {
+//        //display to recycler view
+//      }
     });
 
-    mcBinding.cbtnLast10.setOnClickListener ((v) -> {
-
+    mcBinding.btnLast10.setOnClickListener ((v) -> {
+//      ArrayList<Integer> theMatches = theDAO.getPlayerMatches
+//          (main.currentPlayer.getmName (), 10);
+//      int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
+//      for (int i : theMatches) {
+//        //display to recycler view
+//      }
     });
 
-    mcBinding.cbtnLH.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.cbtnSpecificYear.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.cbtnRH.setOnClickListener ((v) -> {
-
-    });
-
-    mcBinding.cbtnOPS.setOnClickListener ((v) -> {
-
-    });
   }
 
   private void buildStatTypeList (ArrayList<String> cList) {

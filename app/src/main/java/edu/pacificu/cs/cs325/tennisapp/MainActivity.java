@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     public MatchFormat theFormat;
     public Player playerOne;
     public Player playerTwo;
+    public Player currentPlayer;
     public Bitmap bmOverlay;
     private ActivityResultLauncher<Intent> mActivityLauncher;
 
@@ -54,7 +55,9 @@ public class MainActivity extends AppCompatActivity {
         theFormat = new MatchFormat ();
         playerOne = new Player ();
         playerTwo = new Player ();
+        currentPlayer = null;
         bmOverlay = null;
+
 
         ExecutorService cExec = Executors.newSingleThreadExecutor ();
         cExec.execute (() -> {
