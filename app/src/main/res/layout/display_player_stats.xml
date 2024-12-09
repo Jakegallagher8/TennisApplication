@@ -7,8 +7,8 @@
 
     <TextView
             android:text="TextView"
-            android:layout_width="274dp"
-            android:layout_height="56dp"
+            android:layout_width="363dp"
+            android:layout_height="192dp"
             android:id="@+id/tvStatType"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -16,7 +16,8 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintVertical_bias="0.0"
             app:layout_constraintHorizontal_bias="0.082"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
     <TextView
             android:text="TextView"

@@ -11,6 +11,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.text.DecimalFormat;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -32,6 +33,7 @@ public class AnalyiticalBreakdownFragment extends Fragment {
     private String mP2Behind;
     private String mP2Break;
     private String mP2Deuce;
+    private DecimalFormat doubleFormat;
 
     public AnalyiticalBreakdownFragment() {
         // Required empty public constructor
@@ -57,6 +59,8 @@ public class AnalyiticalBreakdownFragment extends Fragment {
             FragmentAnalyiticalBreakdownBinding.inflate(getLayoutInflater());
         View view = mcBinding.getRoot();
 
+        doubleFormat = new DecimalFormat ("#.###");
+
         main = (MainActivity)getActivity ();
 
         if (main != null)
@@ -66,31 +70,31 @@ public class AnalyiticalBreakdownFragment extends Fragment {
 //            playerOneID = theDAO.getPlayerID (main.playerOne.getmName ());
 //            playerTwoID = theDAO.getPlayerID (main.playerTwo.getmName ());
 
-            mP1First = String.valueOf (main.theMatch.calculatePlayerServePercent
-                (main.playerOne));
-            mP1Lead = String.valueOf (main.theMatch.calculateWithLeadWon
-                (main.playerOne));
-            mP1Tight = String.valueOf (main.theMatch.calculateWithTightWon
-                (main.playerOne));
-            mP1Behind = String.valueOf (main.theMatch.calculateWithBehindWon
-                (main.playerOne));
-            mP1Break = String.valueOf (main.theMatch.calculateBreakpointPercent
-                (main.playerOne));
-            mP1Deuce = String.valueOf (main.theMatch.calculateDeucePercent
-                (main.playerOne));
+            mP1First = String.valueOf (doubleFormat.format
+                (main.theMatch.calculatePlayerServePercent (main.playerOne)));
+            mP1Lead = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithLeadWon (main.playerOne)));
+            mP1Tight = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithTightWon (main.playerOne)));
+            mP1Behind = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithBehindWon (main.playerOne)));
+            mP1Break = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateBreakpointPercent (main.playerOne)));
+            mP1Deuce = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateDeucePercent (main.playerOne)));
 
-            mP2First = String.valueOf (main.theMatch.calculatePlayerServePercent
-                (main.playerTwo));
-            mP2Lead = String.valueOf (main.theMatch.calculateWithLeadWon
-                (main.playerTwo));
-            mP2Tight = String.valueOf (main.theMatch.calculateWithTightWon
-                (main.playerTwo));
-            mP2Behind = String.valueOf (main.theMatch.calculateWithBehindWon
-                (main.playerTwo));
-            mP2Break = String.valueOf (main.theMatch.calculateBreakpointPercent
-                (main.playerTwo));
-            mP2Deuce = String.valueOf (main.theMatch.calculateDeucePercent
-                (main.playerTwo));
+            mP2First = String.valueOf (doubleFormat.format
+                (main.theMatch.calculatePlayerServePercent (main.playerTwo)));
+            mP2Lead = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithLeadWon (main.playerTwo)));
+            mP2Tight = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithTightWon (main.playerTwo)));
+            mP2Behind = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateWithBehindWon (main.playerTwo)));
+            mP2Break = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateBreakpointPercent (main.playerTwo)));
+            mP2Deuce = String.valueOf (doubleFormat.format
+                (main.theMatch.calculateDeucePercent (main.playerTwo)));
 
             mcBinding.tvP1FirstServePercent.setText (mP1First);
             mcBinding.tvP1WithLeadWonPercentage.setText (mP1Lead);

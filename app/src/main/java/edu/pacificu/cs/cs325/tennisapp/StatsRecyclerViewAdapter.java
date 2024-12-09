@@ -58,7 +58,7 @@ public class StatsRecyclerViewAdapter extends
         mcTvStatData = (TextView) itemView.findViewById(R.id.tvStatData);
       }
       mcTvStatType.setText(mcStatType.toString());
-      mcTvStatData.setText("/");
+      mcTvStatData.setText("");
     }
   }
 }

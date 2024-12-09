@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -27,6 +28,7 @@ public class PlayerStatisticsFragment extends Fragment
   private ArrayList<String> mcStatTypeList;
   private TennisDBDAO theDAO;
   private MainActivity main;
+  private DecimalFormat doubleFormat;
 
   public PlayerStatisticsFragment ()
   {
@@ -114,13 +116,11 @@ public class PlayerStatisticsFragment extends Fragment
 
   private void buildStatTypeList (ArrayList<String> cList) {
     cList.add ("First Serve %");
-    cList.add ("Total Points Won");
-    cList.add ("Max Pts/Row");
-    cList.add ("Max Games/Row");
-    cList.add ("Points Won 1st");
-    cList.add ("Points Won Receiving");
-    cList.add ("Breakpoints Saved");
-    cList.add ("Breakpoints Converted");
+    cList.add ("With Lead Won %");
+    cList.add ("With Tight Won %");
+    cList.add ("With Behind Won %");
+    cList.add ("Breakpoint %");
+    cList.add ("Deucepoint %");
   }
 
   /**
@@ -138,6 +138,8 @@ public class PlayerStatisticsFragment extends Fragment
     double deuce;
     int count = 0;
 
+    doubleFormat = new DecimalFormat ("#.###");
+
     int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
 
     for (int i : matchIds) {
@@ -151,12 +153,12 @@ public class PlayerStatisticsFragment extends Fragment
       deuce = theDAO.getDeucePercentMatch (i, playerID);
 
       //logic for putting the values into the recycler view
-      theString.append ("First Serve %: " + firstServe);
-      theString.append ("\nWith Lead %: " + withLead);
-      theString.append ("\nWith Tight %: " + withTight);
-      theString.append ("\nWith Behind %: " + withBehind);
-      theString.append ("\nBreakpoint Win %: " + breakpoint);
-      theString.append ("\nDeuce Win %: " + deuce);
+      theString.append ("First Serve %: " + doubleFormat.format (firstServe));
+      theString.append ("\nWith Lead %: " + doubleFormat.format (withLead));
+      theString.append ("\nWith Tight %: " + doubleFormat.format (withTight));
+      theString.append ("\nWith Behind %: " + doubleFormat.format (withBehind));
+      theString.append ("\nBreakpoint Win %: " + doubleFormat.format (breakpoint));
+      theString.append ("\nDeuce Win %: " + doubleFormat.format (deuce));
       String theBuilt = theString.toString ();
 
       cList.add (theBuilt);

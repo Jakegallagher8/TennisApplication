@@ -96,4 +96,6 @@
     <string name="filteredMatches">"Filtered Matches For: "</string>
     <string name="first5">First 5 Matches</string>
     <string name="first10">First 10 Matches</string>
+    <string name="last5">Last 5 Matches</string>
+    <string name="last10">Last 10 Matches</string>
 </resources>
