@@ -29,102 +29,109 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.ActivityMainBinding;
 
-public class MainActivity extends AppCompatActivity {
-    private TennisDBDAO dataDAO;
-    private TextView tvFirst;
-    private ActivityMainBinding mcBinding;
-    public Match theMatch;
-    public MatchFormat theFormat;
-    public Player playerOne;
-    public Player playerTwo;
-    public Player currentPlayer;
-    public Bitmap bmOverlay;
-    private ActivityResultLauncher<Intent> mActivityLauncher;
+public class MainActivity extends AppCompatActivity
+{
+  private TennisDBDAO dataDAO;
+  private TextView tvFirst;
+  private ActivityMainBinding mcBinding;
+  public Match theMatch;
+  public MatchFormat theFormat;
+  public Player playerOne;
+  public Player playerTwo;
+  public Player currentPlayer;
+  public Bitmap bmOverlay;
+  private ActivityResultLauncher<Intent> mActivityLauncher;
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        //ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.tvPointsWonFirst), (v, insets) -> {
-         //   Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-         //   v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-         //   return insets;
-        //});
+  @Override
+  protected void onCreate (Bundle savedInstanceState)
+  {
+    super.onCreate (savedInstanceState);
+    EdgeToEdge.enable (this);
+    //ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.tvPointsWonFirst), (v, insets) -> {
+    //   Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+    //   v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+    //   return insets;
+    //});
 
-        theMatch = new Match ();
-        theFormat = new MatchFormat ();
-        playerOne = new Player ();
-        playerTwo = new Player ();
-        currentPlayer = null;
-        bmOverlay = null;
+    theMatch = new Match ();
+    theFormat = new MatchFormat ();
+    playerOne = new Player ();
+    playerTwo = new Player ();
+    currentPlayer = null;
+    bmOverlay = null;
 
+    ExecutorService cExec = Executors.newSingleThreadExecutor ();
+    cExec.execute (() -> {
+      //database stuff
+    });
 
-        ExecutorService cExec = Executors.newSingleThreadExecutor ();
-        cExec.execute (() -> {
-            //database stuff
+    mcBinding = ActivityMainBinding.inflate (getLayoutInflater ());
+    View view = mcBinding.getRoot ();
+    setContentView (view);
+
+    replaceFragment (new MatchSetupFragment ());
+
+    mActivityLauncher = registerForActivityResult (
+        new ActivityResultContracts.StartActivityForResult (),
+        new ActivityResultCallback<ActivityResult> ()
+        {
+          @Override
+          public void onActivityResult (ActivityResult result)
+          {
+            Log.d ("Activity", "In Result");
+            if (result.getResultCode () == Activity.RESULT_OK)
+            {
+              Intent intent = result.getData ();
+              if (null != intent)
+              {
+                String cText = intent.getStringExtra (Intent.EXTRA_TEXT);
+                mcBinding.tvInputTemperature.setText (cText);
+              }
+            }
+          }
         });
 
-        mcBinding = ActivityMainBinding.inflate(getLayoutInflater());
-        View view = mcBinding.getRoot();
-        setContentView(view);
+    mcBinding.bottomNavigationView.setOnItemSelectedListener (item -> {
 
-        replaceFragment(new MatchSetupFragment());
+      Log.d ("bottomNav", "Item selected: " + item.getItemId ());
 
-        mActivityLauncher = registerForActivityResult (
-                new ActivityResultContracts.StartActivityForResult (),
-                new ActivityResultCallback<ActivityResult>()
-                {
-                    @Override
-                    public void onActivityResult (ActivityResult result)
-                    {
-                        Log.d("Activity", "In Result");
-                        if (result.getResultCode () == Activity.RESULT_OK) {
-                            Intent intent = result.getData ();
-                            if (null != intent) {
-                                String cText =
-                                        intent.getStringExtra(Intent.EXTRA_TEXT);
-                                mcBinding.tvInputTemperature.setText(cText);
-                            }
-                        }
-                    }
-                });
+      if (item.getTitle ().equals ("Match Setup"))
+      {
+        replaceFragment (new MatchSetupFragment ());
+      }
 
+      else if (item.getTitle ().equals ("Scoring System"))
+      {
+        replaceFragment (new ScoringSystemFragment ());
+      }
 
-        mcBinding.bottomNavigationView.setOnItemSelectedListener(item -> {
+      else if (item.getTitle ().equals ("Analytical Breakdown"))
+      {
 
-            Log.d("bottomNav", "Item selected: " + item.getItemId());
+        replaceFragment (new AnalyiticalBreakdownFragment ());
+      }
 
+      else if (item.getTitle ().equals ("Search Player"))
+      {
+        replaceFragment (new PlayerSearchFragment ());
+      }
 
-                if (item.getTitle().equals("Match Setup")) {
-                    replaceFragment(new MatchSetupFragment());
-                }
+      else
+      {
+        Intent resultIntent = new Intent
+            (this, DataTransfer.class);
+        mActivityLauncher.launch (resultIntent);
+      }
 
-                else if (item.getTitle().equals("Scoring System")){
-                    replaceFragment(new ScoringSystemFragment());
-                }
+      return true;
+    });
+  }
 
-                else if (item.getTitle().equals("Analytical Breakdown")){
-
-                    replaceFragment(new AnalyiticalBreakdownFragment());
-                }
-
-                else if (item.getTitle().equals("Search Player")){
-                    replaceFragment(new PlayerSearchFragment());
-                }
-
-                else {
-                    Intent resultIntent = new Intent (this, DataTransfer.class);
-                    mActivityLauncher.launch (resultIntent);
-                }
-
-            return true;
-        });
-    }
-
-    private void replaceFragment(Fragment fragment){
-        FragmentManager fragmentManger = getSupportFragmentManager();
-        FragmentTransaction fragmentTransaction = fragmentManger.beginTransaction();
-        fragmentTransaction.replace(R.id.fragment_container_view, fragment);
-        fragmentTransaction.commit();
-    }
+  private void replaceFragment (Fragment fragment)
+  {
+    FragmentManager fragmentManger = getSupportFragmentManager ();
+    FragmentTransaction fragmentTransaction = fragmentManger.beginTransaction ();
+    fragmentTransaction.replace (R.id.fragment_container_view, fragment);
+    fragmentTransaction.commit ();
+  }
 }

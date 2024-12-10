@@ -48,9 +48,9 @@ public class ScoringSystemFragment extends Fragment
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
   {
-    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding
-        .FragmentScoringSystemBinding.inflate(getLayoutInflater());
-    View view = mcBinding.getRoot();
+    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+        FragmentScoringSystemBinding.inflate (getLayoutInflater ());
+    View view = mcBinding.getRoot ();
     return view;
 
   }
@@ -60,30 +60,36 @@ public class ScoringSystemFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     Boolean bFault = false;
-    main = (MainActivity)getActivity ();
+    main = (MainActivity) getActivity ();
     super.onViewCreated (view, savedInstanceState);
     currentPoint = null;
 
-    if (!main.theMatch.getmSets ().isEmpty ()) {
-      currentSet = main.theMatch.getmSets ().get
-          (main.theMatch.getmSets ().size () - 1);
-      currentGame = currentSet.getmGames ().get
-          (currentSet.getmGames ().size () - 1);
+    if (!main.theMatch.getmSets ().isEmpty ())
+    {
+      currentSet = main.theMatch.getmSets ()
+          .get (main.theMatch.getmSets ().size () - 1);
+      currentGame = currentSet.getmGames ()
+          .get (currentSet.getmGames ().size () - 1);
       currentServer = currentGame.getmServer ();
       scoreSetup ();
-      if (currentServer.equals (main.playerOne)) {
+      if (currentServer.equals (main.playerOne))
+      {
         nonServer = main.playerTwo;
-      } else {
+      }
+      else
+      {
         nonServer = main.playerOne;
       }
 
-      if (!currentGame.getmPoints ().isEmpty ()) {
-        previousPoint = currentGame.getmPoints ().get
-            (currentGame.getmPoints ().size () - 1);
+      if (!currentGame.getmPoints ().isEmpty ())
+      {
+        previousPoint = currentGame.getmPoints ()
+            .get (currentGame.getmPoints ().size () - 1);
       }
-      else {
+      else
+      {
         // no previous points means it is the first point of a match
-        previousPoint = new Point (-1,-1);
+        previousPoint = new Point (-1, -1);
         previousPoint.setmPOneGameScore (0);
         previousPoint.setmPTwoGameScore (0);
       }
@@ -100,7 +106,8 @@ public class ScoringSystemFragment extends Fragment
       @Override
       public void onChanged (Integer theInt)
       {
-        if (!main.theMatch.getmSets ().isEmpty ()) {
+        if (!main.theMatch.getmSets ().isEmpty ())
+        {
           scoreSetup ();
         }
       }
@@ -119,20 +126,22 @@ public class ScoringSystemFragment extends Fragment
           main.theMatch.setMbSavedToDB (true);
 
           requireActivity ().runOnUiThread (() -> {
-            CharSequence text = "Match Saved, buttons will no longer update "
-                + "match";
+            CharSequence text =
+                "Match Saved, buttons will no longer update " + "match";
             int duration = Toast.LENGTH_SHORT;
 
-            Toast toast = Toast.makeText(main, text, duration);
-            toast.show();
+            Toast toast = Toast.makeText (main, text, duration);
+            toast.show ();
           });
         });
-      } else {
+      }
+      else
+      {
         CharSequence text = "Must complete match before saving to database";
         int duration = Toast.LENGTH_SHORT;
 
-        Toast toast = Toast.makeText(main, text, duration);
-        toast.show();
+        Toast toast = Toast.makeText (main, text, duration);
+        toast.show ();
       }
     });
 
@@ -158,17 +167,22 @@ public class ScoringSystemFragment extends Fragment
       if (currentPoint != null && !main.theMatch.getMbMatchComplete ()
           && !main.theMatch.getMbSavedToDB ())
       {
-        if (currentPoint.getmFirstServe () == null) {
+        if (currentPoint.getmFirstServe () == null)
+        {
           currentPoint.setmFirstServe ("1");
           currentPoint.setmServeError ("1");
           mcBinding.tvFaultTracker.setText (faultTrue);
         }
-        else {
+        else
+        {
           currentPoint.setmResult ("Double Fault");
           mcBinding.tvFaultTracker.setText (faultFalse);
-          if (currentServer.equals (main.playerOne)) {
+          if (currentServer.equals (main.playerOne))
+          {
             pointUpdate (main.playerTwo);
-          } else {
+          }
+          else
+          {
             pointUpdate (main.playerOne);
           }
         }
@@ -272,7 +286,8 @@ public class ScoringSystemFragment extends Fragment
   {
     super.onDestroyView ();
     mcBinding = null;
-    if (mcObserver != null) {
+    if (mcObserver != null)
+    {
       main.theMatch.getUiState ().removeObserver (mcObserver);
     }
   }
@@ -283,13 +298,15 @@ public class ScoringSystemFragment extends Fragment
    * @param thePoint - the point to decide for
    * @return true if is a duece
    */
-  private Boolean isDeuce (Point thePoint) {
+  private Boolean isDeuce (Point thePoint)
+  {
     Boolean isDeuce = false;
     int p1GameScore = thePoint.getmPOneGameScore ();
     int p2GameScore = thePoint.getmPTwoGameScore ();
     int gameScoreDiff = p1GameScore - p2GameScore;
 
-    if ((p1GameScore >= 3 || p2GameScore >= 3) && gameScoreDiff == 0) {
+    if ((p1GameScore >= 3 || p2GameScore >= 3) && gameScoreDiff == 0)
+    {
       isDeuce = true;
     }
 
@@ -302,33 +319,42 @@ public class ScoringSystemFragment extends Fragment
    * @param thePoint - the point to decide for
    * @return true if is a breakpoint
    */
-  private Boolean isBreakpoint (Point thePoint) {
+  private Boolean isBreakpoint (Point thePoint)
+  {
     Boolean isBreakpoint = false;
-    currentSet = main.theMatch.getmSets ().get
-        (main.theMatch.getmSets ().size () - 1);
-    currentGame = currentSet.getmGames ().get
-        (currentSet.getmGames ().size () - 1);
+    currentSet = main.theMatch.getmSets ()
+        .get (main.theMatch.getmSets ().size () - 1);
+    currentGame = currentSet.getmGames ()
+        .get (currentSet.getmGames ().size () - 1);
     Player currentServer = currentGame.getmServer ();
     int p1GameScore = thePoint.getmPOneGameScore ();
     int p2GameScore = thePoint.getmPTwoGameScore ();
     int gameScoreDiff = p1GameScore - p2GameScore;
 
     //if player 1 serving
-    if (currentServer.equals (main.playerOne) && p2GameScore >= 3) {
+    if (currentServer.equals (main.playerOne) && p2GameScore >= 3)
+    {
       //check for advantage
-      if (main.theFormat.getMbAdvantage () && gameScoreDiff == -1) {
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == -1)
+      {
         isBreakpoint = true;
-      } else if (p2GameScore != 4) {
+      }
+      else if (p2GameScore != 4)
+      {
         isBreakpoint = true;
       }
     }
 
     //if player 2 serving
-    if (currentServer.equals (main.playerTwo) && p1GameScore >= 3) {
+    if (currentServer.equals (main.playerTwo) && p1GameScore >= 3)
+    {
       //check for advantage
-      if (main.theFormat.getMbAdvantage () && gameScoreDiff == 1) {
+      if (main.theFormat.getMbAdvantage () && gameScoreDiff == 1)
+      {
         isBreakpoint = true;
-      } else if (p1GameScore != 4) {
+      }
+      else if (p1GameScore != 4)
+      {
         isBreakpoint = true;
       }
     }
@@ -338,26 +364,30 @@ public class ScoringSystemFragment extends Fragment
 
   /**
    * setup score display
-   *
    */
-  private void scoreSetup () {
+  private void scoreSetup ()
+  {
     ArrayList<Integer> p1SetScores = new ArrayList<> ();
     ArrayList<Integer> p2SetScores = new ArrayList<> ();
     String serverName = "Server: ";
-    if (!main.theMatch.getmSets ().isEmpty ()) {
+    if (!main.theMatch.getmSets ().isEmpty ())
+    {
       serverName += currentServer.getmName ();
     }
     String faultValue = "Fault: false";
 
     //setup set score display
-    if (main.theFormat != null && main.theFormat.getmNumSets () != null) {
-      for (Set set : main.theMatch.getmSets ()) {
+    if (main.theFormat != null && main.theFormat.getmNumSets () != null)
+    {
+      for (Set set : main.theMatch.getmSets ())
+      {
         Game finalGame = set.getmGames ().get (set.getmGames ().size () - 1);
         p1SetScores.add (finalGame.getmPOneSetScore ());
         p2SetScores.add (finalGame.getmPTwoSetScore ());
       }
 
-      for (int i = p1SetScores.size (); i < main.theFormat.getmNumSets (); i++) {
+      for (int i = p1SetScores.size (); i < main.theFormat.getmNumSets (); i++)
+      {
         p1SetScores.add (0);
         p2SetScores.add (0);
       }
@@ -370,8 +400,8 @@ public class ScoringSystemFragment extends Fragment
       p2ScoreDisplayBuilder.append (main.playerTwo.getmName ());
       p2ScoreDisplayBuilder.append (" : ");
 
-      for (int i = 0; i < main.theFormat.getmNumSets () - 1;
-           i++) {
+      for (int i = 0; i < main.theFormat.getmNumSets () - 1; i++)
+      {
         p1ScoreDisplayBuilder.append (p1SetScores.get (i)).append (" - ");
         p2ScoreDisplayBuilder.append (p2SetScores.get (i)).append (" - ");
       }
@@ -394,31 +424,44 @@ public class ScoringSystemFragment extends Fragment
    *
    * @param thePoint - the point to change to button values to match
    */
-  private void buttonSetup (Point thePoint) {
+  private void buttonSetup (Point thePoint)
+  {
     int p1Score = thePoint.getmPOneGameScore ();
     int p2Score = thePoint.getmPTwoGameScore ();
     int scoreDiff = p1Score - p2Score;
     ArrayList<Integer> pointArray = new ArrayList<> ();
-    pointArray.add(0);
-    pointArray.add(15);
-    pointArray.add(30);
-    pointArray.add(40);
+    pointArray.add (0);
+    pointArray.add (15);
+    pointArray.add (30);
+    pointArray.add (40);
 
-    if (p1Score <= 2 || p2Score <= 2) {
-      if (p1Score >= 4 || p2Score >= 4) {
+    if (p1Score <= 2 || p2Score <= 2)
+    {
+      if (p1Score >= 4 || p2Score >= 4)
+      {
         mcBinding.btnP1ManScore.setText (String.valueOf (0));
         mcBinding.btnP2ManScore.setText (String.valueOf (0));
-      } else {
-        mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (p1Score)));
-        mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (p2Score)));
       }
-    } else if (scoreDiff >= 1) {
+      else
+      {
+        mcBinding.btnP1ManScore.setText (
+            String.valueOf (pointArray.get (p1Score)));
+        mcBinding.btnP2ManScore.setText (
+            String.valueOf (pointArray.get (p2Score)));
+      }
+    }
+    else if (scoreDiff >= 1)
+    {
       mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (3)));
       mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (2)));
-    } else if (scoreDiff <= -1) {
+    }
+    else if (scoreDiff <= -1)
+    {
       mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (2)));
       mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (3)));
-    } else {
+    }
+    else
+    {
       mcBinding.btnP1ManScore.setText (String.valueOf (pointArray.get (3)));
       mcBinding.btnP2ManScore.setText (String.valueOf (pointArray.get (3)));
     }
@@ -426,53 +469,59 @@ public class ScoringSystemFragment extends Fragment
 
   /**
    * update points and reset previous and current
-   *
    */
-  private void updatePoints () {
+  private void updatePoints ()
+  {
     Boolean gameCompleted;
     gameCompleted = main.theMatch.addPoint (currentPoint);
     previousPoint = currentPoint;
     currentPoint = new Point (previousPoint.getmPointNumber () + 1,
         previousPoint.getmPointIndex () + 1);
-    if (gameCompleted) {
+    if (gameCompleted)
+    {
       previousPoint = new Point (-1, previousPoint.getmPointIndex ());
       previousPoint.setmPOneGameScore (0);
       previousPoint.setmPTwoGameScore (0);
-      currentSet = main.theMatch.getmSets ().get
-          (main.theMatch.getmSets ().size () - 1);
-      currentGame = currentSet.getmGames ().get
-          (currentSet.getmGames ().size () - 1);
+      currentSet = main.theMatch.getmSets ()
+          .get (main.theMatch.getmSets ().size () - 1);
+      currentGame = currentSet.getmGames ()
+          .get (currentSet.getmGames ().size () - 1);
       scoreSetup ();
       currentServer = currentGame.getmServer ();
-      if (main.theMatch.getMbMatchComplete ()) {
-        CharSequence text = "Match Completed, buttons will no longer update "
-            + "match";
+      if (main.theMatch.getMbMatchComplete ())
+      {
+        CharSequence text =
+            "Match Completed, buttons will no longer update " + "match";
         int duration = Toast.LENGTH_SHORT;
 
-        Toast toast = Toast.makeText(main, text, duration);
-        toast.show();
+        Toast toast = Toast.makeText (main, text, duration);
+        toast.show ();
       }
-      if (currentServer.equals (main.playerOne)) {
+      if (currentServer.equals (main.playerOne))
+      {
         nonServer = main.playerTwo;
-      } else {
+      }
+      else
+      {
         nonServer = main.playerOne;
       }
     }
     buttonSetup (previousPoint);
   }
 
-
   /**
    * update point data before being inserted to db
-   *
    */
-  private void pointUpdate (Player pointWinner) {
-    if (pointWinner.equals (main.playerOne)) {
+  private void pointUpdate (Player pointWinner)
+  {
+    if (pointWinner.equals (main.playerOne))
+    {
       currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore () + 1);
       currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore ());
       currentPoint.setmPointWinner (main.playerOne);
     }
-    else {
+    else
+    {
       currentPoint.setmPOneGameScore (previousPoint.getmPOneGameScore ());
       currentPoint.setmPTwoGameScore (previousPoint.getmPTwoGameScore () + 1);
       currentPoint.setmPointWinner (main.playerTwo);

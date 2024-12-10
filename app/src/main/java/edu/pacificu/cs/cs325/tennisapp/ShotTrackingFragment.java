@@ -28,11 +28,12 @@ public class ShotTrackingFragment extends Fragment
   }
 
   @Override
-  public View onCreateView (LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+  public View onCreateView (LayoutInflater inflater, ViewGroup container,
+      Bundle savedInstanceState)
   {
-    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentShotTrackingBinding.inflate(
-        getLayoutInflater());
-    View view = mcBinding.getRoot();
+    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+        FragmentShotTrackingBinding.inflate (getLayoutInflater ());
+    View view = mcBinding.getRoot ();
     return view;
   }
 

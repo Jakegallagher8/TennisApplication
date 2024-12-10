@@ -24,23 +24,22 @@ public class TennisDBDAO
   /**
    * constructor for the TennisDBDAO class
    * Does not initiate the connection because that is what open is for
-   *
    */
-  public TennisDBDAO (){
+  public TennisDBDAO ()
+  {
 
   }
 
   /**
    * opens the database connection
-   *
    */
   //add open and close functions
-  public void openDB () {
+  public void openDB ()
+  {
     try
     {
-      dbConn = DriverManager.getConnection
-          ("jdbc:mysql://10.0.2.2:3306/TennisDB","root",
-              "mariadb");
+      dbConn = DriverManager.getConnection (
+          "jdbc:mysql://10.0.2.2:3306/TennisDB", "root", "mariadb");
       //Class.forName("org.mysql.jdbc.Driver");
     }
     catch (SQLException e)
@@ -51,9 +50,9 @@ public class TennisDBDAO
 
   /**
    * closes the database connection
-   *
    */
-  public void closeDB () {
+  public void closeDB ()
+  {
     try
     {
       dbConn.close ();
@@ -73,13 +72,15 @@ public class TennisDBDAO
   public int getFormatID (MatchFormat theFormat)
   {
     int ID = 0;
-    try {
+    try
+    {
       String sql = "SELECT FormatID FROM `MatchFormat` WHERE MatchType = ?";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, theFormat.getmFormatName ());
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        ID = resultSet.getInt("FormatID");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, theFormat.getmFormatName ());
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        ID = resultSet.getInt ("FormatID");
       }
 
     }
@@ -97,29 +98,31 @@ public class TennisDBDAO
    * @param theFormat - the format to insert
    * @return the format's ID
    */
-  public int insertFormat (MatchFormat theFormat) {
+  public int insertFormat (MatchFormat theFormat)
+  {
     int ID = 0;
-    try {
+    try
+    {
       String sql = "CALL InsertFormat(?,?,?,?,?,?,?,?,?,?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, theFormat.getmFormatName ());
-      statement.setString(2, theFormat.getmDescription ());
-      statement.setInt(3, theFormat.getmNumSets ());
-      statement.setBoolean(4, theFormat.getMbAdvantage ());
-      statement.setInt(5, theFormat.getmGamesInSet ());
-      statement.setInt(6, theFormat.getmTibreakTo ());
-      statement.setString(7, theFormat.getmCode ());
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, theFormat.getmFormatName ());
+      statement.setString (2, theFormat.getmDescription ());
+      statement.setInt (3, theFormat.getmNumSets ());
+      statement.setBoolean (4, theFormat.getMbAdvantage ());
+      statement.setInt (5, theFormat.getmGamesInSet ());
+      statement.setInt (6, theFormat.getmTibreakTo ());
+      statement.setString (7, theFormat.getmCode ());
       //The two is total players in the format.
       //I refuse to develop for 4 players per match
-      statement.setInt(8, 2);
+      statement.setInt (8, 2);
       //Threshold is ambiguous and never used so I ignore it
-      statement.setInt(9, 1);
+      statement.setInt (9, 1);
       //has decider is ambiguous and never used so I ignore it
       statement.setBoolean (10, false);
       //has decider is ambiguous and never used so I ignore it
       statement.setInt (11, 0);
       statement.setBoolean (12, theFormat.getMbSuperTiebreak ());
-      statement.executeQuery();
+      statement.executeQuery ();
     }
     catch (SQLException e)
     {
@@ -127,7 +130,7 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    ID = getFormatID(theFormat);
+    ID = getFormatID (theFormat);
 
     return ID;
   }
@@ -138,15 +141,18 @@ public class TennisDBDAO
    * @param PlayerName - name of the player who's id is needed
    * @return the Player's ID
    */
-  public int getPlayerID (String PlayerName) {
+  public int getPlayerID (String PlayerName)
+  {
     int ID = 0;
-    try {
+    try
+    {
       String sql = "SELECT PlayerID FROM Player WHERE Name = ?";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, PlayerName);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        ID = resultSet.getInt("PlayerID");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, PlayerName);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        ID = resultSet.getInt ("PlayerID");
       }
 
     }
@@ -163,16 +169,19 @@ public class TennisDBDAO
    * @param playerID - id of the player who's team is needed
    * @return the Player's team
    */
-  public String getPlayerTeam (int playerID) {
+  public String getPlayerTeam (int playerID)
+  {
     String info = "no data returned";
-    try {
+    try
+    {
       String sql = "SELECT Team.Name FROM Player, Team WHERE PlayerID = ? "
           + "AND Player.TeamID = Team.TeamID LIMIT 1";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, playerID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        info = resultSet.getString("Name");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, playerID);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        info = resultSet.getString ("Name");
       }
     }
     catch (SQLException e)
@@ -189,16 +198,20 @@ public class TennisDBDAO
    * @param playerID - id of the player who's team is needed
    * @return the Player's handedness
    */
-  public String getPlayerHandedness (int playerID) {
+  public String getPlayerHandedness (int playerID)
+  {
     String info = "no data returned";
-    try {
-      String sql = "SELECT Handedness.Name FROM Player, Handedness WHERE PlayerID = ? "
-          + "AND Player.HandednessID = Handedness.HandednessID LIMIT 1";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, playerID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        info = resultSet.getString("Name");
+    try
+    {
+      String sql =
+          "SELECT Handedness.Name FROM Player, Handedness WHERE PlayerID = ? "
+              + "AND Player.HandednessID = Handedness.HandednessID LIMIT 1";
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, playerID);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        info = resultSet.getString ("Name");
       }
     }
     catch (SQLException e)
@@ -215,15 +228,18 @@ public class TennisDBDAO
    * @param playerID - id of the player who's year is needed
    * @return the Player's year
    */
-  public int getPlayerYear (int playerID) {
+  public int getPlayerYear (int playerID)
+  {
     int info = 0;
-    try {
+    try
+    {
       String sql = "SELECT Year FROM Player WHERE PlayerID = ? LIMIT 1";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, playerID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        info = resultSet.getInt("Year");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, playerID);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        info = resultSet.getInt ("Year");
       }
     }
     catch (SQLException e)
@@ -240,14 +256,16 @@ public class TennisDBDAO
    * @param thePlayer - Player to insert
    * @return the player's ID
    */
-  public int insertPlayer (Player thePlayer) {
+  public int insertPlayer (Player thePlayer)
+  {
     int ID = 0;
     String Null = null;
-    try {
+    try
+    {
       String sql = "CALL InsertPLayer (?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, thePlayer.getmName ());
-      statement.executeQuery();
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, thePlayer.getmName ());
+      statement.executeQuery ();
 
     }
     catch (SQLException e)
@@ -258,22 +276,23 @@ public class TennisDBDAO
 
     ID = getPlayerID (thePlayer.getmName ());
 
-    try {
+    try
+    {
       String sql = "CALL UpdatePlayerMisc2 (?,?,?,?,?,?,?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, ID);
-      statement.setString(2, thePlayer.getmRank ());
-      statement.setString(3, thePlayer.getmTeam ());
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, ID);
+      statement.setString (2, thePlayer.getmRank ());
+      statement.setString (3, thePlayer.getmTeam ());
       //this is to enter entry and we dont use that
-      statement.setString(4, Null);
-      statement.setString(5, thePlayer.getmHandedness ());
-      statement.setString(6, thePlayer.getmIOC ());
+      statement.setString (4, Null);
+      statement.setString (5, thePlayer.getmHandedness ());
+      statement.setString (6, thePlayer.getmIOC ());
       //both of the following values have to do with tourney stuff
       //we dont do tourney stuff here
       statement.setInt (7, 0);
       statement.setInt (8, 0);
-      statement.setInt (9,thePlayer.getmYear ());
-      statement.executeQuery();
+      statement.setInt (9, thePlayer.getmYear ());
+      statement.executeQuery ();
 
     }
     catch (SQLException e)
@@ -291,16 +310,19 @@ public class TennisDBDAO
    * @param theMatch - the match to retrieve the ID of
    * @return the match's ID
    */
-  public int getMatchID (Match theMatch) {
+  public int getMatchID (Match theMatch)
+  {
     int ID = 0;
 
-    try {
+    try
+    {
       String sql = "SELECT MatchID FROM TennisMatch WHERE MUID = ?";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, theMatch.getmMUID ());
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        ID = resultSet.getInt("MatchID");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, theMatch.getmMUID ());
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        ID = resultSet.getInt ("MatchID");
       }
 
     }
@@ -317,7 +339,8 @@ public class TennisDBDAO
    * @param theMatch - Match to insert
    * @return the match's ID
    */
-  public int insertMatch (Match theMatch) {
+  public int insertMatch (Match theMatch)
+  {
     int ID = 0;
     insertFormat (theMatch.getmMatchFormat ());
     int formatID = getFormatID (theMatch.getmMatchFormat ());
@@ -325,13 +348,14 @@ public class TennisDBDAO
     int playerTwoID = insertPlayer (theMatch.getmParticipants ().get (1));
     int winnerID = getPlayerID (theMatch.getmMatchWinner ().getmName ());
 
-    try {
+    try
+    {
       String sql = "CALL InsertMatch (?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt (1, theMatch.getmMUID());
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, theMatch.getmMUID ());
       statement.setDate (2, theMatch.getmDate ());
       statement.setInt (3, formatID);
-      statement.executeQuery();
+      statement.executeQuery ();
 
     }
     catch (SQLException e)
@@ -342,16 +366,16 @@ public class TennisDBDAO
 
     ID = getMatchID (theMatch);
 
-    try {
+    try
+    {
       String sql = "CALL InsertMatchData (?,?,?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, ID);
       statement.setInt (2, theMatch.getmPOneFinalScore ());
       statement.setInt (3, theMatch.getmPTwoFinalScore ());
       statement.setInt (4, winnerID);
-      statement.setString (5,
-          String.valueOf (theMatch.getmScoreboard ()));
-      statement.executeQuery();
+      statement.setString (5, String.valueOf (theMatch.getmScoreboard ()));
+      statement.executeQuery ();
 
     }
     catch (SQLException e)
@@ -360,16 +384,18 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       int count = 0;
-      for (Player temp : theMatch.getmParticipants ()) {
+      for (Player temp : theMatch.getmParticipants ())
+      {
         int playerID = getPlayerID (temp.getmName ());
         String sql = "CALL InsertMatchPlayer (?,?,?)";
-        PreparedStatement statement = dbConn.prepareStatement(sql);
+        PreparedStatement statement = dbConn.prepareStatement (sql);
         statement.setInt (1, ID);
         statement.setInt (2, playerID);
         statement.setInt (3, count);
-        statement.executeQuery();
+        statement.executeQuery ();
         count++;
       }
 
@@ -379,7 +405,8 @@ public class TennisDBDAO
       Log.d (LOG_TAG, "cannot insert player to match");
       throw new RuntimeException (e);
     }
-    for (Set temp : theMatch.getmSets ()) {
+    for (Set temp : theMatch.getmSets ())
+    {
       insertSet (temp, theMatch);
     }
 
@@ -389,23 +416,26 @@ public class TennisDBDAO
   /**
    * get a setID
    *
-   * @param theSet - the set to retrieve the ID of
+   * @param theSet   - the set to retrieve the ID of
    * @param theMatch - the match the set is in
    * @return the set's ID
    */
-  public int getSetID (Set theSet, Match theMatch) {
+  public int getSetID (Set theSet, Match theMatch)
+  {
     int ID = 0;
     int matchID = getMatchID (theMatch);
 
-    try {
+    try
+    {
       String sql = "SELECT SetID FROM TennisSet WHERE SetNumInMatch = ?"
           + " AND MatchID = ?";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(2, matchID);
-      statement.setInt(1, theSet.getmSetNumInMatch ());
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        ID = resultSet.getInt("SetID");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (2, matchID);
+      statement.setInt (1, theSet.getmSetNumInMatch ());
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        ID = resultSet.getInt ("SetID");
       }
 
     }
@@ -420,20 +450,22 @@ public class TennisDBDAO
   /**
    * insert a set to the database
    *
-   * @param theSet - the set to enter
+   * @param theSet   - the set to enter
    * @param theMatch - the match the set is from
    * @return the id of the set
    */
-  public int insertSet (Set theSet, Match theMatch) {
+  public int insertSet (Set theSet, Match theMatch)
+  {
     int ID = 0;
     int matchID = getMatchID (theMatch);
 
-    try {
+    try
+    {
       String sql = "CALL InsertSet (?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, matchID);
-      statement.setInt(2, theSet.getmSetNumInMatch ());
-      statement.executeQuery();
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, matchID);
+      statement.setInt (2, theSet.getmSetNumInMatch ());
+      statement.executeQuery ();
     }
     catch (SQLException e)
     {
@@ -443,7 +475,8 @@ public class TennisDBDAO
 
     ID = getSetID (theSet, theMatch);
 
-    for (Game temp : theSet.getmGames ()) {
+    for (Game temp : theSet.getmGames ())
+    {
       insertGame (temp, theSet, theMatch);
     }
 
@@ -453,30 +486,31 @@ public class TennisDBDAO
   /**
    * get a gameID
    *
-   * @param theGame - the game to retrieve the ID of
-   * @param theSet - the set the game is in
+   * @param theGame  - the game to retrieve the ID of
+   * @param theSet   - the set the game is in
    * @param theMatch - the match the game is in
    * @return the game's ID
    */
-  public int getGameID (Game theGame, Set theSet, Match theMatch) {
+  public int getGameID (Game theGame, Set theSet, Match theMatch)
+  {
     int ID = 0;
     int matchID = getMatchID (theMatch);
     int setID = getSetID (theSet, theMatch);
 
-    try {
-      String sql = "SELECT GameID "
-          + "FROM TennisGame, TennisSet "
+    try
+    {
+      String sql = "SELECT GameID " + "FROM TennisGame, TennisSet "
           + "WHERE TennisGame.SetID = TennisSet.SetID "
-          + "AND TennisSet.MatchID = ? "
-          + "AND GameInSetNum = ? "
+          + "AND TennisSet.MatchID = ? " + "AND GameInSetNum = ? "
           + "AND TennisGame.SetID = ?";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, matchID);
-      statement.setInt(2, theGame.getmGameInSetNum ());
-      statement.setInt(3, setID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        ID = resultSet.getInt("GameID");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, matchID);
+      statement.setInt (2, theGame.getmGameInSetNum ());
+      statement.setInt (3, setID);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        ID = resultSet.getInt ("GameID");
       }
 
     }
@@ -490,23 +524,25 @@ public class TennisDBDAO
   /**
    * insert a game to the database
    *
-   * @param theGame - the game to enter
-   * @param theSet - the set the game is from
+   * @param theGame  - the game to enter
+   * @param theSet   - the set the game is from
    * @param theMatch - the match the game is from
    * @return the id of the game
    */
-  public int insertGame (Game theGame, Set theSet, Match theMatch) {
+  public int insertGame (Game theGame, Set theSet, Match theMatch)
+  {
     int ID = 0;
     int serverID = getPlayerID (theGame.getmServer ().getmName ());
     int setID = getSetID (theSet, theMatch);
 
-    try {
+    try
+    {
       String sql = "CALL InsertGame (?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, setID);
-      statement.setInt(2, serverID);
-      statement.setInt(3, theGame.getmGameInSetNum ());
-      statement.executeQuery();
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, setID);
+      statement.setInt (2, serverID);
+      statement.setInt (3, theGame.getmGameInSetNum ());
+      statement.executeQuery ();
     }
     catch (SQLException e)
     {
@@ -516,7 +552,8 @@ public class TennisDBDAO
 
     ID = getGameID (theGame, theSet, theMatch);
 
-    for (Point temp : theGame.getmPoints ()) {
+    for (Point temp : theGame.getmPoints ())
+    {
       insertPoint (temp, temp.getmPointWinner (), ID);
     }
 
@@ -527,32 +564,32 @@ public class TennisDBDAO
    * insert a point to the database
    *
    * @param thePoint - the point to enter
-   * @param winner - the winner of the point
-   * @param GameID - the Game the point is in
+   * @param winner   - the winner of the point
+   * @param GameID   - the Game the point is in
    */
-  public void insertPoint (Point thePoint, Player winner, int GameID) {
+  public void insertPoint (Point thePoint, Player winner, int GameID)
+  {
     int WinnerID = getPlayerID (winner.getmName ());
-    try {
+    try
+    {
       String sql = "CALL InsertPoint (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, thePoint.getmPOneGameScore ());
-      statement.setInt(2, thePoint.getmPTwoGameScore ());
-      statement.setInt(3, thePoint.getmPointNumber ());
-      statement.setInt(4, thePoint.getmPointIndex ());
-      statement.setDate(5, thePoint.getmUts ());
-      statement.setInt(6, WinnerID);
-      statement.setInt(7,GameID);
-      statement.setString(8,String.valueOf
-          (thePoint.getmTennisCode ()));
-      statement.setString(9,String.valueOf (thePoint.getmResult ()));
-      statement.setString(10, thePoint.getmStroke ());
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, thePoint.getmPOneGameScore ());
+      statement.setInt (2, thePoint.getmPTwoGameScore ());
+      statement.setInt (3, thePoint.getmPointNumber ());
+      statement.setInt (4, thePoint.getmPointIndex ());
+      statement.setDate (5, thePoint.getmUts ());
+      statement.setInt (6, WinnerID);
+      statement.setInt (7, GameID);
+      statement.setString (8, String.valueOf (thePoint.getmTennisCode ()));
+      statement.setString (9, String.valueOf (thePoint.getmResult ()));
+      statement.setString (10, thePoint.getmStroke ());
       statement.setString (11, thePoint.getmFirstServe ());
       statement.setString (12, thePoint.getmServeError ());
-      statement.setString (13, String.valueOf
-          (thePoint.getmHand ()));
+      statement.setString (13, String.valueOf (thePoint.getmHand ()));
       statement.setBoolean (14, thePoint.getmBreakPoint ());
       statement.setBoolean (15, thePoint.getmDeuce ());
-      statement.executeQuery();
+      statement.executeQuery ();
     }
     catch (SQLException e)
     {
@@ -567,15 +604,18 @@ public class TennisDBDAO
    *
    * @param PlayerID - the player's ID
    */
-  public String getPlayerName (int PlayerID) {
+  public String getPlayerName (int PlayerID)
+  {
     String info = "no data returned";
-    try {
+    try
+    {
       String sql = "SELECT Name FROM Player WHERE PlayerID = ? LIMIT 1";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setInt(1, PlayerID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
-        info = resultSet.getString("name");
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setInt (1, PlayerID);
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
+        info = resultSet.getString ("name");
       }
     }
     catch (SQLException e)
@@ -593,18 +633,21 @@ public class TennisDBDAO
    * @param numMatches - the number of matches to grab
    * @return an arraylist of match ids
    */
-  public ArrayList<Integer> getPlayerMatches (String PlayerName, int numMatches) {
+  public ArrayList<Integer> getPlayerMatches (String PlayerName, int numMatches)
+  {
     ArrayList<Integer> matchList = new ArrayList<> ();
     int startIndex = 0;
-    try {
+    try
+    {
       String sql = "CALL searchPlayerOne (?, ?, ?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, PlayerName);
-      statement.setInt(2,startIndex);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, PlayerName);
+      statement.setInt (2, startIndex);
       statement.setInt (3, numMatches);
-      ResultSet resultSet = statement.executeQuery();
-      while (resultSet.next()) {
-        matchList.add (resultSet.getInt("TennisMatch.MatchID"));
+      ResultSet resultSet = statement.executeQuery ();
+      while (resultSet.next ())
+      {
+        matchList.add (resultSet.getInt ("TennisMatch.MatchID"));
       }
     }
     catch (SQLException e)
@@ -612,15 +655,17 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "CALL relSearchPlayerTwo (?, ?, ?)";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
-      statement.setString(1, PlayerName);
-      statement.setInt(2,startIndex);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
+      statement.setString (1, PlayerName);
+      statement.setInt (2, startIndex);
       statement.setInt (3, numMatches);
-      ResultSet resultSet = statement.executeQuery();
-      while (resultSet.next()) {
-        matchList.add (resultSet.getInt("TennisMatch.MatchID"));
+      ResultSet resultSet = statement.executeQuery ();
+      while (resultSet.next ())
+      {
+        matchList.add (resultSet.getInt ("TennisMatch.MatchID"));
       }
     }
     catch (SQLException e)
@@ -630,25 +675,29 @@ public class TennisDBDAO
 
     return matchList;
   }
+
   /**
    * gets a players first serve percentage
    *
-   * @param matchID - the id of the match to pull stats for
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the first serve percent for a player in one match
    */
-  public double getServePercentMatch (int matchID, int playerID) {
+  public double getServePercentMatch (int matchID, int playerID)
+  {
     ArrayList<Integer> matchStats = new ArrayList<> ();
     double servePercent = -1.0;
     double failedServe;
     double totalServe;
-    try {
+    try
+    {
       String sql = "Select pointsServeFailMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         matchStats.add (resultSet.getInt ("t"));
       }
     }
@@ -657,13 +706,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "Select pointsServedMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         matchStats.add (resultSet.getInt ("t"));
       }
     }
@@ -673,12 +724,14 @@ public class TennisDBDAO
     }
 
     failedServe = matchStats.get (0);
-    totalServe = matchStats.get(1);
+    totalServe = matchStats.get (1);
 
-    if (totalServe != 0) {
+    if (totalServe != 0)
+    {
       servePercent = 1 - (failedServe / totalServe);
     }
-    else  {
+    else
+    {
       servePercent = 1 - (failedServe / (totalServe + 1));
     }
 
@@ -688,21 +741,24 @@ public class TennisDBDAO
   /**
    * gets a players with lead percentage
    *
-   * @param matchID - the id of the match to pull stats for
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the percent of points won while in the lead
    */
-  public double getLeadPercentMatch (int matchID, int playerID) {
+  public double getLeadPercentMatch (int matchID, int playerID)
+  {
     double leadPercent = -1.0;
     double leadWon = 0;
     double leadTotal = 0;
-    try {
+    try
+    {
       String sql = "Select withLeadWonMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         leadWon = resultSet.getInt ("t");
       }
     }
@@ -711,13 +767,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "Select withLeadTotalMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         leadTotal = resultSet.getInt ("t");
       }
     }
@@ -726,33 +784,39 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    if (leadTotal != 0) {
+    if (leadTotal != 0)
+    {
       leadPercent = (leadWon / leadTotal);
     }
-    else  {
+    else
+    {
       leadPercent = (leadWon / (leadTotal + 1));
     }
 
     return leadPercent;
   }
+
   /**
    * gets a players with tight percentage
    *
-   * @param matchID - the id of the match to pull stats for
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the percent of points won while in the tight
    */
-  public double getTightPercentMatch (int matchID, int playerID) {
+  public double getTightPercentMatch (int matchID, int playerID)
+  {
     double tightPercent = -1.0;
     double tightWon = 0;
     double tightTotal = 0;
-    try {
+    try
+    {
       String sql = "Select withTightWonMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         tightWon = resultSet.getInt ("t");
       }
     }
@@ -761,13 +825,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "Select withTightTotalMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         tightTotal = resultSet.getInt ("t");
       }
     }
@@ -776,10 +842,12 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    if (tightTotal != 0) {
+    if (tightTotal != 0)
+    {
       tightPercent = (tightWon / tightTotal);
     }
-    else  {
+    else
+    {
       tightPercent = (tightWon / (tightTotal + 1));
     }
 
@@ -789,21 +857,24 @@ public class TennisDBDAO
   /**
    * gets a players with Behind percentage
    *
-   * @param matchID - the id of the match to pull stats for
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the percent of points won while behind
    */
-  public double getBehindPercentMatch (int matchID, int playerID) {
+  public double getBehindPercentMatch (int matchID, int playerID)
+  {
     double behindPercent = -1.0;
     double behindWon = 0;
     double behindTotal = 0;
-    try {
+    try
+    {
       String sql = "Select withBehindWonMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         behindWon = resultSet.getInt ("t");
       }
     }
@@ -812,13 +883,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "Select withBehindTotalMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         behindTotal = resultSet.getInt ("t");
       }
     }
@@ -827,10 +900,12 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    if (behindTotal != 0) {
+    if (behindTotal != 0)
+    {
       behindPercent = (behindWon / behindTotal);
     }
-    else  {
+    else
+    {
       behindPercent = (behindWon / (behindTotal + 1));
     }
 
@@ -839,21 +914,25 @@ public class TennisDBDAO
 
   /**
    * gets a players with breakpoint percentage
-   * @param matchID - the id of the match to pull stats for
+   *
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the percent of breakpoint points won
    */
-  public double getBreakpointPercentMatch (int matchID, int playerID) {
+  public double getBreakpointPercentMatch (int matchID, int playerID)
+  {
     double breakpointPercent = -1.0;
     double breakpointWon = 0;
     double breakpointTotal = 0;
-    try {
+    try
+    {
       String sql = "select breakPointsServedWonMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         breakpointWon = resultSet.getInt ("t");
       }
     }
@@ -862,13 +941,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "Select breakPointsServedMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         breakpointTotal = resultSet.getInt ("t");
       }
     }
@@ -877,10 +958,12 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    if (breakpointTotal != 0) {
+    if (breakpointTotal != 0)
+    {
       breakpointPercent = (breakpointWon / breakpointTotal);
     }
-    else  {
+    else
+    {
       breakpointPercent = (breakpointWon / (breakpointTotal + 1));
     }
 
@@ -889,21 +972,25 @@ public class TennisDBDAO
 
   /**
    * gets a players with deucepoint percentage
-   * @param matchID - the id of the match to pull stats for
+   *
+   * @param matchID  - the id of the match to pull stats for
    * @param playerID - ID of player to get stats for
    * @return the percent of deuce points won
    */
-  public double getDeucePercentMatch (int matchID, int playerID) {
+  public double getDeucePercentMatch (int matchID, int playerID)
+  {
     double deucePercent = -1.0;
     double deuceWon = 0;
     double deuceTotal = 0;
-    try {
+    try
+    {
       String sql = "Select deucePointsMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         deuceTotal = resultSet.getInt ("t");
       }
     }
@@ -912,13 +999,15 @@ public class TennisDBDAO
       throw new RuntimeException (e);
     }
 
-    try {
+    try
+    {
       String sql = "select deucePointsWonMatch (?, ?) as t";
-      PreparedStatement statement = dbConn.prepareStatement(sql);
+      PreparedStatement statement = dbConn.prepareStatement (sql);
       statement.setInt (1, playerID);
       statement.setInt (2, matchID);
-      ResultSet resultSet = statement.executeQuery();
-      if (resultSet.next()) {
+      ResultSet resultSet = statement.executeQuery ();
+      if (resultSet.next ())
+      {
         deuceWon = resultSet.getInt ("t");
       }
     }
@@ -928,10 +1017,12 @@ public class TennisDBDAO
     }
 
     //handle division by 0
-    if (deuceTotal != 0) {
+    if (deuceTotal != 0)
+    {
       deucePercent = (deuceWon / deuceTotal);
     }
-    else  {
+    else
+    {
       deucePercent = (deuceWon / (deuceTotal + 1));
     }
 

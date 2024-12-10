@@ -18,7 +18,7 @@ public class Set
   /**
    * constructor for the Game class
    *
-   * @param mSetNumInMatch - set num in match
+   * @param mSetNumInMatch  - set num in match
    * @param mPOneMatchScore - player one score in current match
    * @param mPTwoMatchScore - player two score in current match
    */
@@ -36,7 +36,8 @@ public class Set
    * @param mPOneMatchScore - player one score in current match
    * @param mPTwoMatchScore - player two score in current match
    */
-  public void setConclusion (int mPOneMatchScore, int mPTwoMatchScore) {
+  public void setConclusion (int mPOneMatchScore, int mPTwoMatchScore)
+  {
     this.mPOneMatchScore = mPOneMatchScore;
     this.mPTwoMatchScore = mPTwoMatchScore;
   }
@@ -106,7 +107,8 @@ public class Set
    *
    * @param gameAdd - the game to add
    */
-  public void addGame (Game gameAdd) {
+  public void addGame (Game gameAdd)
+  {
     mGames.add (gameAdd);
   }
 
@@ -115,7 +117,8 @@ public class Set
    *
    * @return the game removed
    */
-  public Game removePoint () {
+  public Game removePoint ()
+  {
     return mGames.remove (mGames.size () - 1);
   }
 }

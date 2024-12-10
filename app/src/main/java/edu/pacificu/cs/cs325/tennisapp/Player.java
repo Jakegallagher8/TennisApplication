@@ -37,6 +37,7 @@ public class Player
   {
     return mName;
   }
+
   /**
    * setter for player Name
    *
@@ -46,6 +47,7 @@ public class Player
   {
     this.mName = mName;
   }
+
   /**
    * getter for player picture
    *
@@ -65,6 +67,7 @@ public class Player
   {
     this.mPicture = mPicture;
   }
+
   /**
    * getter for player Year
    *
@@ -84,6 +87,7 @@ public class Player
   {
     this.mYear = mYear;
   }
+
   /**
    * getter for player Team
    *
@@ -123,6 +127,7 @@ public class Player
   {
     this.mRank = mRank;
   }
+
   /**
    * getter for player IOC
    *

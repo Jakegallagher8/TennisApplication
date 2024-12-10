@@ -2,6 +2,7 @@ package edu.pacificu.cs.cs325.tennisapp;
 
 import java.sql.Date;
 import java.sql.Timestamp;
+
 /*
  * implement the Player class
  *
@@ -31,10 +32,11 @@ public class Point
    * constructor for the Point class
    *
    * @param PointNumber - point number in game
-   * @param PointIndex - point number in match
+   * @param PointIndex  - point number in match
    */
-  public Point (int PointNumber, int PointIndex) {
-    this.mUts = new Date(System.currentTimeMillis());
+  public Point (int PointNumber, int PointIndex)
+  {
+    this.mUts = new Date (System.currentTimeMillis ());
     this.mPOneGameScore = null;
     this.mPTwoGameScore = null;
     this.mPointNumber = PointNumber;

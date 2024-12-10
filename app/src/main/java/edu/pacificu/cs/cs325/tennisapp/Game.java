@@ -20,11 +20,12 @@ public class Game
    * constructor for the Game class
    *
    * @param GameInSetNum - game num in set
-   * @param Server - server for the game
+   * @param Server       - server for the game
    * @param POneSetScore - player one score in current set
    * @param PTwoSetScore - player two score in current set
    */
-  public Game (int GameInSetNum, Player Server, int POneSetScore, int PTwoSetScore)
+  public Game (int GameInSetNum, Player Server, int POneSetScore,
+      int PTwoSetScore)
   {
     this.mGameInSetNum = GameInSetNum;
     this.mServer = Server;
@@ -39,7 +40,8 @@ public class Game
    * @param POneSetScore - player one score in current set
    * @param PTwoSetScore - player two score in current set
    */
-  public void gameConclusion (int POneSetScore, int PTwoSetScore) {
+  public void gameConclusion (int POneSetScore, int PTwoSetScore)
+  {
     this.mPOneSetScore = POneSetScore;
     this.mPTwoSetScore = PTwoSetScore;
   }
@@ -119,7 +121,8 @@ public class Game
    *
    * @param pointAdd - the point to add
    */
-  public void addPoint (Point pointAdd) {
+  public void addPoint (Point pointAdd)
+  {
     mPoints.add (pointAdd);
   }
 
@@ -128,7 +131,8 @@ public class Game
    *
    * @return the point removed
    */
-  public Point removePoint () {
+  public Point removePoint ()
+  {
     return mPoints.remove (mPoints.size () - 1);
   }
 

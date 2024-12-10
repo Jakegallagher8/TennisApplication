@@ -21,9 +21,9 @@ public class MatchFormat extends ViewModel
 
   /**
    * constructor for the MatchFormat class
-   *
    */
-  public MatchFormat () {
+  public MatchFormat ()
+  {
     mDescription = null;
     mCode = null;
     mFormatName = null;

@@ -42,11 +42,12 @@ public class PlayerStatisticsFragment extends Fragment
   }
 
   @Override
-  public View onCreateView (LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
+  public View onCreateView (LayoutInflater inflater, ViewGroup container,
+      Bundle savedInstanceState)
   {
-    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerStatisticsBinding.inflate(
-        getLayoutInflater());
-    View view = mcBinding.getRoot();
+    mcBinding = edu.pacificu.cs.cs325.tennisapp.databinding.
+        FragmentPlayerStatisticsBinding.inflate (getLayoutInflater ());
+    View view = mcBinding.getRoot ();
 
     ExecutorService cExec = Executors.newFixedThreadPool (2);
     cExec.execute (() -> {
@@ -55,8 +56,9 @@ public class PlayerStatisticsFragment extends Fragment
     });
 
     mcRVStatsFiltered = mcBinding.rvFilteredMatch;
-    mcRVStatsFiltered.setHasFixedSize(true);
-    mcRVStatsFiltered.setLayoutManager(new LinearLayoutManager (this.requireActivity ()));
+    mcRVStatsFiltered.setHasFixedSize (true);
+    mcRVStatsFiltered.setLayoutManager (
+        new LinearLayoutManager (this.requireActivity ()));
 
     mcStatTypeList = new ArrayList<> ();
     buildStatTypeList (mcStatTypeList);
@@ -82,15 +84,15 @@ public class PlayerStatisticsFragment extends Fragment
       @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated (view, savedInstanceState);
-    main = (MainActivity)getActivity ();
+    main = (MainActivity) getActivity ();
 
     mcBinding.tvPlayerName.setText (main.currentPlayer.getmName ());
 
     mcBinding.btnLastFive.setOnClickListener ((v) -> {
       ExecutorService cExec = Executors.newFixedThreadPool (2);
       cExec.execute (() -> {
-        ArrayList<Integer> theMatches = theDAO.getPlayerMatches
-            (main.currentPlayer.getmName (), 5);
+        ArrayList<Integer> theMatches = theDAO.getPlayerMatches (
+            main.currentPlayer.getmName (), 5);
         mcStatTypeList = displayToRecyle (theMatches);
         requireActivity ().runOnUiThread (() -> {
           mcAdapter = new StatsRecyclerViewAdapter (mcStatTypeList);
@@ -102,8 +104,8 @@ public class PlayerStatisticsFragment extends Fragment
     mcBinding.btnLast10.setOnClickListener ((v) -> {
       ExecutorService cExec = Executors.newFixedThreadPool (2);
       cExec.execute (() -> {
-        ArrayList<Integer> theMatches = theDAO.getPlayerMatches
-                  (main.currentPlayer.getmName (), 10);
+        ArrayList<Integer> theMatches = theDAO.getPlayerMatches (
+            main.currentPlayer.getmName (), 10);
         mcStatTypeList = displayToRecyle (theMatches);
         requireActivity ().runOnUiThread (() -> {
           mcAdapter = new StatsRecyclerViewAdapter (mcStatTypeList);
@@ -114,7 +116,8 @@ public class PlayerStatisticsFragment extends Fragment
 
   }
 
-  private void buildStatTypeList (ArrayList<String> cList) {
+  private void buildStatTypeList (ArrayList<String> cList)
+  {
     cList.add ("First Serve %");
     cList.add ("With Lead Won %");
     cList.add ("With Tight Won %");
@@ -128,7 +131,8 @@ public class PlayerStatisticsFragment extends Fragment
    *
    * @param matchIds - ids of matched to display
    */
-  private ArrayList<String> displayToRecyle (ArrayList<Integer> matchIds) {
+  private ArrayList<String> displayToRecyle (ArrayList<Integer> matchIds)
+  {
     ArrayList<String> cList = new ArrayList<> ();
     double firstServe;
     double withLead;
@@ -142,7 +146,8 @@ public class PlayerStatisticsFragment extends Fragment
 
     int playerID = theDAO.getPlayerID (main.currentPlayer.getmName ());
 
-    for (int i : matchIds) {
+    for (int i : matchIds)
+    {
       StringBuilder theString = new StringBuilder ();
       //display to recycler view
       firstServe = theDAO.getServePercentMatch (i, playerID);
@@ -157,7 +162,8 @@ public class PlayerStatisticsFragment extends Fragment
       theString.append ("\nWith Lead %: " + doubleFormat.format (withLead));
       theString.append ("\nWith Tight %: " + doubleFormat.format (withTight));
       theString.append ("\nWith Behind %: " + doubleFormat.format (withBehind));
-      theString.append ("\nBreakpoint Win %: " + doubleFormat.format (breakpoint));
+      theString.append (
+          "\nBreakpoint Win %: " + doubleFormat.format (breakpoint));
       theString.append ("\nDeuce Win %: " + doubleFormat.format (deuce));
       String theBuilt = theString.toString ();
 
