@@ -24,8 +24,8 @@
 
     <TextView
             android:text="@string/tvPlayerName"
-            android:layout_width="137dp"
-            android:layout_height="47dp"
+            android:layout_width="435dp"
+            android:layout_height="53dp"
             android:id="@+id/tvPlayerName"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -34,7 +34,7 @@
             app:layout_constraintVertical_bias="0.061"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
-            app:layout_constraintHorizontal_bias="0.476" />
+            app:layout_constraintHorizontal_bias="0.614" />
 
     <TextView
             android:text="@string/filteredMatches"
