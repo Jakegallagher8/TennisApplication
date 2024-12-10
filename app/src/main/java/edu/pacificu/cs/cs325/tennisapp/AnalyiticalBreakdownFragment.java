@@ -17,6 +17,9 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentAnalyiticalBreakdownBinding;
 
+/**
+ * Class for our analytical breakdown fragment.
+ */
 public class AnalyiticalBreakdownFragment extends Fragment
 {
 
@@ -36,17 +39,37 @@ public class AnalyiticalBreakdownFragment extends Fragment
   private String mP2Deuce;
   private DecimalFormat doubleFormat;
 
+  /**
+   * Empty Constructor for our fragment
+   */
   public AnalyiticalBreakdownFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * On Create function for our app, calls the parent on create function
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
     super.onCreate (savedInstanceState);
   }
 
+  /**
+   * Where our main functionality goes into for fragment use.
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the binding view back to the main activity
+   */
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
@@ -147,6 +170,12 @@ public class AnalyiticalBreakdownFragment extends Fragment
     return view;
   }
 
+  /**
+   * Calls the parent class of onViewCreated
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
@@ -155,6 +184,9 @@ public class AnalyiticalBreakdownFragment extends Fragment
 
   }
 
+  /**
+   * Destroys the view once the fragment has been left
+   */
   @Override
   public void onDestroyView ()
   {

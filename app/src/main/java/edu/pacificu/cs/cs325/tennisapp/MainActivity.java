@@ -29,6 +29,12 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.ActivityMainBinding;
 
+/**
+ * This is the main activity that runs our fragment views. navigation, and database implementation
+ *
+ * @author ALL
+ */
+
 public class MainActivity extends AppCompatActivity
 {
   private TennisDBDAO dataDAO;
@@ -42,6 +48,14 @@ public class MainActivity extends AppCompatActivity
   public Bitmap bmOverlay;
   private ActivityResultLauncher<Intent> mActivityLauncher;
 
+  /**
+   * This is our onCreate which handles all our functionality in our main activity including the
+   * items mentioned above
+   * @param savedInstanceState If the activity is being re-initialized after
+   *     previously being shut down then this Bundle contains the data it most
+   *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+   *
+   */
   @Override
   protected void onCreate (Bundle savedInstanceState)
   {
@@ -75,6 +89,11 @@ public class MainActivity extends AppCompatActivity
         new ActivityResultContracts.StartActivityForResult (),
         new ActivityResultCallback<ActivityResult> ()
         {
+
+          /**
+           * The function returns the result from the data transfer activity through and Extra
+           * @param result the result returned from the activity
+           */
           @Override
           public void onActivityResult (ActivityResult result)
           {
@@ -127,6 +146,11 @@ public class MainActivity extends AppCompatActivity
     });
   }
 
+  /**
+   * This is a functioned used to replace all of our fragments when an option is clicked on the
+   * navigation bar.
+   * @param fragment the fragment that the user specifies from the navigation bar
+   */
   private void replaceFragment (Fragment fragment)
   {
     FragmentManager fragmentManger = getSupportFragmentManager ();

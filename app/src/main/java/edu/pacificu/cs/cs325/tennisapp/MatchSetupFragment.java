@@ -16,21 +16,44 @@ import org.jetbrains.annotations.NotNull;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentMatchSetupBinding;
 
+/**
+ * Fragment used for functionality of the match setup of our app
+ */
 public class MatchSetupFragment extends Fragment
 {
   private FragmentMatchSetupBinding mcBinding;
 
+  /**
+   * Empty Constructor for our fragment
+   */
   public MatchSetupFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * The on create for the fragment which just calls the parent class on create
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
     super.onCreate (savedInstanceState);
   }
 
+  /**
+   * This is where our binding is created
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the binding view of the fragment
+   */
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
@@ -44,6 +67,12 @@ public class MatchSetupFragment extends Fragment
     return view;
   }
 
+  /**
+   * Where our main functionality is found to the match setup page
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
@@ -140,12 +169,18 @@ public class MatchSetupFragment extends Fragment
 
   }
 
+  /**
+   * destroys the view of the fragment so it does not run in the background
+   */
   @Override
   public void onDestroyView ()
   {
     super.onDestroyView ();
   }
 
+  /**
+   * Function that sets up the display of the match setup fragment
+   */
   private void setupDisplay ()
   {
     MainActivity main = (MainActivity) getActivity ();

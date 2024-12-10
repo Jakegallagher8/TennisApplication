@@ -19,6 +19,9 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentScoringSystemBinding;
 
+/**
+ * Class that holds functionality for our scoring system fragment
+ */
 public class ScoringSystemFragment extends Fragment
 {
   private FragmentScoringSystemBinding mcBinding;
@@ -33,17 +36,37 @@ public class ScoringSystemFragment extends Fragment
   private MainActivity main;
   private TennisDBDAO theDAO;
 
+  /**
+   * Empty constructor required for fragment use
+   */
   public ScoringSystemFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * On create for our fragment which calls the parent activities on create
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
     super.onCreate (savedInstanceState);
   }
 
+  /**
+   * Used to bind our xml values to our code
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the view of the binding in the fragment
+   */
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
@@ -55,6 +78,12 @@ public class ScoringSystemFragment extends Fragment
 
   }
 
+  /**
+   * Main functionality for our scoring system fragment
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
@@ -103,6 +132,11 @@ public class ScoringSystemFragment extends Fragment
     //setup observer
     mcObserver = new Observer<Integer> ()
     {
+      /**
+       * if the points are changed, this will record the changes made to the scoring system from the
+       * user
+       * @param theInt
+       */
       @Override
       public void onChanged (Integer theInt)
       {
@@ -281,6 +315,9 @@ public class ScoringSystemFragment extends Fragment
     });
   }
 
+  /**
+   * This will destroy the fragment and the observer used in the scoring system
+   */
   @Override
   public void onDestroyView ()
   {

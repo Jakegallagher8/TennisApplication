@@ -59,6 +59,9 @@ import java.util.concurrent.ScheduledExecutorService;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBinding;
 
+/**
+ * The class used for our take picture fragment
+ */
 @ExperimentalGetImage
 public class TakePlayerPictureFragment extends Fragment
     implements ImageAnalysis.Analyzer
@@ -76,11 +79,20 @@ public class TakePlayerPictureFragment extends Fragment
   private int maskWidth;
   private int maskHeight;
 
+  /**
+   * The empty constructor required for fragment use
+   * @author Jake Gallagher
+   */
   public TakePlayerPictureFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * On create that uses the parent on create
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
@@ -88,6 +100,18 @@ public class TakePlayerPictureFragment extends Fragment
 
   }
 
+  /**
+   * The main functionality of our take picture fragment
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the binding view of our fragment
+   */
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
@@ -139,6 +163,11 @@ public class TakePlayerPictureFragment extends Fragment
         mcImageCapture.takePicture (mcCameraBackgroundExecutor,
             new ImageCapture.OnImageCapturedCallback ()
             {
+              /**
+               * This overrides the parent onCaptureSuccess which will store the image into the
+               * ImageProxy used for mask in selfie segmentation
+               * @param image The captured image
+               */
               @Override
               public void onCaptureSuccess (ImageProxy image)
               {
@@ -161,6 +190,11 @@ public class TakePlayerPictureFragment extends Fragment
                     .addOnSuccessListener (
                         new OnSuccessListener<SegmentationMask> ()
                         {
+                          /**
+                           * Overrides the on success of the parent function and runs if the input
+                           * image is found from the function analyze. Used for selfie segmentation
+                           * @param mask the mask created from the imageInput
+                           */
                           @Override
                           public void onSuccess (SegmentationMask mask)
                           {
@@ -208,6 +242,10 @@ public class TakePlayerPictureFragment extends Fragment
 
                         }).addOnFailureListener (new OnFailureListener ()
                     {
+                      /**
+                       * If the task fails, it will run this function and handle the exception
+                       * @param e the error
+                       */
                       @Override
                       public void onFailure (@NonNull Exception e)
                       {
@@ -218,6 +256,11 @@ public class TakePlayerPictureFragment extends Fragment
 
               }
 
+              /**
+               * Handles the error if the capture is unsuccessful
+               * @param error An {@link ImageCaptureException} that contains the type of error, the
+               *                  error message and the throwable that caused it.
+               */
               @Override
               public void onError (ImageCaptureException error)
               {
@@ -244,6 +287,9 @@ public class TakePlayerPictureFragment extends Fragment
     return view;
   }
 
+  /**
+   * Asks the user for permissions to use the camera
+   */
   private void checkPermissions ()
   {
     // Since we want the Preview of the camera to be visible as soon as we
@@ -257,6 +303,10 @@ public class TakePlayerPictureFragment extends Fragment
     }
   }
 
+  /**
+   * Binds the image for the view finder
+   * @param cameraProvider
+   */
   void bindPreview (@NonNull ProcessCameraProvider cameraProvider)
   {
     checkPermissions ();
@@ -271,6 +321,10 @@ public class TakePlayerPictureFragment extends Fragment
         (this, cameraSelector, preview, mcImageCapture);
   }
 
+  /**
+   * Runs if the camera is paused. The background executor will shutdown so it is not running in the
+   * background
+   */
   public void onPause ()
   {
     super.onPause ();
@@ -281,6 +335,10 @@ public class TakePlayerPictureFragment extends Fragment
     }
   }
 
+  /**
+   * used to create the imageInput from the imageProxy that is passed in
+   * @param imageProxy The image to analyze
+   */
   @Override
   public void analyze (@NonNull ImageProxy imageProxy)
   {
@@ -296,6 +354,11 @@ public class TakePlayerPictureFragment extends Fragment
     }
   }
 
+  /**
+   * Sets up the colors for the image mask
+   * @param byteBuffer the bytebuffer of the original image
+   * @return the color used for the mask
+   */
   @ColorInt
   private int[] maskColorsFromByteBuffer (ByteBuffer byteBuffer)
   {
@@ -319,12 +382,21 @@ public class TakePlayerPictureFragment extends Fragment
     return colors;
   }
 
+  /**
+   * destroys the fragment so it is not running in the background
+   */
   @Override
   public void onDestroyView ()
   {
     super.onDestroyView ();
   }
 
+  /**
+   * Could also be used for functionality of the fragment
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)

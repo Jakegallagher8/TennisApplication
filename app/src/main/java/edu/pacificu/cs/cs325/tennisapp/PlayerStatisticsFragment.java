@@ -20,6 +20,9 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerStatisticsBinding;
 
+/**
+ * Class used for our player statistics fragment
+ */
 public class PlayerStatisticsFragment extends Fragment
 {
   private FragmentPlayerStatisticsBinding mcBinding;
@@ -30,17 +33,37 @@ public class PlayerStatisticsFragment extends Fragment
   private MainActivity main;
   private DecimalFormat doubleFormat;
 
+  /**
+   * Empty constructor required for fragments
+   */
   public PlayerStatisticsFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * On create for the fragment which calls the parent on create
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
     super.onCreate (savedInstanceState);
   }
 
+  /**
+   * The main functionality for the player statistics class
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the binding view of the fragment
+   */
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
       Bundle savedInstanceState)
@@ -66,6 +89,9 @@ public class PlayerStatisticsFragment extends Fragment
     return view;
   }
 
+  /**
+   * On resume function that will keep the adapter of the stats in the filter
+   */
   public void onResume ()
   {
     super.onResume ();
@@ -73,12 +99,21 @@ public class PlayerStatisticsFragment extends Fragment
     mcRVStatsFiltered.setAdapter (mcAdapter);
   }
 
+  /**
+   * Destroys the view of the fragment
+   */
   @Override
   public void onDestroyView ()
   {
     super.onDestroyView ();
   }
 
+  /**
+   * Also has functionality for our player statistics class
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)
@@ -116,6 +151,10 @@ public class PlayerStatisticsFragment extends Fragment
 
   }
 
+  /**
+   * Function that builds that statistics outline for our recycler view
+   * @param cList the list that holds our structure for our statistics output
+   */
   private void buildStatTypeList (ArrayList<String> cList)
   {
     cList.add ("First Serve %");

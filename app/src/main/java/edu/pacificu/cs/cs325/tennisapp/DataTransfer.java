@@ -23,6 +23,12 @@ import java.net.URL;
 import edu.pacificu.cs.cs325.tennisapp.databinding.ActivityDataTransferBinding;
 import edu.pacificu.cs.cs325.tennisapp.databinding.ActivityMainBinding;
 
+/**
+ * This is our data transfer activity used to share data to other apps such as google, and stores
+ * our temperature sensor
+ *
+ * @author Jake Gallagher
+ */
 public class DataTransfer extends AppCompatActivity
     implements SensorEventListener
 {
@@ -32,6 +38,13 @@ public class DataTransfer extends AppCompatActivity
   private Sensor temperature;
   private float ambient_temperature;
 
+  /**
+   * On create handles most of our functionality of our data transfer
+   * @param savedInstanceState If the activity is being re-initialized after
+   *     previously being shut down then this Bundle contains the data it most
+   *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+   *
+   */
   @Override
   protected void onCreate (Bundle savedInstanceState)
   {
@@ -64,6 +77,11 @@ public class DataTransfer extends AppCompatActivity
 
     mcBinding.btnSendBackToMain.setOnClickListener (new View.OnClickListener ()
     {
+      /**
+       * This is a onClick function that overrides the main onClick to store our
+       * activity result launcher
+       * @param v The view that was clicked.
+       */
       @Override
       public void onClick (View v)
       {
@@ -77,12 +95,24 @@ public class DataTransfer extends AppCompatActivity
 
   }
 
+  /**
+   * Used for our temperature sensor. If the temperature accuracy has changed, this function
+   * captures the change
+   * @param sensor
+   * @param accuracy The new accuracy of this sensor, one of
+   *         {@code SensorManager.SENSOR_STATUS_*}
+   */
   @Override
   public final void onAccuracyChanged (Sensor sensor, int accuracy)
   {
     // Do something here if sensor accuracy changes.
   }
 
+  /**
+   * This is the main functionality for our sensor. This holds the value when the sensor/temp
+   * has changed and reports that change constantly to the text view box where it is stored
+   * @param event the {@link android.hardware.SensorEvent SensorEvent}.
+   */
   @Override
   public final void onSensorChanged (SensorEvent event)
   {
@@ -91,6 +121,9 @@ public class DataTransfer extends AppCompatActivity
     mcBinding.tvTempInput.setText (String.valueOf (ambient_temperature));
   }
 
+  /**
+   * This is a on resume which will hold the temperature if it is has changed
+   */
   protected void onResume ()
   {
     // Register a listener for the sensor.
@@ -99,6 +132,10 @@ public class DataTransfer extends AppCompatActivity
         SensorManager.SENSOR_DELAY_NORMAL);
   }
 
+  /**
+   * This onPause will unregister the listener of our sensor to make sure that it is not running in
+   * the background of other other fragments and activities
+   */
   @Override
   protected void onPause ()
   {

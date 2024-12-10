@@ -19,6 +19,9 @@ import java.util.concurrent.Executors;
 
 import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentPlayerSearchBinding;
 
+/**
+ * This is the player search fragment
+ */
 public class PlayerSearchFragment extends Fragment
 {
   private Button btnTakePicture;
@@ -27,17 +30,37 @@ public class PlayerSearchFragment extends Fragment
   private Player searchedPlayer;
   private int playerID;
 
+  /**
+   * Empty constructor for fragment use
+   */
   public PlayerSearchFragment ()
   {
     // Required empty public constructor
   }
 
+  /**
+   * The on create that calls the parent function
+   * @param savedInstanceState If the fragment is being re-created from
+   * a previous saved state, this is the state.
+   */
   @Override
   public void onCreate (Bundle savedInstanceState)
   {
     super.onCreate (savedInstanceState);
   }
 
+  /**
+   * Where our main functionality of the player search fragment is found
+   * @param inflater The LayoutInflater object that can be used to inflate
+   * any views in the fragment,
+   * @param container If non-null, this is the parent view that the fragment's
+   * UI should be attached to.  The fragment should not add the view itself,
+   * but this can be used to generate the LayoutParams of the view.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   *
+   * @return the binding view of the fragment
+   */
   @OptIn (markerClass = ExperimentalGetImage.class)
   @Override
   public View onCreateView (LayoutInflater inflater, ViewGroup container,
@@ -118,12 +141,21 @@ public class PlayerSearchFragment extends Fragment
     return view;
   }
 
+  /**
+   * This will destroy the fragment so that it is not running the view in the background
+   */
   @Override
   public void onDestroyView ()
   {
     super.onDestroyView ();
   }
 
+  /**
+   * This is another function that can be used for functionality required for fragments
+   * @param view The View returned by {@link #onCreateView(LayoutInflater, ViewGroup, Bundle)}.
+   * @param savedInstanceState If non-null, this fragment is being re-constructed
+   * from a previous saved state as given here.
+   */
   @Override
   public void onViewCreated (@NonNull View view,
       @Nullable Bundle savedInstanceState)

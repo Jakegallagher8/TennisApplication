@@ -2,7 +2,7 @@ package edu.pacificu.cs.cs325.tennisapp;
 
 import java.util.ArrayList;
 
-/*
+/**
  * implement the Game class
  *
  * @author Andrew Zinn
