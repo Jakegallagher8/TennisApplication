@@ -61,6 +61,7 @@ import edu.pacificu.cs.cs325.tennisapp.databinding.FragmentTakePlayerPictureBind
 
 /**
  * The class used for our take picture fragment
+ * @author Jake Gallagher
  */
 @ExperimentalGetImage
 public class TakePlayerPictureFragment extends Fragment
@@ -81,7 +82,6 @@ public class TakePlayerPictureFragment extends Fragment
 
   /**
    * The empty constructor required for fragment use
-   * @author Jake Gallagher
    */
   public TakePlayerPictureFragment ()
   {
